@@ -1,19 +1,29 @@
 import "@elmethis/core/tokens.css";
 import { render } from "vitest-browser-vue";
-import { defineComponent, h, ref } from "vue";
+import { defineComponent, h, reactive, ref } from "vue";
 import { describe, expect, test, vi } from "vitest";
 
-import { ElmSelect } from "./elm-select";
+import { ElmSelect, type ElmSelectOption } from "./elm-select";
 
 // ElmSelect renders its options with per-iteration `onClick` handlers, and the
 // collapsed list is clipped (not `display:none`) by ElmCollapse's
 // `grid-template-rows: 0fr` + `overflow: hidden`. Real layout and a genuine
 // option click are exercised here in a real browser.
 
+const BananaOption = defineComponent({
+  setup: () => () => h("strong", "Banana"),
+});
+const OPTIONS: ElmSelectOption[] = [
+  { id: "a", Content: () => "Apple" },
+  { id: "b", Content: BananaOption },
+  { id: "c", Content: () => "Cherry" },
+];
+
 const Harness = defineComponent({
   name: "Harness",
   setup() {
     const selected = ref<string | null>(null);
+    const options = reactive(OPTIONS);
     return () =>
       h("div", [
         h("output", { "data-testid": "selected" }, String(selected.value)),
@@ -22,11 +32,7 @@ const Harness = defineComponent({
           selectedOptionId: selected.value,
           "onUpdate:selectedOptionId": (v: string | null) =>
             (selected.value = v),
-          options: [
-            { id: "a", label: "Apple" },
-            { id: "b", label: "Banana" },
-            { id: "c", label: "Cherry" },
-          ],
+          options,
         }),
       ]);
   },
@@ -43,12 +49,17 @@ describe("[browser] ElmSelect option selection", () => {
     const screen = await render(Harness);
 
     await screen.getByText("Pick").click();
-    await screen.getByText("Banana").click();
+    const row = screen.getByText("Banana");
+    const rowContent = row.element();
+    await row.click();
 
-    await vi.waitFor(() =>
-      expect(screen.getByTestId("selected").element().textContent).toBe("b"),
+    await expect.element(screen.getByTestId("selected")).toHaveTextContent("b");
+    const previewContent = selectRoot().querySelector(
+      '[class*="selected-option"] strong',
     );
-    await vi.waitFor(() => expect(selectedText()).toContain("Banana"));
+    expect(previewContent).toHaveTextContent("Banana");
+    expect(previewContent).not.toBe(rowContent);
+    expect(rowContent).toBeInTheDocument();
   });
 
   test("selecting an option closes the dropdown", async () => {
@@ -69,7 +80,7 @@ describe("[browser] ElmSelect option selection", () => {
     const screen = await render(ElmSelect, {
       props: {
         label: "Pick",
-        options: [{ id: "a", label: "Apple" }],
+        options: OPTIONS,
         frameless: true,
         style: { transition: "none" },
       },

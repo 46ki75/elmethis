@@ -9,8 +9,8 @@ import {
 import styles from "./elm-button-dropdown.module.css";
 
 const ITEMS: ElmButtonDropdownItem[] = [
-  { id: "edit", label: "Edit" },
-  { id: "remove", label: "Remove" },
+  { id: "edit", Content: () => "Edit" },
+  { id: "remove", Content: () => "Remove" },
 ];
 
 describe("[CSR] ElmButtonDropdown", () => {
@@ -47,7 +47,7 @@ describe("[CSR] ElmButtonDropdown", () => {
     const items: ElmButtonDropdownItem[] = [
       {
         id: "edit",
-        label: "Edit",
+        Content: () => "Edit",
         onClick: () => order.push("item"),
       },
     ];
@@ -72,6 +72,29 @@ describe("[CSR] ElmButtonDropdown", () => {
     expect(order).toEqual(["selected:edit", "item", "aggregate", "open:false"]);
     expect(caret).toHaveAttribute("aria-expanded", "false");
     expect(rendered.getByRole("button", { name: "Edit" })).toBeInTheDocument();
+  });
+
+  it("renders separate instances of item content in the menu and main button", () => {
+    const EditItem = () => <strong>Edit</strong>;
+    const rendered = render(() => (
+      <ElmButtonDropdown
+        label="Run"
+        items={[{ id: "edit", Content: EditItem }]}
+      />
+    ));
+
+    fireEvent.click(rendered.getByRole("button", { name: "Toggle dropdown" }));
+    flush();
+    const menuContent = rendered.getByText("Edit", { selector: "strong" });
+    fireEvent.click(menuContent);
+    flush();
+
+    const buttonContent = rendered
+      .getByRole("button", { name: "Edit" })
+      .querySelector("strong");
+    expect(buttonContent).toHaveTextContent("Edit");
+    expect(buttonContent).not.toBe(menuContent);
+    expect(menuContent.closest(`.${styles.item}`)).toBeInTheDocument();
   });
 
   it("treats null as controlled and reports the selected item to the main action", () => {
@@ -165,7 +188,7 @@ describe("[CSR] ElmButtonDropdown", () => {
     const rendered = render(() => (
       <ElmButtonDropdown
         label="Run"
-        items={[{ id: "remove", label: "Remove", disabled: true }]}
+        items={[{ id: "remove", Content: () => "Remove", disabled: true }]}
         disableMainButton
         onItemClick={onItemClick}
       />

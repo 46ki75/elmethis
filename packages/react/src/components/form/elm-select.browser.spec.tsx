@@ -3,12 +3,18 @@ import { useState } from "react";
 import { render } from "vitest-browser-react";
 import { describe, expect, test, vi } from "vitest";
 
-import { ElmSelect } from "./elm-select";
+import { ElmSelect, type ElmSelectOption } from "./elm-select";
 
 // ElmSelect renders its options with a per-iteration inline `onClick` inside
 // `options.map(...)`, and the collapsed list is clipped (not `display:none`) by
 // ElmCollapse's `grid-template-rows: 0fr` + `overflow: hidden`. Real layout/
 // focus and a genuine option click are exercised here in a real browser.
+
+const OPTIONS: ElmSelectOption[] = [
+  { id: "a", Content: () => "Apple" },
+  { id: "b", Content: () => <strong>Banana</strong> },
+  { id: "c", Content: () => "Cherry" },
+];
 
 const Harness = () => {
   const [selected, setSelected] = useState<string | null>(null);
@@ -19,11 +25,7 @@ const Harness = () => {
         label="Pick"
         selectedOptionId={selected}
         onSelectedOptionIdChange={setSelected}
-        options={[
-          { id: "a", label: "Apple" },
-          { id: "b", label: "Banana" },
-          { id: "c", label: "Cherry" },
-        ]}
+        options={OPTIONS}
       />
     </div>
   );
@@ -47,12 +49,17 @@ describe("[CSR] ElmSelect option selection", () => {
 
     // Click an option — if the per-iteration handler failed, the binding would
     // never change.
-    await screen.getByText("Banana").click();
+    const row = screen.getByText("Banana");
+    const rowContent = row.element();
+    await row.click();
 
-    await vi.waitFor(() =>
-      expect(screen.getByTestId("selected").element().textContent).toBe("b"),
+    await expect.element(screen.getByTestId("selected")).toHaveTextContent("b");
+    const previewContent = selectRoot().querySelector(
+      '[class*="selected-option"] strong',
     );
-    await vi.waitFor(() => expect(selectedText()).toContain("Banana"));
+    expect(previewContent).toHaveTextContent("Banana");
+    expect(previewContent).not.toBe(rowContent);
+    expect(rowContent).toBeInTheDocument();
   });
 
   test("selecting an option closes the dropdown", async () => {
@@ -75,7 +82,7 @@ describe("[CSR] ElmSelect option selection", () => {
     const screen = await render(
       <ElmSelect
         label="Pick"
-        options={[{ id: "a", label: "Apple" }]}
+        options={OPTIONS}
         frameless
         style={{ transition: "none" }}
       />,

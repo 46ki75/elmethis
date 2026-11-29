@@ -1,4 +1,12 @@
-import { createMemo, createSignal, For, omit, onSettled, Show } from "solid-js";
+import {
+  createMemo,
+  createSignal,
+  For,
+  omit,
+  onSettled,
+  Show,
+  type Component,
+} from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { clsx } from "clsx";
 import {
@@ -10,17 +18,14 @@ import {
 import { callEventHandler } from "../../primitives/call-event-handler";
 import { createControllableSignal } from "../../primitives/create-controllable-signal";
 import { ElmCollapse } from "../containments/elm-collapse";
-import { ElmInlineIcon } from "../icon/elm-inline-icon";
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
-import { ElmInlineText } from "../typography/elm-inline-text";
 import styles from "./elm-select.module.css";
 import textStyles from "../../styles/text.module.css";
 
 export interface ElmSelectOption {
   id: string;
-  label: string;
-  /** Optional icon URL displayed alongside the option label. */
-  icon?: string;
+  /** Rendered separately in the dropdown row and the selected preview. */
+  Content: Component;
 }
 
 export interface ElmSelectProps extends Omit<
@@ -146,10 +151,7 @@ export const ElmSelect = (props: ElmSelectProps) => {
           >
             {(option) => (
               <div class={styles["option-content"]}>
-                <Show when={option.icon} keyed>
-                  {(icon) => <ElmInlineIcon src={icon} />}
-                </Show>
-                <ElmInlineText>{option.label}</ElmInlineText>
+                <option.Content />
               </div>
             )}
           </Show>
@@ -173,10 +175,7 @@ export const ElmSelect = (props: ElmSelectProps) => {
                   color="var(--elmethis-color-primary-weak)"
                   size="0.75em"
                 />
-                <Show when={option.icon} keyed>
-                  {(icon) => <ElmInlineIcon src={icon} />}
-                </Show>
-                <ElmInlineText>{option.label}</ElmInlineText>
+                <option.Content />
               </div>
             )}
           </For>

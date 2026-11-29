@@ -1,22 +1,26 @@
-import { createMemo, For, omit, onSettled, Show } from "solid-js";
+import {
+  createMemo,
+  For,
+  omit,
+  onSettled,
+  Show,
+  type Component,
+} from "solid-js";
 import type { JSX } from "@solidjs/web";
 import { clsx } from "clsx";
 import { mdiChevronRight, mdiMenuDown } from "@mdi/js";
 
 import { createControllableSignal } from "../../primitives/create-controllable-signal";
 import { ElmCollapse } from "../containments/elm-collapse";
-import { ElmInlineIcon } from "../icon/elm-inline-icon";
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
-import { ElmInlineText } from "../typography/elm-inline-text";
 import { ElmButton } from "./elm-button";
 import styles from "./elm-button-dropdown.module.css";
 import textStyles from "../../styles/text.module.css";
 
 export interface ElmButtonDropdownItem {
   id: string;
-  label: string;
-  /** Optional icon URL displayed alongside the item label. */
-  icon?: string;
+  /** Non-interactive phrasing content rendered separately in the menu and main button. */
+  Content: Component;
   /** Whether the item is disabled and cannot be clicked. */
   disabled?: boolean;
   /** Called when this item is clicked. */
@@ -185,14 +189,7 @@ export const ElmButtonDropdown = (props: ElmButtonDropdownProps) => {
             </>
           }
         >
-          {(item) => (
-            <>
-              <Show when={item.icon} keyed>
-                {(icon) => <ElmInlineIcon src={icon} />}
-              </Show>
-              {item.label}
-            </>
-          )}
+          {(item) => <item.Content />}
         </Show>
       </ElmButton>
 
@@ -234,10 +231,7 @@ export const ElmButtonDropdown = (props: ElmButtonDropdownProps) => {
                 color="var(--elmethis-color-primary-weak)"
                 size="0.75em"
               />
-              <Show when={item.icon} keyed>
-                {(icon) => <ElmInlineIcon src={icon} />}
-              </Show>
-              <ElmInlineText>{item.label}</ElmInlineText>
+              <item.Content />
             </div>
           )}
         </For>

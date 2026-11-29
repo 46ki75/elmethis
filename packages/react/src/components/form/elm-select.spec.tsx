@@ -1,7 +1,12 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { ElmSelect } from "./elm-select";
+import { ElmSelect, type ElmSelectOption } from "./elm-select";
+
+const OPTIONS: ElmSelectOption[] = [
+  { id: "a", Content: () => "Apple" },
+  { id: "b", Content: () => <strong>Banana</strong> },
+];
 
 describe("[SSR] ElmSelect", () => {
   it("renders the label and placeholder when nothing is selected", () => {
@@ -9,27 +14,17 @@ describe("[SSR] ElmSelect", () => {
       <ElmSelect
         label="Pick a model"
         placeholder="Choose one"
-        options={[
-          { id: "a", label: "Apple" },
-          { id: "b", label: "Banana" },
-        ]}
+        options={OPTIONS}
       />,
     );
     expect(html).toContain("Pick a model");
     expect(html).toContain("Choose one");
   });
 
-  it("renders the selected option label when controlled", () => {
+  it("renders selected option content in both the preview and menu", () => {
     const html = renderToStaticMarkup(
-      <ElmSelect
-        label="Pick"
-        selectedOptionId="b"
-        options={[
-          { id: "a", label: "Apple" },
-          { id: "b", label: "Banana" },
-        ]}
-      />,
+      <ElmSelect label="Pick" selectedOptionId="b" options={OPTIONS} />,
     );
-    expect(html).toContain("Banana");
+    expect(html.match(/<strong>Banana<\/strong>/g)).toHaveLength(2);
   });
 });

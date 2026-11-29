@@ -1,6 +1,6 @@
 import { render } from "vitest-browser-vue";
 import { defineComponent, h, ref } from "vue";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import { ElmButtonDropdown } from "./elm-button-dropdown";
 
@@ -8,6 +8,8 @@ import { ElmButtonDropdown } from "./elm-button-dropdown";
 // handlers, and the collapsed list is clipped (not `display:none`) by
 // ElmCollapse's `grid-template-rows: 0fr` + `overflow: hidden`. Real layout and
 // a genuine caret-open + item click are exercised here in a real browser.
+
+const RemoveItem = () => h("strong", "Remove");
 
 const Harness = defineComponent({
   name: "Harness",
@@ -22,31 +24,31 @@ const Harness = defineComponent({
           "onUpdate:selectedOptionId": (v: string | null) =>
             (selected.value = v),
           items: [
-            { id: "edit", label: "Edit" },
-            { id: "remove", label: "Remove" },
+            { id: "edit", Content: () => "Edit" },
+            { id: "remove", Content: RemoveItem },
           ],
         }),
       ]);
   },
 });
 
-// The main button reflects the selection; scope to it so the same label still
-// present in the collapsed menu row doesn't match.
-const mainButtonText = () =>
-  document.querySelector('[class*="main"]')?.textContent ?? "";
-
 describe("[browser] ElmButtonDropdown selection", () => {
   test("the caret opens the menu and an item click updates the binding + display", async () => {
     const screen = await render(Harness);
 
     await screen.getByRole("button", { name: "Toggle dropdown" }).click();
-    await screen.getByText("Remove").click();
+    const row = screen.getByText("Remove");
+    const rowContent = row.element();
+    await row.click();
 
-    await vi.waitFor(() =>
-      expect(screen.getByTestId("selected").element().textContent).toBe(
-        "remove",
-      ),
-    );
-    await vi.waitFor(() => expect(mainButtonText()).toContain("Remove"));
+    await expect
+      .element(screen.getByTestId("selected"))
+      .toHaveTextContent("remove");
+    const main = screen.getByRole("button", { name: "Remove" });
+    await expect.element(main).toBeInTheDocument();
+    const mainContent = main.element().querySelector("strong");
+    expect(mainContent).toHaveTextContent("Remove");
+    expect(mainContent).not.toBe(rowContent);
+    expect(rowContent).toBeInTheDocument();
   });
 });

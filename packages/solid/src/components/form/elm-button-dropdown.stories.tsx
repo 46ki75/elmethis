@@ -1,6 +1,7 @@
 import { createSignal } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
+import { ElmInlineIcon } from "../icon/elm-inline-icon";
 import {
   ElmButtonDropdown,
   type ElmButtonDropdownItem,
@@ -14,10 +15,26 @@ const OpenAI =
 const Claude =
   "https://registry.npmmirror.com/@lobehub/icons-static-svg/latest/files/icons/claude-color.svg";
 
+const ModelItem = (props: { label: string; icon: string }) => (
+  <>
+    <ElmInlineIcon src={props.icon} alt="" />
+    <span>{props.label}</span>
+  </>
+);
+
 const MODELS: ElmButtonDropdownItem[] = [
-  { id: "claude", label: "Claude Opus 4.7", icon: Claude },
-  { id: "gpt", label: "GPT-5.4 Mini", icon: OpenAI },
-  { id: "minimax", label: "MiniMax M2.5", icon: MiniMax },
+  {
+    id: "claude",
+    Content: () => <ModelItem label="Claude Opus 4.7" icon={Claude} />,
+  },
+  {
+    id: "gpt",
+    Content: () => <ModelItem label="GPT-5.4 Mini" icon={OpenAI} />,
+  },
+  {
+    id: "minimax",
+    Content: () => <ModelItem label="MiniMax M2.5" icon={MiniMax} />,
+  },
 ];
 
 const meta = {

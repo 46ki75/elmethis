@@ -7,8 +7,8 @@ import {
 } from "./elm-button-dropdown";
 
 const ITEMS: ElmButtonDropdownItem[] = [
-  { id: "save", label: "Save" },
-  { id: "delete", label: "Delete", disabled: true },
+  { id: "save", Content: () => <strong>Save</strong> },
+  { id: "delete", Content: () => "Delete", disabled: true },
 ];
 
 describe("[SSR] ElmButtonDropdown", () => {
@@ -21,7 +21,7 @@ describe("[SSR] ElmButtonDropdown", () => {
     expect(html).toContain("Delete");
   });
 
-  it("shows the placeholder when nothing is selected and the option once selected", () => {
+  it("renders selected item content in both the main button and menu", () => {
     const placeholder = renderToStaticMarkup(
       <ElmButtonDropdown label="Pick an action" items={ITEMS} />,
     );
@@ -34,10 +34,8 @@ describe("[SSR] ElmButtonDropdown", () => {
         items={ITEMS}
       />,
     );
-    // The main button now reflects the selected option, so the placeholder is
-    // gone and "Save" appears for both the main button and the menu row.
     expect(selected).not.toContain("Pick an action");
-    expect(selected.split("Save").length - 1).toBe(2);
+    expect(selected.match(/<strong>Save<\/strong>/g)).toHaveLength(2);
   });
 
   it("renders two buttons: the main action and the caret toggle", () => {
