@@ -52,6 +52,30 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
     );
   });
 
+  it("renders muted color labels and all nine swatches per hue", () => {
+    const rendered = render(() => <ElmColorPrimitiveSample />);
+
+    for (const hue of [
+      "red",
+      "orange",
+      "yellow",
+      "green",
+      "cyan",
+      "blue",
+      "purple",
+      "magenta",
+    ]) {
+      expect(rendered.getByText(`muted ${hue}`)).toBeInTheDocument();
+      for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
+        expect(
+          rendered.getByTitle(
+            `--elmethis-primitive-color-muted-${hue}-${step}`,
+          ),
+        ).toHaveTextContent(String(step));
+      }
+    }
+  });
+
   it("forwards a ref and native props while reactively merging class and style", () => {
     const [decorated, setDecorated] = createSignal(false);
     const onClick = vi.fn();

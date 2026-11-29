@@ -1,6 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { tokenVars } from "./token-vars";
 
+const CHROMATIC_HUES = [
+  "red",
+  "orange",
+  "yellow",
+  "green",
+  "cyan",
+  "blue",
+  "purple",
+  "magenta",
+];
+const COLOR_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+
 describe("tokenVars", () => {
   it("emits primitive leaves verbatim", () => {
     expect(tokenVars["--elmethis-primitive-color-blue-500"]).toBe("#68779f");
@@ -8,19 +20,21 @@ describe("tokenVars", () => {
   });
 
   it("emits complete chromatic scales as concrete hex colors", () => {
-    for (const hue of [
-      "red",
-      "orange",
-      "yellow",
-      "green",
-      "cyan",
-      "blue",
-      "purple",
-      "magenta",
-    ]) {
-      for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
+    for (const hue of CHROMATIC_HUES) {
+      for (const step of COLOR_STEPS) {
         expect(tokenVars[`--elmethis-primitive-color-${hue}-${step}`]).toMatch(
           /^#[\da-f]{6}$/,
+        );
+      }
+    }
+  });
+
+  it("emits complete muted chromatic scales as concrete hex colors", () => {
+    for (const hue of CHROMATIC_HUES) {
+      for (const step of COLOR_STEPS) {
+        const property = `--elmethis-primitive-color-muted-${hue}-${step}`;
+        expect(tokenVars[property]).toEqual(
+          expect.stringMatching(/^#[\da-f]{6}$/),
         );
       }
     }
@@ -41,6 +55,22 @@ describe("tokenVars", () => {
     );
     expect(tokenVars["--elmethis-color-surface-base"]).toBe(
       "light-dark(var(--elmethis-primitive-color-gold-200), var(--elmethis-primitive-color-slate-700))",
+    );
+  });
+
+  it.each([
+    ["accent-link-surface", "blue"],
+    ["accent-link-surface-visited", "purple"],
+    ["accent-info-surface", "blue"],
+    ["accent-success-surface", "green"],
+    ["accent-important-surface", "purple"],
+    ["accent-warning-surface", "yellow"],
+    ["accent-error-surface", "red"],
+    ...CHROMATIC_HUES.map((hue) => [`display-${hue}-surface`, hue] as const),
+  ])("maps %s to the muted %s endpoints", (suffix, hue) => {
+    const primitive = `--elmethis-primitive-color-muted-${hue}`;
+    expect(tokenVars[`--elmethis-color-${suffix}`]).toBe(
+      `light-dark(var(${primitive}-100), var(${primitive}-900))`,
     );
   });
 

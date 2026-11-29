@@ -26,14 +26,23 @@ export type SemanticValue =
 
 const PRIMITIVE_VALUES = {
   color: {
+    // Muted anchors target 42% of the original OKLCH chroma, holding lightness and hue constant.
     red: createColorScale("#e9dddd", "#ae6e6e", "#291313"),
+    "muted-red": createColorScale("#e4dfdf", "#967a7a", "#211817"),
     orange: createColorScale("#ebdfdb", "#b8816e", "#3f251c"),
+    "muted-orange": createColorScale("#e6e1df", "#a28a82", "#352a26"),
     yellow: createColorScale("#ebe6db", "#b09a66", "#332b19"),
+    "muted-yellow": createColorScale("#e8e6e2", "#a59c87", "#2f2c24"),
     green: createColorScale("#dde9e2", "#659878", "#15281d"),
+    "muted-green": createColorScale("#e2e7e4", "#7c9083", "#1e2521"),
     cyan: createColorScale("#dde9e7", "#6091a0", "#203b37"),
+    "muted-cyan": createColorScale("#e2e7e6", "#798c92", "#2d3836"),
     blue: createColorScale("#dde2e9", "#68779f", "#242d3e"),
+    "muted-blue": createColorScale("#e0e2e5", "#717889", "#292d34"),
     purple: createColorScale("#e3dde9", "#8d799f", "#271836"),
+    "muted-purple": createColorScale("#e1dfe4", "#877f8f", "#231d2a"),
     magenta: createColorScale("#eadce4", "#b17396", "#3c1f2f"),
+    "muted-magenta": createColorScale("#e4dfe2", "#9b818f", "#32262c"),
     slate: {
       100: "#d7d9e1",
       200: "#b0b5be",
@@ -118,6 +127,10 @@ const theme = (light: Ref, dark: Ref): SemanticValue => ({
 
 const { color, font } = primitive;
 
+const mutedSurface = (
+  hue: Extract<keyof typeof color, `muted-${string}`>,
+): SemanticValue => theme(color[hue][100], color[hue][900]);
+
 /**
  * Semantic tokens, keyed by the full kebab suffix that follows `--elmethis-`
  * (so `"color-accent-info-surface"` emits `--elmethis-color-accent-info-surface`).
@@ -152,28 +165,25 @@ export const semanticTokens = {
   ),
 
   // Accents
-  "color-accent-link-surface": theme(color.blue[100], color.blue[900]),
+  "color-accent-link-surface": mutedSurface("muted-blue"),
   "color-accent-link": common(color.blue[500]),
   "color-accent-link-visited": common(color.purple[500]),
-  "color-accent-link-surface-visited": theme(
-    color.purple[100],
-    color.purple[900],
-  ),
+  "color-accent-link-surface-visited": mutedSurface("muted-purple"),
 
   "color-accent-info": common(color.blue[500]),
-  "color-accent-info-surface": theme(color.blue[100], color.blue[900]),
+  "color-accent-info-surface": mutedSurface("muted-blue"),
 
   "color-accent-success": common(color.green[500]),
-  "color-accent-success-surface": theme(color.green[100], color.green[900]),
+  "color-accent-success-surface": mutedSurface("muted-green"),
 
   "color-accent-important": common(color.purple[500]),
-  "color-accent-important-surface": theme(color.purple[100], color.purple[900]),
+  "color-accent-important-surface": mutedSurface("muted-purple"),
 
   "color-accent-warning": common(color.yellow[500]),
-  "color-accent-warning-surface": theme(color.yellow[100], color.yellow[900]),
+  "color-accent-warning-surface": mutedSurface("muted-yellow"),
 
   "color-accent-error": common(color.red[500]),
-  "color-accent-error-surface": theme(color.red[100], color.red[900]),
+  "color-accent-error-surface": mutedSurface("muted-red"),
 
   // Surfaces
   "color-divider": theme(color.gold[300], color.slate[800]),
@@ -200,29 +210,26 @@ export const semanticTokens = {
 
   // Display
   "color-display-red": common(color.red[500]),
-  "color-display-red-surface": theme(color.red[100], color.red[900]),
+  "color-display-red-surface": mutedSurface("muted-red"),
 
   "color-display-orange": common(color.orange[500]),
-  "color-display-orange-surface": theme(color.orange[100], color.orange[900]),
+  "color-display-orange-surface": mutedSurface("muted-orange"),
 
   "color-display-yellow": common(color.yellow[500]),
-  "color-display-yellow-surface": theme(color.yellow[100], color.yellow[900]),
+  "color-display-yellow-surface": mutedSurface("muted-yellow"),
 
   "color-display-green": common(color.green[500]),
-  "color-display-green-surface": theme(color.green[100], color.green[900]),
+  "color-display-green-surface": mutedSurface("muted-green"),
 
   "color-display-cyan": common(color.cyan[500]),
-  "color-display-cyan-surface": theme(color.cyan[100], color.cyan[900]),
+  "color-display-cyan-surface": mutedSurface("muted-cyan"),
 
   "color-display-blue": common(color.blue[500]),
-  "color-display-blue-surface": theme(color.blue[100], color.blue[900]),
+  "color-display-blue-surface": mutedSurface("muted-blue"),
 
   "color-display-purple": common(color.purple[500]),
-  "color-display-purple-surface": theme(color.purple[100], color.purple[900]),
+  "color-display-purple-surface": mutedSurface("muted-purple"),
 
   "color-display-magenta": common(color.magenta[500]),
-  "color-display-magenta-surface": theme(
-    color.magenta[100],
-    color.magenta[900],
-  ),
+  "color-display-magenta-surface": mutedSurface("muted-magenta"),
 } satisfies Record<string, SemanticValue>;
