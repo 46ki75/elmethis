@@ -73,7 +73,7 @@ describe("generateDesignMd", () => {
       primary: "#c6b5a2",
       "primary-hover": "#c6b5a226",
       selection: "#c6b5a240",
-      "accent-error-surface": "#211817",
+      "accent-error-surface": "#3b2e2d",
       "display-cyan-surface": "#2d3836",
     });
     expect(light["accent-error"]).toBe(dark["accent-error"]);

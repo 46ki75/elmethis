@@ -127,9 +127,12 @@ const theme = (light: Ref, dark: Ref): SemanticValue => ({
 
 const { color, font } = primitive;
 
-const mutedSurface = (
-  hue: Extract<keyof typeof color, `muted-${string}`>,
-): SemanticValue => theme(color[hue][100], color[hue][900]);
+type MutedHue = Extract<keyof typeof color, `muted-${string}`>;
+
+const accentSurface = (hue: MutedHue): SemanticValue =>
+  theme(color[hue][100], color[hue][800]);
+const displaySurface = (hue: MutedHue): SemanticValue =>
+  theme(color[hue][100], color[hue][900]);
 
 /**
  * Semantic tokens, keyed by the full kebab suffix that follows `--elmethis-`
@@ -165,25 +168,25 @@ export const semanticTokens = {
   ),
 
   // Accents
-  "color-accent-link-surface": mutedSurface("muted-blue"),
+  "color-accent-link-surface": accentSurface("muted-blue"),
   "color-accent-link": common(color.blue[500]),
   "color-accent-link-visited": common(color.purple[500]),
-  "color-accent-link-surface-visited": mutedSurface("muted-purple"),
+  "color-accent-link-surface-visited": accentSurface("muted-purple"),
 
   "color-accent-info": common(color.blue[500]),
-  "color-accent-info-surface": mutedSurface("muted-blue"),
+  "color-accent-info-surface": accentSurface("muted-blue"),
 
   "color-accent-success": common(color.green[500]),
-  "color-accent-success-surface": mutedSurface("muted-green"),
+  "color-accent-success-surface": accentSurface("muted-green"),
 
   "color-accent-important": common(color.purple[500]),
-  "color-accent-important-surface": mutedSurface("muted-purple"),
+  "color-accent-important-surface": accentSurface("muted-purple"),
 
   "color-accent-warning": common(color.yellow[500]),
-  "color-accent-warning-surface": mutedSurface("muted-yellow"),
+  "color-accent-warning-surface": accentSurface("muted-yellow"),
 
   "color-accent-error": common(color.red[500]),
-  "color-accent-error-surface": mutedSurface("muted-red"),
+  "color-accent-error-surface": accentSurface("muted-red"),
 
   // Surfaces
   "color-divider": theme(color.gold[300], color.slate[800]),
@@ -210,26 +213,26 @@ export const semanticTokens = {
 
   // Display
   "color-display-red": common(color.red[500]),
-  "color-display-red-surface": mutedSurface("muted-red"),
+  "color-display-red-surface": displaySurface("muted-red"),
 
   "color-display-orange": common(color.orange[500]),
-  "color-display-orange-surface": mutedSurface("muted-orange"),
+  "color-display-orange-surface": displaySurface("muted-orange"),
 
   "color-display-yellow": common(color.yellow[500]),
-  "color-display-yellow-surface": mutedSurface("muted-yellow"),
+  "color-display-yellow-surface": displaySurface("muted-yellow"),
 
   "color-display-green": common(color.green[500]),
-  "color-display-green-surface": mutedSurface("muted-green"),
+  "color-display-green-surface": displaySurface("muted-green"),
 
   "color-display-cyan": common(color.cyan[500]),
-  "color-display-cyan-surface": mutedSurface("muted-cyan"),
+  "color-display-cyan-surface": displaySurface("muted-cyan"),
 
   "color-display-blue": common(color.blue[500]),
-  "color-display-blue-surface": mutedSurface("muted-blue"),
+  "color-display-blue-surface": displaySurface("muted-blue"),
 
   "color-display-purple": common(color.purple[500]),
-  "color-display-purple-surface": mutedSurface("muted-purple"),
+  "color-display-purple-surface": displaySurface("muted-purple"),
 
   "color-display-magenta": common(color.magenta[500]),
-  "color-display-magenta-surface": mutedSurface("muted-magenta"),
+  "color-display-magenta-surface": displaySurface("muted-magenta"),
 } satisfies Record<string, SemanticValue>;

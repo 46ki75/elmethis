@@ -66,13 +66,22 @@ describe("tokenVars", () => {
     ["accent-important-surface", "purple"],
     ["accent-warning-surface", "yellow"],
     ["accent-error-surface", "red"],
-    ...CHROMATIC_HUES.map((hue) => [`display-${hue}-surface`, hue] as const),
-  ])("maps %s to the muted %s endpoints", (suffix, hue) => {
+  ])("maps %s to muted %s shades 100 and 800", (suffix, hue) => {
     const primitive = `--elmethis-primitive-color-muted-${hue}`;
     expect(tokenVars[`--elmethis-color-${suffix}`]).toBe(
-      `light-dark(var(${primitive}-100), var(${primitive}-900))`,
+      `light-dark(var(${primitive}-100), var(${primitive}-800))`,
     );
   });
+
+  it.each(CHROMATIC_HUES)(
+    "maps the %s display surface to muted endpoints",
+    (hue) => {
+      const primitive = `--elmethis-primitive-color-muted-${hue}`;
+      expect(tokenVars[`--elmethis-color-display-${hue}-surface`]).toBe(
+        `light-dark(var(${primitive}-100), var(${primitive}-900))`,
+      );
+    },
+  );
 
   it("prefixes the flat semantic key with --elmethis-", () => {
     expect(tokenVars["--elmethis-color-accent-link-visited"]).toBeDefined();
