@@ -6,6 +6,7 @@ import {
   type ComponentPropsWithoutRef,
   type MouseEvent,
 } from "react";
+import { primitive } from "@elmethis/core/tokens";
 import { clsx } from "clsx";
 import { mdiFormatColorFill, mdiHexadecimal } from "@mdi/js";
 
@@ -27,20 +28,13 @@ const rgbToHex = (rgb: string): string | null => {
   return `#${channel(parts[0])}${channel(parts[1])}${channel(parts[2])}`;
 };
 
-const COLOR_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
-
-const PRIMITIVE_SCALES = [
-  { hue: "red", steps: COLOR_STEPS },
-  { hue: "orange", steps: COLOR_STEPS },
-  { hue: "yellow", steps: COLOR_STEPS },
-  { hue: "green", steps: COLOR_STEPS },
-  { hue: "cyan", steps: COLOR_STEPS },
-  { hue: "blue", steps: COLOR_STEPS },
-  { hue: "purple", steps: COLOR_STEPS },
-  { hue: "magenta", steps: COLOR_STEPS },
-  { hue: "slate", steps: COLOR_STEPS },
-  { hue: "gold", steps: COLOR_STEPS },
-];
+const PRIMITIVE_SCALES = Object.entries(primitive.color).map(
+  ([hue, scale]) => ({
+    hue,
+    label: hue.replaceAll("-", " "),
+    steps: Object.entries(scale),
+  }),
+);
 
 export const ElmColorPrimitiveSample = ({
   className,
@@ -135,30 +129,27 @@ export const ElmColorPrimitiveSample = ({
         </button>
       </div>
 
-      {PRIMITIVE_SCALES.map(({ hue, steps }) => (
+      {PRIMITIVE_SCALES.map(({ hue, label, steps }) => (
         <div key={hue} className={styles.group}>
-          <span className={styles["section-title"]}>{hue}</span>
+          <span className={styles["section-title"]}>{label}</span>
           <div className={styles.scale}>
-            {steps.map((step) => {
-              const token = `--elmethis-primitive-color-${hue}-${step}`;
-              return (
+            {steps.map(([step, token]) => (
+              <div
+                key={token.property}
+                className={styles.swatch}
+                style={{ gridColumn: String(Number(step) / 100) }}
+                data-copy-token={token.property}
+                title={token.property}
+              >
                 <div
-                  key={token}
-                  className={styles.swatch}
-                  style={{ gridColumn: String(step / 100) }}
-                  data-copy-token={token}
-                  title={token}
-                >
-                  <div
-                    className={styles["swatch-bg"]}
-                    style={{ backgroundColor: `var(${token})` }}
-                  ></div>
-                  <code className={styles["swatch-name"]}>
-                    {copiedToken === token ? "copied!" : step}
-                  </code>
-                </div>
-              );
-            })}
+                  className={styles["swatch-bg"]}
+                  style={{ backgroundColor: token.ref }}
+                />
+                <code className={styles["swatch-name"]}>
+                  {copiedToken === token.property ? "copied!" : step}
+                </code>
+              </div>
+            ))}
           </div>
         </div>
       ))}
