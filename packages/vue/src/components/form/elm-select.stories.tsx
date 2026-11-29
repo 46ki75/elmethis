@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
-import { ref } from "vue";
+import { onBeforeUnmount, ref } from "vue";
 import { mdiAccountOutline } from "@mdi/js";
 
 import { ElmSelect, type ElmSelectOption } from "./elm-select";
@@ -97,6 +97,40 @@ export const Controlled: Story = {
           <div>selected: {{ selectedOptionId ?? "none" }}</div>
         </div>
         <button @click="selectedOptionId = null">Clear selection</button>
+      </div>
+    `,
+  }),
+};
+
+export const LoadingAfterSelection: Story = {
+  render: (args) => ({
+    components: { ElmSelect },
+    setup() {
+      const selectedOptionId = ref<string | null>(null);
+      const isLoading = ref(false);
+      let timer: ReturnType<typeof setTimeout> | undefined;
+
+      onBeforeUnmount(() => clearTimeout(timer));
+
+      const handleSelectionChange = (id: string | null) => {
+        selectedOptionId.value = id;
+        isLoading.value = true;
+        clearTimeout(timer);
+        timer = setTimeout(() => (isLoading.value = false), 3000);
+      };
+
+      return { args, selectedOptionId, isLoading, handleSelectionChange };
+    },
+    template: `
+      <div>
+        <ElmSelect
+          v-bind="args"
+          :selected-option-id="selectedOptionId"
+          @update:selected-option-id="handleSelectionChange"
+          :is-loading="isLoading"
+          :aria-busy="isLoading"
+        />
+        <div role="status">{{ isLoading ? "Loading…" : "Ready" }}</div>
       </div>
     `,
   }),

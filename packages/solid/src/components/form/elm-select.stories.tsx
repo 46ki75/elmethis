@@ -1,4 +1,4 @@
-import { createSignal } from "solid-js";
+import { createSignal, onCleanup } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { mdiAccountOutline } from "@mdi/js";
 
@@ -91,4 +91,38 @@ const ControlledSelect = (props: ElmSelectProps) => {
 
 export const Controlled: Story = {
   render: (args) => <ControlledSelect {...args} />,
+};
+
+const LoadingAfterSelectionStory = (props: ElmSelectProps) => {
+  const [selectedOptionId, setSelectedOptionId] = createSignal<string | null>(
+    null,
+  );
+  const [isLoading, setIsLoading] = createSignal(false);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  onCleanup(() => clearTimeout(timer));
+
+  const handleSelectionChange = (id: string | null) => {
+    setSelectedOptionId(id);
+    setIsLoading(true);
+    clearTimeout(timer);
+    timer = setTimeout(() => setIsLoading(false), 3000);
+  };
+
+  return (
+    <div>
+      <ElmSelect
+        {...props}
+        selectedOptionId={selectedOptionId()}
+        onSelectedOptionIdChange={handleSelectionChange}
+        isLoading={isLoading()}
+        aria-busy={isLoading() ? "true" : "false"}
+      />
+      <div role="status">{isLoading() ? "Loading…" : "Ready"}</div>
+    </div>
+  );
+};
+
+export const LoadingAfterSelection: Story = {
+  render: (args) => <LoadingAfterSelectionStory {...args} />,
 };
