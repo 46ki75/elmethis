@@ -10,42 +10,50 @@ afterEach(() => {
 });
 
 describe("[Browser] color samples", () => {
-  it("passes a primitive token's computed hex value to the clipboard API", async () => {
+  it.each([
+    ["--elmethis-primitive-color-red-200", "#dbc1c0"],
+    ["--elmethis-primitive-color-muted-green-100", "#e2e7e4"],
+    ["--elmethis-primitive-color-muted-green-500", "#7c9083"],
+  ])("copies the computed hex value of %s", async (token, hex) => {
     const writeText = vi
       .spyOn(navigator.clipboard, "writeText")
       .mockResolvedValue();
     const rendered = render(() => <ElmColorPrimitiveSample />);
     const screen = page.elementLocator(rendered.baseElement);
-    const token = "--elmethis-primitive-color-red-200";
 
     await screen.getByRole("button").click();
     await screen.getByTitle(token).click();
 
-    await vi.waitFor(() => expect(writeText).toHaveBeenCalledWith("#dbc1c0"));
+    await vi.waitFor(() => expect(writeText).toHaveBeenCalledWith(hex));
     expect(rendered.getByTitle(token)).toHaveTextContent("copied!");
   });
 
-  it("resolves semantic hex values inside each swatch's theme panel", async () => {
-    const writeText = vi
-      .spyOn(navigator.clipboard, "writeText")
-      .mockResolvedValue();
-    const rendered = render(() => <ElmColorSemanticSample />);
-    const screen = page.elementLocator(rendered.baseElement);
-    const token = "--elmethis-color-surface-base";
-    const lightTarget = rendered.container.querySelector<HTMLElement>(
-      `[data-theme="light"] [data-copy-token="${token}"]`,
-    )!;
-    const darkTarget = rendered.container.querySelector<HTMLElement>(
-      `[data-theme="dark"] [data-copy-token="${token}"]`,
-    )!;
+  it.each([
+    ["--elmethis-color-surface-base", "#efecea", "#393e46"],
+    ["--elmethis-color-accent-success-surface", "#e2e7e4", "#333d37"],
+  ])(
+    "resolves %s inside each swatch's theme panel",
+    async (token, light, dark) => {
+      const writeText = vi
+        .spyOn(navigator.clipboard, "writeText")
+        .mockResolvedValue();
+      const rendered = render(() => <ElmColorSemanticSample />);
+      const screen = page.elementLocator(rendered.baseElement);
+      const lightTarget = rendered.container.querySelector<HTMLElement>(
+        `[data-theme="light"] [data-copy-token="${token}"]`,
+      )!;
+      const darkTarget = rendered.container.querySelector<HTMLElement>(
+        `[data-theme="dark"] [data-copy-token="${token}"]`,
+      )!;
 
-    await screen.getByRole("button").click();
-    fireEvent.click(lightTarget);
-    fireEvent.click(darkTarget);
+      await screen.getByRole("button").click();
+      fireEvent.click(lightTarget);
+      fireEvent.click(darkTarget);
 
-    await vi.waitFor(() => {
-      expect(writeText).toHaveBeenCalledWith("#efecea");
-      expect(writeText).toHaveBeenCalledWith("#393e46");
-    });
-  });
+      await vi.waitFor(() => {
+        expect(writeText).toHaveBeenNthCalledWith(1, light);
+        expect(writeText).toHaveBeenNthCalledWith(2, dark);
+      });
+    },
+  );
 });

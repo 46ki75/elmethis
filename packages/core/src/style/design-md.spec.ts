@@ -62,8 +62,8 @@ describe("generateDesignMd", () => {
       primary: "#a68c70",
       "primary-hover": "#a68c7026",
       selection: "#a68c7040",
-      "accent-error-surface": "#e9dddd",
-      "display-cyan-surface": "#dde9e7",
+      "accent-error-surface": "#e4dfdf",
+      "display-cyan-surface": "#e2e7e6",
     });
     expect(dark).toMatchObject({
       "box-shadow": "#242629",
@@ -73,8 +73,8 @@ describe("generateDesignMd", () => {
       primary: "#c6b5a2",
       "primary-hover": "#c6b5a226",
       selection: "#c6b5a240",
-      "accent-error-surface": "#291313",
-      "display-cyan-surface": "#203b37",
+      "accent-error-surface": "#3b2e2d",
+      "display-cyan-surface": "#2d3836",
     });
     expect(light["accent-error"]).toBe(dark["accent-error"]);
     expect(light["display-cyan"]).toBe(dark["display-cyan"]);
