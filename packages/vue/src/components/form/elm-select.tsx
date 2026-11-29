@@ -1,8 +1,11 @@
 import {
   defineComponent,
+  h,
   onBeforeUnmount,
   onMounted,
   ref,
+  toRaw,
+  type Component,
   type HTMLAttributes,
   type PropType,
 } from "vue";
@@ -15,8 +18,6 @@ import {
 } from "@mdi/js";
 
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
-import { ElmInlineIcon } from "../icon/elm-inline-icon";
-import { ElmInlineText } from "../typography/elm-inline-text";
 import { ElmCollapse } from "../containments/elm-collapse";
 
 import styles from "./elm-select.module.css";
@@ -24,11 +25,8 @@ import textStyles from "../../styles/text.module.css";
 
 export interface ElmSelectOption {
   id: string;
-  label: string;
-  /**
-   * Optional icon URL displayed alongside the option label.
-   */
-  icon?: string;
+  /** Rendered separately in the dropdown row and the selected preview. */
+  Content: Component;
 }
 
 export interface ElmSelectProps extends Omit<HTMLAttributes, "onChange"> {
@@ -152,11 +150,8 @@ export const ElmSelect = defineComponent({
           <div class={styles["body"]}>
             <div class={clsx(styles["selected-option"], textStyles.text)}>
               {selectedOption ? (
-                <div class={styles["option-content"]}>
-                  {selectedOption.icon && (
-                    <ElmInlineIcon src={selectedOption.icon} />
-                  )}
-                  <ElmInlineText>{selectedOption.label}</ElmInlineText>
+                <div key={selectedOption.id} class={styles["option-content"]}>
+                  {h(toRaw(selectedOption.Content))}
                 </div>
               ) : (
                 <div class={styles["fallback"]}>
@@ -183,8 +178,7 @@ export const ElmSelect = defineComponent({
                     color="var(--elmethis-color-primary-weak)"
                     size="0.75em"
                   />
-                  {option.icon && <ElmInlineIcon src={option.icon} />}
-                  <ElmInlineText>{option.label}</ElmInlineText>
+                  {h(toRaw(option.Content))}
                 </div>
               ))}
             </ElmCollapse>

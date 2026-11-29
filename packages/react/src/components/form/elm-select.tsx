@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type ComponentType,
   type ReactNode,
 } from "react";
 import { clsx } from "clsx";
@@ -14,8 +15,6 @@ import {
 } from "@mdi/js";
 
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
-import { ElmInlineIcon } from "../icon/elm-inline-icon";
-import { ElmInlineText } from "../typography/elm-inline-text";
 import { ElmCollapse } from "../containments/elm-collapse";
 import { useBindableSignal } from "../../hooks/use-bindable-signal";
 
@@ -24,11 +23,8 @@ import textStyles from "../../styles/text.module.css";
 
 export interface ElmSelectOption {
   id: string;
-  label: string;
-  /**
-   * Optional icon URL displayed alongside the option label.
-   */
-  icon?: string;
+  /** Rendered separately in the dropdown row and the selected preview. */
+  Content: ComponentType;
 }
 
 export interface ElmSelectProps extends Omit<
@@ -159,10 +155,7 @@ export const ElmSelect = ({
         <div className={clsx(styles["selected-option"], textStyles.text)}>
           {selectedOption ? (
             <div key={selectedOption.id} className={styles["option-content"]}>
-              {selectedOption.icon && (
-                <ElmInlineIcon src={selectedOption.icon} />
-              )}
-              <ElmInlineText>{selectedOption.label}</ElmInlineText>
+              <selectedOption.Content />
             </div>
           ) : (
             <div className={styles["fallback"]}>
@@ -189,8 +182,7 @@ export const ElmSelect = ({
                 color="var(--elmethis-color-primary-weak)"
                 size="0.75em"
               />
-              {option.icon && <ElmInlineIcon src={option.icon} />}
-              <ElmInlineText>{option.label}</ElmInlineText>
+              <option.Content />
             </div>
           ))}
         </ElmCollapse>

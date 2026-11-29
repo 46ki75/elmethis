@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { ElmSelect } from "./elm-select";
 
 const OPTIONS = [
-  { id: "a", label: "Apple" },
-  { id: "b", label: "Banana" },
+  { id: "a", Content: () => "Apple" },
+  { id: "b", Content: () => <strong>Banana</strong> },
 ];
 
 describe("[SSR] ElmSelect", () => {
@@ -42,7 +42,7 @@ describe("[SSR] ElmSelect", () => {
       />
     ));
 
-    expect(selected).toContain("Banana");
+    expect(selected.match(/Banana/g)).toHaveLength(2);
     expect(controlledNull).toContain("Select an option");
   });
 });

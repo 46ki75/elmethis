@@ -14,8 +14,8 @@ import {
 // browser, so they are exercised here rather than in the SSR layer.
 
 const ITEMS: ElmButtonDropdownItem[] = [
-  { id: "edit", label: "Edit" },
-  { id: "remove", label: "Remove" },
+  { id: "edit", Content: () => "Edit" },
+  { id: "remove", Content: () => <strong>Remove</strong> },
 ];
 
 const Harness = (props: {
@@ -56,7 +56,7 @@ describe("[CSR] ElmButtonDropdown", () => {
     await vi.waitFor(() => expect(expanded(caret.element())).toBe(false));
   });
 
-  test("selecting an item updates the displayed main button label", async () => {
+  test("selecting an item renders separate content in the main button", async () => {
     const screen = await render(<Harness />);
 
     // The main button starts on the placeholder label.
@@ -64,15 +64,16 @@ describe("[CSR] ElmButtonDropdown", () => {
 
     const caret = screen.getByRole("button", { name: "Toggle dropdown" });
     await caret.click();
-    await screen.getByText("Remove").click();
+    const row = screen.getByText("Remove");
+    const rowContent = row.element();
+    await row.click();
 
-    // The main action button now reflects the chosen option. It is the only
-    // <button> carrying that name — menu rows are <div>s.
-    await vi.waitFor(() =>
-      expect(
-        screen.getByRole("button", { name: "Remove" }).element(),
-      ).toBeTruthy(),
-    );
+    const main = screen.getByRole("button", { name: "Remove" });
+    await expect.element(main).toBeInTheDocument();
+    const mainContent = main.element().querySelector("strong");
+    expect(mainContent).toHaveTextContent("Remove");
+    expect(mainContent).not.toBe(rowContent);
+    expect(rowContent).toBeInTheDocument();
   });
 
   test("the main button fires onClick without opening the menu", async () => {

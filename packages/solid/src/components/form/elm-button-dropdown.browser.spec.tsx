@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 import { ElmButtonDropdown } from "./elm-button-dropdown";
 
 const ITEMS = [
-  { id: "edit", label: "Edit" },
-  { id: "remove", label: "Remove" },
+  { id: "edit", Content: () => "Edit" },
+  { id: "remove", Content: () => "Remove" },
 ];
 
 describe("[Browser] ElmButtonDropdown", () => {

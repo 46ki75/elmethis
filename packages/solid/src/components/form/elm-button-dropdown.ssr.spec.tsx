@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest";
 import { ElmButtonDropdown } from "./elm-button-dropdown";
 
 const ITEMS = [
-  { id: "save", label: "Save" },
-  { id: "delete", label: "Delete", disabled: true },
+  { id: "save", Content: () => <strong>Save</strong> },
+  { id: "delete", Content: () => "Delete", disabled: true },
 ];
 
 describe("[SSR] ElmButtonDropdown", () => {
@@ -49,7 +49,7 @@ describe("[SSR] ElmButtonDropdown", () => {
     ));
 
     expect(selected).not.toContain("Actions");
-    expect(selected.split("Save").length - 1).toBe(2);
+    expect(selected.match(/<strong[^>]*>Save<\/strong>/g)).toHaveLength(2);
     expect(selected.split(" disabled").length - 1).toBe(2);
     expect(controlledNull).toContain("Actions");
     expect(controlledNull.split(" disabled").length - 1).toBe(1);

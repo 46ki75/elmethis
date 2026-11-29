@@ -2,7 +2,9 @@ import { createSignal } from "solid-js";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { mdiAccountOutline } from "@mdi/js";
 
+import { ElmInlineIcon } from "../icon/elm-inline-icon";
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
+import { ElmInlineText } from "../typography/elm-inline-text";
 import {
   ElmSelect,
   type ElmSelectOption,
@@ -16,10 +18,26 @@ const OpenAI =
 const Claude =
   "https://registry.npmmirror.com/@lobehub/icons-static-svg/latest/files/icons/claude-color.svg";
 
+const ModelOption = (props: { label: string; icon: string }) => (
+  <>
+    <ElmInlineIcon src={props.icon} alt="" />
+    <ElmInlineText>{props.label}</ElmInlineText>
+  </>
+);
+
 const OPTIONS: ElmSelectOption[] = [
-  { id: "minimax", label: "MiniMax M2.5", icon: MiniMax },
-  { id: "gpt", label: "GPT-5.4 Mini", icon: OpenAI },
-  { id: "claude", label: "Claude Opus 4.7", icon: Claude },
+  {
+    id: "minimax",
+    Content: () => <ModelOption label="MiniMax M2.5" icon={MiniMax} />,
+  },
+  {
+    id: "gpt",
+    Content: () => <ModelOption label="GPT-5.4 Mini" icon={OpenAI} />,
+  },
+  {
+    id: "claude",
+    Content: () => <ModelOption label="Claude Opus 4.7" icon={Claude} />,
+  },
 ];
 
 const meta = {

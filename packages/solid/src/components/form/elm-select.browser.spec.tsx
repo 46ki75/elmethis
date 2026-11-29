@@ -19,8 +19,8 @@ const Harness = () => {
         selectedOptionId={selected()}
         onSelectedOptionIdChange={setSelected}
         options={[
-          { id: "a", label: "Apple" },
-          { id: "b", label: "Banana" },
+          { id: "a", Content: () => "Apple" },
+          { id: "b", Content: () => "Banana" },
         ]}
       />
     </div>
@@ -50,7 +50,7 @@ describe("[Browser] ElmSelect", () => {
       <ElmSelect
         data-testid="select"
         label="Fruit"
-        options={[{ id: "a", label: "Apple" }]}
+        options={[{ id: "a", Content: () => "Apple" }]}
         frameless
         style={{ transition: "none" }}
       />
@@ -78,7 +78,7 @@ describe("[Browser] ElmSelect", () => {
       <ElmSelect
         data-testid="enabled"
         label="Enabled"
-        options={[{ id: "a", label: "Apple" }]}
+        options={[{ id: "a", Content: () => "Apple" }]}
       />
     ));
     const screen = page.elementLocator(rendered.baseElement);

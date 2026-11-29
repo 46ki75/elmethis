@@ -4,6 +4,7 @@ import {
   useRef,
   useState,
   type ComponentPropsWithoutRef,
+  type ComponentType,
   type ReactNode,
 } from "react";
 import { clsx } from "clsx";
@@ -11,8 +12,6 @@ import { mdiChevronRight, mdiMenuDown } from "@mdi/js";
 
 import { ElmButton } from "./elm-button";
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
-import { ElmInlineIcon } from "../icon/elm-inline-icon";
-import { ElmInlineText } from "../typography/elm-inline-text";
 import { ElmCollapse } from "../containments/elm-collapse";
 import { useBindableSignal } from "../../hooks/use-bindable-signal";
 
@@ -21,11 +20,8 @@ import textStyles from "../../styles/text.module.css";
 
 export interface ElmButtonDropdownItem {
   id: string;
-  label: string;
-  /**
-   * Optional icon URL displayed alongside the item label.
-   */
-  icon?: string;
+  /** Non-interactive phrasing content rendered separately in the menu and main button. */
+  Content: ComponentType;
   /**
    * Whether the item is disabled and cannot be clicked.
    */
@@ -247,10 +243,7 @@ export const ElmButtonDropdown = ({
         onClick={() => onClick?.(selectedItem)}
       >
         {selectedItem ? (
-          <>
-            {selectedItem.icon && <ElmInlineIcon src={selectedItem.icon} />}
-            {selectedItem.label}
-          </>
+          <selectedItem.Content key={selectedItem.id} />
         ) : (
           <>
             {icon}
@@ -293,8 +286,7 @@ export const ElmButtonDropdown = ({
               color="var(--elmethis-color-primary-weak)"
               size="0.75em"
             />
-            {item.icon && <ElmInlineIcon src={item.icon} />}
-            <ElmInlineText>{item.label}</ElmInlineText>
+            <item.Content />
           </div>
         ))}
       </ElmCollapse>

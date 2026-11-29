@@ -10,11 +10,11 @@ import {
 // Item-click selection (clipped collapse list, per-item handlers, real layout
 // and outside-click) lives in elm-button-dropdown.browser.spec.tsx. The unit
 // layer covers the SSR shell: the two button segments, the placeholder, the
-// selected option's label, and the disable variants.
+// selected item content, and the disable variants.
 
 const ITEMS: ElmButtonDropdownItem[] = [
-  { id: "edit", label: "Edit" },
-  { id: "remove", label: "Remove", disabled: true },
+  { id: "edit", Content: () => h("strong", "Edit") },
+  { id: "remove", Content: () => "Remove", disabled: true },
 ];
 
 const render = (props: Record<string, unknown>) =>
@@ -36,14 +36,12 @@ describe("[SSR] ElmButtonDropdown", () => {
     expect(html).toContain("Choose an action");
   });
 
-  it("displays the selected option's label on the main button", async () => {
+  it("renders selected item content in both the main button and menu", async () => {
     const html = await render({
       label: "Choose an action",
       selectedOptionId: "edit",
     });
-    expect(html).toContain("Edit");
-    // The placeholder is replaced by the selection (SSR HTML has no serialized
-    // prop state to leak the placeholder string, unlike resumable frameworks).
+    expect(html.match(/<strong>Edit<\/strong>/g)).toHaveLength(2);
     expect(html).not.toContain("Choose an action");
   });
 

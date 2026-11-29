@@ -6,8 +6,8 @@ import { ElmSelect, type ElmSelectOption } from "./elm-select";
 import styles from "./elm-select.module.css";
 
 const OPTIONS: ElmSelectOption[] = [
-  { id: "a", label: "Apple" },
-  { id: "b", label: "Banana" },
+  { id: "a", Content: () => "Apple" },
+  { id: "b", Content: () => "Banana" },
 ];
 
 describe("[CSR] ElmSelect", () => {
@@ -63,6 +63,26 @@ describe("[CSR] ElmSelect", () => {
     expect(
       select.querySelector(`.${styles["selected-option"]}`),
     ).toHaveTextContent("Banana");
+  });
+
+  it("renders separate instances of custom option content in the row and preview", () => {
+    const AppleOption = () => <strong>Apple</strong>;
+    const rendered = render(() => (
+      <ElmSelect label="Fruit" options={[{ id: "a", Content: AppleOption }]} />
+    ));
+
+    fireEvent.click(rendered.getByText("Fruit"));
+    flush();
+    const rowContent = rendered.getByText("Apple", { selector: "strong" });
+    fireEvent.click(rowContent);
+    flush();
+
+    const previewContent = rendered.container.querySelector(
+      `.${styles["selected-option"]} strong`,
+    );
+    expect(previewContent).toHaveTextContent("Apple");
+    expect(rowContent).not.toBe(previewContent);
+    expect(rowContent.closest(`.${styles.option}`)).toBeInTheDocument();
   });
 
   it("treats null as controlled and follows parent updates", () => {

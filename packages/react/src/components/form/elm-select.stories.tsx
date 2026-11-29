@@ -3,7 +3,9 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { mdiAccountOutline } from "@mdi/js";
 
 import { ElmSelect, type ElmSelectOption } from "./elm-select";
+import { ElmInlineIcon } from "../icon/elm-inline-icon";
 import { ElmMdiIcon } from "../icon/elm-mdi-icon";
+import { ElmInlineText } from "../typography/elm-inline-text";
 
 const MiniMax =
   "https://registry.npmmirror.com/@lobehub/icons-static-svg/latest/files/icons/minimax-color.svg";
@@ -11,6 +13,13 @@ const OpenAI =
   "https://registry.npmmirror.com/@lobehub/icons-static-svg/latest/files/icons/openai.svg";
 const Claude =
   "https://registry.npmmirror.com/@lobehub/icons-static-svg/latest/files/icons/claude-color.svg";
+
+const ModelOption = ({ label, icon }: { label: string; icon: string }) => (
+  <>
+    <ElmInlineIcon src={icon} alt="" />
+    <ElmInlineText>{label}</ElmInlineText>
+  </>
+);
 
 const OPTIONS: ElmSelectOption[] = [
   {
@@ -43,7 +52,10 @@ const OPTIONS: ElmSelectOption[] = [
     label: "Anthropic: Claude Opus 4.7",
     icon: Claude,
   },
-];
+].map(({ id, label, icon }) => ({
+  id,
+  Content: () => <ModelOption label={label} icon={icon} />,
+}));
 
 const meta = {
   title: "Components/Form/elm-select",
