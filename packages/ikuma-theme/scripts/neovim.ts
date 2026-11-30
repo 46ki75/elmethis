@@ -36,6 +36,7 @@ function opaqueColor(color: string, background: string): string {
 function getVariant(mode: ColorMode) {
   const helpers = createTheme(mode);
   const background = helpers.v("background");
+  const selectedBackground = "#bda68b";
   const v: typeof helpers.v = (key, opacity) =>
     opaqueColor(helpers.v(key, opacity), background);
 
@@ -82,9 +83,13 @@ function getVariant(mode: ColorMode) {
     WinBarNC: { fg: v("secondaryForeground"), bg: v("activeBackground") },
     TabLine: { fg: v("secondaryForeground"), bg: v("activeBackground") },
     TabLineFill: { bg: v("activeBackground") },
-    TabLineSel: { fg: v("activeForeground"), bg: background, bold: true },
+    TabLineSel: {
+      fg: v("activeForeground"),
+      bg: selectedBackground,
+      bold: true,
+    },
     Pmenu: { fg: v("foreground"), bg: v("activeBackground") },
-    PmenuSel: { fg: v("primaryBright"), bg: "#bda68b" },
+    PmenuSel: { fg: v("primaryBright"), bg: selectedBackground },
     PmenuSbar: { bg: v("deepBackground") },
     PmenuThumb: { bg: v("primaryDim") },
     PmenuMatch: { fg: v("primary"), bold: true },
