@@ -84,7 +84,7 @@ function getVariant(mode: ColorMode) {
     TabLineFill: { bg: v("activeBackground") },
     TabLineSel: { fg: v("activeForeground"), bg: background, bold: true },
     Pmenu: { fg: v("foreground"), bg: v("activeBackground") },
-    PmenuSel: { fg: v("primaryBright"), bg: v("primaryDimDim") },
+    PmenuSel: { fg: v("primaryBright"), bg: "#bda68b" },
     PmenuSbar: { bg: v("deepBackground") },
     PmenuThumb: { bg: v("primaryDim") },
     PmenuMatch: { fg: v("primary"), bold: true },
