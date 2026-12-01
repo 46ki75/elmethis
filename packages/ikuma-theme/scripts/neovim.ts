@@ -96,7 +96,7 @@ function getVariant(mode: ColorMode) {
     PmenuMatchSel: { fg: v("primaryBright"), bold: true },
     WildMenu: { link: "PmenuSel" },
     Title: { fg: v("primary"), bold: true },
-    Directory: { link: "Normal" },
+    Directory: { fg: v("foreground") },
     EndOfBuffer: { fg: v("primaryDimDim") },
     NonText: { fg: "#949ba7" },
     Whitespace: { fg: v("primaryDim", "20") },
