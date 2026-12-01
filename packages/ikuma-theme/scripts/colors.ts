@@ -23,6 +23,7 @@ export const palette = {
   base0F: ["#ac8c71", "#ac8c71"], // deprecated, embedded tags
 
   // Extended accents
+  special: ["#c6b5a2", "#a68c70"],
   bgBrightest: ["#454c58", "#c1c9d1"],
   primaryDimDim: ["#5c5346", "#c4b89c"],
   primaryDim: ["#867b64", "#a89878"],
@@ -103,6 +104,7 @@ export const tokens = {
   enumMember: palette.base09,
   decorator: palette.base0D,
   regex: palette.base0C,
+  special: palette.special,
   builtin: palette.primaryBright,
   tag: palette.base08,
   attribute: palette.base08,
