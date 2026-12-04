@@ -53,9 +53,9 @@
     "@types/node": "26.6.5",
     "@vitest/coverage-v8": "^5.1.2",
     "concurrently": "^10.0.6",
-    "oxfmt": "0.80.0",
-    "oxlint": "1.95.0",
-    "oxlint-tsgolint": "7.0.2008",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "tsdown": "^0.23.0",
     "typescript": "5.9.3",
     "vitest": "^5.1.2"
