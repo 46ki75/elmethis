@@ -1,10 +1,18 @@
 [tasks.build]
 alias = "ikuma-theme:build"
-description = "Build VS Code, Shiki, Windows Terminal, and VSIX artifacts"
+description = "Build all theme artifacts and packages"
+depends = ["//packages/core:build"]
 run = "pnpm run build"
+
+[tasks."build:theme"]
+alias = "ikuma-theme:build:theme"
+description = "Generate themes without packaging them"
+depends = ["//packages/core:build"]
+run = "pnpm run build:theme"
 
 [tasks.dev]
 description = "Watch and regenerate theme artifacts"
+depends = ["//packages/core:build"]
 run = "pnpm run dev"
 
 [tasks.fmt]
@@ -17,10 +25,12 @@ run = "pnpm run fmt.check"
 
 [tasks.lint]
 description = "Lint theme package sources"
+depends = ["//packages/core:build"]
 run = "pnpm run lint"
 
 [tasks.typecheck]
 description = "Type-check theme package sources"
+depends = ["//packages/core:build"]
 run = "pnpm run build.types"
 
 [tasks."check:quick"]
@@ -32,4 +42,4 @@ depends = [":fmt-check", ":lint", ":typecheck"]
 alias = "ikuma-theme:check"
 description = "Run the complete theme package quality gate"
 depends = [":check:quick"]
-run = "pnpm run build"
+run = ["pnpm run build", "pnpm run test:neovim"]
