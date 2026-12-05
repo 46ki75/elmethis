@@ -13,7 +13,7 @@ describe("[SSR] ElmColorPrimitiveSample", () => {
       />
     ));
 
-    expect(html).toContain("--elmethis-primitive-color-blue-normal-500");
+    expect(html).toContain("--elmethis-primitive-color-blue-base-500");
     expect(html).toContain("--elmethis-primitive-color-blue-muted-500");
     expect(html).toContain("server-sample");
     expect(html).toContain('data-sample="primitive"');

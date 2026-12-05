@@ -13,14 +13,14 @@ const outFile = path.join(packageRoot, "dist/draw.io-config.json");
 
 const { color, font } = primitive;
 const displayColors = [
-  ["red", "Red", color.red],
-  ["orange", "Orange", color.orange],
-  ["yellow", "Yellow", color.yellow],
-  ["green", "Green", color.green],
-  ["cyan", "Cyan", color.cyan],
-  ["blue", "Blue", color.blue],
-  ["purple", "Purple", color.purple],
-  ["magenta", "Magenta", color.magenta],
+  ["red", "Red", color.red.base],
+  ["orange", "Orange", color.orange.base],
+  ["yellow", "Yellow", color.yellow.base],
+  ["green", "Green", color.green.base],
+  ["cyan", "Cyan", color.cyan.base],
+  ["blue", "Blue", color.blue.base],
+  ["purple", "Purple", color.purple.base],
+  ["magenta", "Magenta", color.magenta.base],
 ] as const;
 
 /** Converts a hex primitive token into draw.io's hashless palette format. */

@@ -29,7 +29,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
         expect(
           wrapper
             .find(
-              `[data-copy-token="--elmethis-primitive-color-${hue}-normal-${step}"]`,
+              `[data-copy-token="--elmethis-primitive-color-${hue}-base-${step}"]`,
             )
             .exists(),
         ).toBe(true);
@@ -40,7 +40,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
         .find('[data-copy-token="--elmethis-primitive-color-slate-700"]')
         .exists(),
     ).toBe(true);
-    expect(wrapper.text()).toContain("red");
+    expect(wrapper.text()).toContain("red base");
   });
 
   it("renders muted color labels and all nine swatches per hue", () => {
@@ -56,7 +56,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
       "purple",
       "magenta",
     ]) {
-      expect(wrapper.text()).toContain(`muted ${hue}`);
+      expect(wrapper.text()).toContain(`${hue} muted`);
       for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
         const token = `--elmethis-primitive-color-${hue}-muted-${step}`;
         expect(
@@ -86,7 +86,7 @@ describe("[SSR] ElmColorPrimitiveSample", () => {
     const html = await renderToString(
       createSSRApp({ render: () => h(ElmColorPrimitiveSample) }),
     );
-    expect(html).toContain("--elmethis-primitive-color-blue-normal-500");
+    expect(html).toContain("--elmethis-primitive-color-blue-base-500");
     expect(html).toContain("--elmethis-primitive-color-blue-muted-500");
   });
 });

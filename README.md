@@ -56,6 +56,23 @@ describes tool ownership and task conventions.
 For the subscription-backed chat server, see the
 [CopilotKit Codex setup](packages/copilotkit/README.md).
 
+## Color exports
+
+Run `mise run --silent core:build` to generate the palettes under `packages/core/dist/`.
+Import the JavaScript object with `import { colors } from "@elmethis/core/colors"`,
+read the JSON at `@elmethis/core/colors.json`, or load `colors.lua` from the
+installed package or build output with `dofile(path)`.
+
+All three formats contain the same hex colors (`#RRGGBB` or `#RRGGBBAA`), with
+primitive scales under `primitive` and resolved roles under `semantic.light`
+and `semantic.dark`. Paired hues nest `base` and `muted` under each hue;
+`slate` and `gold` have shades directly under the hue.
+For example, use `colors.primitive.red.base[500]` in JavaScript or
+`colors.primitive.red.base["500"]` in Lua. Shade keys are strings in Lua
+and JSON. CSS joins the path with hyphens: `--elmethis-primitive-color-red-base-500`.
+For web styling that follows the active color scheme, use semantic properties
+from `@elmethis/core/tokens.css`.
+
 ## Dependency security
 
 Review `pnpm audit --fix` overrides before installing: they can force incompatible

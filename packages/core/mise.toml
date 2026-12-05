@@ -1,6 +1,6 @@
 [tasks.build]
 alias = "core:build"
-description = "Build core modules, tokens, designs, and catalogs"
+description = "Build core modules, tokens, color palettes, designs, and catalogs"
 # The complete package check rebuilds dist internally. Serialize these writers before
 # dependent package checks consume core output.
 wait_for = [":check"]
