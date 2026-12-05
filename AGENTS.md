@@ -13,7 +13,7 @@ framework libraries are shipped as Storybooks to GitHub Pages.
 | Package                | Path                   | Published     | Purpose                                                                                                                                            |
 | ---------------------- | ---------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `@elmethis/core`       | `packages/core`        | yes           | Framework-agnostic hub: shared Zod schemas/types, design tokens, A2UI catalogs, language icons. Every framework lib depends on it (`workspace:^`). |
-| `@elmethis/draw.io`    | `packages/drawio`      | yes           | diagrams.net editor configuration generated from the public `@elmethis/core/tokens` entry point.                                                   |
+| `@elmethis/draw.io`    | `packages/drawio`      | no (private)  | Generates the diagrams.net editor configuration hosted on GitHub Pages.                                                                             |
 | `@elmethis/react`      | `packages/react`       | yes           | React 19 implementation with components and hooks. Storybook :19221                                                                                |
 | `@elmethis/solid`      | `packages/solid`       | yes           | SolidJS implementation with component parity and Solid-native primitives. Storybook :19241                                                         |
 | `@elmethis/vue`        | `packages/vue`         | yes           | Vue 3 implementation (authored in TSX); same component surface as React. Storybook :19231                                                          |
@@ -71,9 +71,9 @@ or accept repeated `--file` arguments. Pre-commit invokes `mise run check:quick`
   keep the same component surface (same names, same props) per framework idiom, but which framework
   originates a given component varies. Check `git log` for a component before assuming which
   framework is its source of truth.
-- **Three Storybooks to one GitHub Pages site.** `pages-deploy.yml` builds core, then each Storybook,
-  and assembles them under `/react`, `/solid`, and `/vue` (plus the A2UI catalog JSON).
-  Deploys on push to `main`.
+- **GitHub Pages deploys on push to `main`.** `pages-deploy.yml` runs `mise run pages:build`,
+  which assembles the Storybooks under `/react`, `/solid`, and `/vue`, the A2UI catalog JSON,
+  and the latest configuration at `/drawio/draw.io-config.json`.
 - **Ikuma Theme has two distribution targets.** Its unscoped package manifest is the VS Code
   extension (`46ki75.ikuma-theme`); `scripts/build-npm.ts` emits the separately published scoped
   Shiki package (`@46ki75/ikuma-theme`) under `dist/npm`. The framework libraries currently consume

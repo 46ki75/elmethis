@@ -1,35 +1,32 @@
-# `@elmethis/draw.io`
+# Elmethis draw.io configuration
 
-A [diagrams.net](https://www.diagrams.net/) editor configuration generated from
-the design tokens published by `@elmethis/core`.
+A [draw.io](https://app.diagrams.net/) editor configuration generated from
+`@elmethis/core` design tokens.
 
-## Use In diagrams.net
+## Use in draw.io
 
-1. Build `@elmethis/core`, then this package.
-2. Open **Extras > Configuration** in diagrams.net.
-3. Paste the contents of `dist/draw.io-config.json` into the JSON tab.
-4. Apply the configuration and reload the editor.
+1. Open the [hosted configuration JSON](https://46ki75.github.io/elmethis/drawio/draw.io-config.json) and copy its contents.
+2. In draw.io, open **Extras > Configuration** and paste the contents into the **JSON** tab.
+3. Click **Apply** and reload the editor.
 
-```sh
-pnpm --filter @elmethis/core run build
-pnpm --filter @elmethis/draw.io run build
-```
+The URL serves the latest GitHub Pages deployment. To update a pasted configuration,
+copy and apply the JSON again.
 
 The generated configuration uses explicit `light-dark()` color pairs with
 simple adaptive colors, Elmethis color palettes and named color schemes, and
 the Elmethis sans-serif and monospace fonts for shapes, connectors, standalone
 text, and SVG font embedding.
 
-## Package Export
+The configuration intentionally leaves `override`, editor layout, libraries,
+and keyboard behavior to the user or deployment.
 
-The generated JSON is available from the package root or the explicit
-`draw.io-config.json` subpath.
+## Build locally
 
-```ts
-import config from "@elmethis/draw.io" with { type: "json" };
+After [workspace setup](../../README.md#setup-and-tasks), run:
+
+```sh
+mise run --silent drawio:build
 ```
 
-The package includes matching Elmethis document and selected-element style
-presets. It intentionally does not set `override`, editor layout, libraries, or
-keyboard behavior. Those are user and deployment preferences rather than
-Elmethis design tokens.
+This builds core as needed and writes `packages/drawio/dist/draw.io-config.json`.
+The generator is private; new configurations are distributed through GitHub Pages, not npm.
