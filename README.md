@@ -67,8 +67,9 @@ installed package or build output with `dofile(path)`.
 
 All three formats contain the same hex colors (`#RRGGBB` or `#RRGGBBAA`), with
 primitive scales under `primitive` and resolved roles under `semantic.light`
-and `semantic.dark`. Paired hues nest `base` and `muted` under each hue;
-`slate` and `gold` have shades directly under the hue.
+and `semantic.dark`. Display hues such as `red` have `base`, `muted`, and
+`vivid` scales. `slate` and `gold` keep their base shades directly under the
+hue; `gold` also has nested `muted` and `vivid` scales.
 For example, use `colors.primitive.red.base[500]` in JavaScript or
 `colors.primitive.red.base["500"]` in Lua. Shade keys are strings in Lua
 and JSON. CSS joins the path with hyphens: `--elmethis-primitive-color-red-base-500`.

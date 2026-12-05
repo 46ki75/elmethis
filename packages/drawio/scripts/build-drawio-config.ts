@@ -12,6 +12,9 @@ const packageRoot = path.resolve(fileURLToPath(import.meta.url), "../..");
 const outFile = path.join(packageRoot, "dist/draw.io-config.json");
 
 const { color, font } = primitive;
+const goldBase = Object.entries(color.gold).filter(
+  (entry): entry is [string, PrimitiveToken] => "property" in entry[1],
+);
 const displayColors = [
   ["red", "Red", color.red.base],
   ["orange", "Orange", color.orange.base],
@@ -85,7 +88,7 @@ const addColorName = (cssValue: string, name: string): void => {
 for (const [scale, token] of Object.entries(color.slate)) {
   addColorName(token.value, `Slate ${scale}`);
 }
-for (const [scale, token] of Object.entries(color.gold)) {
+for (const [scale, token] of goldBase) {
   addColorName(token.value, `Gold ${scale}`);
 }
 for (const [name, label, scale] of displayColors) {
@@ -269,7 +272,7 @@ const config = {
     semanticColor("color-primary-weak"),
     semanticColor("color-primary"),
     semanticColor("color-primary-strong"),
-    ...Object.values(color.gold).map(paletteValue),
+    ...goldBase.map(([, token]) => paletteValue(token)),
     ...displayColors.flatMap(([, , { 100: surface, 500: base, 900: dark }]) => [
       paletteValue(surface),
       paletteValue(base),

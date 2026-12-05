@@ -78,16 +78,20 @@ type PrimitiveColorScale = {
   readonly steps: readonly (readonly [string, PrimitiveToken])[];
 };
 
-/** Enumerates primitive shade scales in display order, including unpaired colors. */
+/** Enumerates primitive shade scales in display order, including flat scales. */
 export const primitiveColorScales: readonly PrimitiveColorScale[] =
-  Object.entries(primitive.color).flatMap(([hue, group]) =>
-    "base" in group
-      ? Object.entries(group).map(([variant, scale]) => ({
-          label: `${hue} ${variant}`,
-          steps: Object.entries(scale),
-        }))
-      : [{ label: hue, steps: Object.entries(group) }],
-  );
+  Object.entries(primitive.color).flatMap(([hue, group]) => {
+    const steps: [string, PrimitiveToken][] = [];
+    const variants: PrimitiveColorScale[] = [];
+    for (const [key, value] of Object.entries(group)) {
+      if ("property" in value) {
+        steps.push([key, value]);
+      } else {
+        variants.push({ label: `${hue} ${key}`, steps: Object.entries(value) });
+      }
+    }
+    return steps.length ? [{ label: hue, steps }, ...variants] : variants;
+  });
 
 // --- Semantic layer --------------------------------------------------------
 
@@ -104,11 +108,11 @@ const theme = (light: Ref, dark: Ref): SemanticValue => ({
 
 const { color, font } = primitive;
 
-type PairedColor = { readonly muted: PrimitiveTree<ColorScale> };
+type ColorWithMutedScale = { readonly muted: PrimitiveTree<ColorScale> };
 
-const accentSurface = ({ muted }: PairedColor): SemanticValue =>
+const accentSurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
   theme(muted[100], muted[800]);
-const displaySurface = ({ muted }: PairedColor): SemanticValue =>
+const displaySurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
   theme(muted[100], muted[900]);
 
 /**
@@ -179,8 +183,8 @@ export const semanticTokens = {
 
   // Primary
   "color-primary": theme(color.gold[700], color.gold[500]),
-  "color-primary-weak": common(color.gold[600]),
-  "color-primary-strong": theme(color.gold[800], color.gold[400]),
+  "color-primary-weak": theme(color.gold.muted[700], color.gold.muted[500]),
+  "color-primary-strong": theme(color.gold.vivid[700], color.gold.vivid[500]),
   "color-primary-hover": common(
     "oklch(from var(--elmethis-color-primary) l c h / 15%)",
   ),

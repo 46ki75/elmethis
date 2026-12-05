@@ -52,29 +52,33 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
     );
   });
 
-  it("renders muted color labels and all nine swatches per hue", () => {
-    const rendered = render(() => <ElmColorPrimitiveSample />);
+  it.each(["muted", "vivid"])(
+    "renders %s labels and all nine swatches per hue",
+    (variant) => {
+      const rendered = render(() => <ElmColorPrimitiveSample />);
 
-    for (const hue of [
-      "red",
-      "orange",
-      "yellow",
-      "green",
-      "cyan",
-      "blue",
-      "purple",
-      "magenta",
-    ]) {
-      expect(rendered.getByText(`${hue} muted`)).toBeInTheDocument();
-      for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-        expect(
-          rendered.getByTitle(
-            `--elmethis-primitive-color-${hue}-muted-${step}`,
-          ),
-        ).toHaveTextContent(String(step));
+      for (const hue of [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "purple",
+        "magenta",
+        "gold",
+      ]) {
+        expect(rendered.getByText(`${hue} ${variant}`)).toBeInTheDocument();
+        for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
+          expect(
+            rendered.getByTitle(
+              `--elmethis-primitive-color-${hue}-${variant}-${step}`,
+            ),
+          ).toHaveTextContent(String(step));
+        }
       }
-    }
-  });
+    },
+  );
 
   it("forwards a ref and native props while reactively merging class and style", () => {
     const [decorated, setDecorated] = createSignal(false);

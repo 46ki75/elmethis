@@ -45,26 +45,30 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
     expect(container.textContent).toContain("red base");
   });
 
-  it("renders muted color labels and all nine swatches per hue", () => {
-    const { getByText, queryByTitle } = render(<ElmColorPrimitiveSample />);
+  it.each(["muted", "vivid"])(
+    "renders %s labels and all nine swatches per hue",
+    (variant) => {
+      const { getByText, queryByTitle } = render(<ElmColorPrimitiveSample />);
 
-    for (const hue of [
-      "red",
-      "orange",
-      "yellow",
-      "green",
-      "cyan",
-      "blue",
-      "purple",
-      "magenta",
-    ]) {
-      expect(getByText(`${hue} muted`)).toBeInTheDocument();
-      for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-        const token = `--elmethis-primitive-color-${hue}-muted-${step}`;
-        expect(queryByTitle(token)).toHaveAttribute("data-copy-token", token);
+      for (const hue of [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "purple",
+        "magenta",
+        "gold",
+      ]) {
+        expect(getByText(`${hue} ${variant}`)).toBeInTheDocument();
+        for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
+          const token = `--elmethis-primitive-color-${hue}-${variant}-${step}`;
+          expect(queryByTitle(token)).toHaveAttribute("data-copy-token", token);
+        }
       }
-    }
-  });
+    },
+  );
 
   it("defaults the copy-mode toggle to variable-name mode", () => {
     const { container } = render(<ElmColorPrimitiveSample />);
