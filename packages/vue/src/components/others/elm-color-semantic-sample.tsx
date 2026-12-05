@@ -5,6 +5,7 @@ import {
   type HTMLAttributes,
   type VNodeChild,
 } from "vue";
+import { computedSrgbToHex } from "@elmethis/core/colors";
 import { clsx } from "clsx";
 import { mdiFormatColorFill, mdiHexadecimal } from "@mdi/js";
 
@@ -14,17 +15,6 @@ import { ElmMdiIcon } from "../icon/elm-mdi-icon";
 export type ElmColorSemanticSampleProps = HTMLAttributes;
 
 type CopyMode = "variable" | "hex";
-
-// Convert a computed `rgb(...)`/`rgba(...)` string into a `#rrggbb` hex code.
-const rgbToHex = (rgb: string): string | null => {
-  const parts = rgb.match(/\d+(\.\d+)?/g);
-  if (!parts || parts.length < 3) {
-    return null;
-  }
-  const channel = (n: string) =>
-    Math.round(Number(n)).toString(16).padStart(2, "0");
-  return `#${channel(parts[0])}${channel(parts[1])}${channel(parts[2])}`;
-};
 
 const SURFACE_TOKENS = [
   "--elmethis-color-surface-sunken",
@@ -124,10 +114,10 @@ export const ElmColorSemanticSample = defineComponent({
         // returns the value matching the swatch the user actually clicked.
         const root = target.closest("[data-theme]") ?? document.documentElement;
         const probe = document.createElement("span");
-        probe.style.color = `var(${token})`;
+        probe.style.color = `color-mix(in srgb, var(${token}) 100%, transparent)`;
         probe.style.display = "none";
         root.appendChild(probe);
-        const hex = rgbToHex(window.getComputedStyle(probe).color);
+        const hex = computedSrgbToHex(window.getComputedStyle(probe).color);
         probe.remove();
         if (hex) {
           text = hex;

@@ -128,6 +128,8 @@ type ColorWithMutedScale = { readonly muted: PrimitiveTree<ColorScale> };
 
 const accentSurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
   theme(muted[100], muted[800]);
+const translucentAccentSurface = (accent: PrimitiveToken): SemanticValue =>
+  common(`oklch(from ${accent.ref} l c h / 10%)`);
 const displaySurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
   theme(muted[100], muted[900]);
 
@@ -171,19 +173,25 @@ export const semanticTokens = {
   "color-accent-link-surface-visited": accentSurface(color.purple),
 
   "color-accent-info": common(color.blue.base[500]),
-  "color-accent-info-surface": accentSurface(color.blue),
+  "color-accent-info-surface": translucentAccentSurface(color.blue.base[500]),
 
   "color-accent-success": common(color.green.base[500]),
-  "color-accent-success-surface": accentSurface(color.green),
+  "color-accent-success-surface": translucentAccentSurface(
+    color.green.base[500],
+  ),
 
   "color-accent-important": common(color.purple.base[500]),
-  "color-accent-important-surface": accentSurface(color.purple),
+  "color-accent-important-surface": translucentAccentSurface(
+    color.purple.base[500],
+  ),
 
   "color-accent-warning": common(color.yellow.base[500]),
-  "color-accent-warning-surface": accentSurface(color.yellow),
+  "color-accent-warning-surface": translucentAccentSurface(
+    color.yellow.base[500],
+  ),
 
   "color-accent-error": common(color.red.base[500]),
-  "color-accent-error-surface": accentSurface(color.red),
+  "color-accent-error-surface": translucentAccentSurface(color.red.base[500]),
 
   // Surfaces
   "color-divider": theme(color.gold[300], color.slate[800]),

@@ -98,17 +98,29 @@ describe("tokenVars", () => {
   it.each([
     ["accent-link-surface", "blue"],
     ["accent-link-surface-visited", "purple"],
-    ["accent-info-surface", "blue"],
-    ["accent-success-surface", "green"],
-    ["accent-important-surface", "purple"],
-    ["accent-warning-surface", "yellow"],
-    ["accent-error-surface", "red"],
   ])("maps %s to muted %s shades 100 and 800", (suffix, hue) => {
     const primitive = `--elmethis-primitive-color-${hue}-muted`;
     expect(tokenVars[`--elmethis-color-${suffix}`]).toBe(
       `light-dark(var(${primitive}-100), var(${primitive}-800))`,
     );
   });
+
+  it.each([
+    ["info", "blue"],
+    ["success", "green"],
+    ["important", "purple"],
+    ["warning", "yellow"],
+    ["error", "red"],
+  ])(
+    "uses %s's opaque foreground as a translucent surface tint",
+    (role, hue) => {
+      const ref = `var(--elmethis-primitive-color-${hue}-base-500)`;
+      expect(tokenVars[`--elmethis-color-accent-${role}`]).toBe(ref);
+      expect(tokenVars[`--elmethis-color-accent-${role}-surface`]).toBe(
+        `oklch(from ${ref} l c h / 10%)`,
+      );
+    },
+  );
 
   it.each(DISPLAY_HUES)(
     "maps the %s display surface to muted endpoints",

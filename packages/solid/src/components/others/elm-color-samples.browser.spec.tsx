@@ -30,7 +30,7 @@ describe("[Browser] color samples", () => {
 
   it.each([
     ["--elmethis-color-surface-base", "#efecea", "#393e46"],
-    ["--elmethis-color-accent-success-surface", "#e2e7e4", "#333d37"],
+    ["--elmethis-color-accent-success-surface", "#6598781a", "#6598781a"],
   ])(
     "resolves %s inside each swatch's theme panel",
     async (token, light, dark) => {

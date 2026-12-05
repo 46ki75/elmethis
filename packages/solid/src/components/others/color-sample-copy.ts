@@ -1,3 +1,4 @@
+import { computedSrgbToHex } from "@elmethis/core/colors";
 import { createSignal, onCleanup, type Accessor } from "solid-js";
 
 export type CopyMode = "variable" | "hex";
@@ -8,20 +9,6 @@ export interface ColorSampleCopyController {
   toggleCopyMode: () => void;
   copyToken: (event: MouseEvent) => Promise<void>;
 }
-
-const rgbToHex = (rgb: string): string | null => {
-  const parts = rgb.match(/\d+(?:\.\d+)?/g);
-  if (!parts || parts.length < 3) {
-    return null;
-  }
-
-  const channel = (part: string) =>
-    Math.max(0, Math.min(255, Math.round(Number(part))))
-      .toString(16)
-      .padStart(2, "0");
-
-  return `#${channel(parts[0])}${channel(parts[1])}${channel(parts[2])}`;
-};
 
 export const createColorSampleCopy = (): ColorSampleCopyController => {
   const [copiedToken, setCopiedToken] = createSignal<string | null>(null);
@@ -57,12 +44,12 @@ export const createColorSampleCopy = (): ColorSampleCopyController => {
         target.closest<HTMLElement>("[data-theme]") ??
         target.ownerDocument.documentElement;
       const probe = target.ownerDocument.createElement("span");
-      probe.style.color = `var(${token})`;
+      probe.style.color = `color-mix(in srgb, var(${token}) 100%, transparent)`;
       probe.style.display = "none";
       root.append(probe);
 
       try {
-        text = rgbToHex(view.getComputedStyle(probe).color) ?? token;
+        text = computedSrgbToHex(view.getComputedStyle(probe).color) ?? token;
       } finally {
         probe.remove();
       }
