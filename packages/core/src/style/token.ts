@@ -9,7 +9,7 @@ import { createColorScale } from "./color-scale";
 
 /** A primitive token knows the custom property that defines it. */
 export interface PrimitiveToken {
-  /** e.g. `--elmethis-primitive-color-blue-500` */
+  /** e.g. `--elmethis-primitive-color-blue-normal-500` */
   readonly property: string;
   /** the literal value, e.g. `#68779f` */
   readonly value: string;
@@ -85,11 +85,25 @@ type PrimitiveTree<T> = {
     : PrimitiveTree<T[K]>;
 };
 
+const primitiveSuffix = (path: readonly string[]): string => {
+  const [group, scale, step] = path;
+  // Keep the public TypeScript keys while grouping CSS color variants by hue.
+  if (group === "color" && path.length === 3) {
+    if (scale.startsWith("muted-")) {
+      return `color-${scale.slice("muted-".length)}-muted-${step}`;
+    }
+    if (`muted-${scale}` in PRIMITIVE_VALUES.color) {
+      return `color-${scale}-normal-${step}`;
+    }
+  }
+  return path.join("-");
+};
+
 const makePrimitive = (
   path: readonly string[],
   value: string,
 ): PrimitiveToken => {
-  const property = `--elmethis-primitive-${path.join("-")}`;
+  const property = `--elmethis-primitive-${primitiveSuffix(path)}`;
   return { property, value, ref: `var(${property})` };
 };
 
