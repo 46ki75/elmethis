@@ -41,12 +41,12 @@ describe("tokenVars", () => {
     expect(tokenVars["--elmethis-color-accent-link"]).toBe(
       "var(--elmethis-primitive-color-blue-base-500)",
     );
-    expect(tokenVars["--elmethis-color-neutral-weak"]).toBe(
-      "var(--elmethis-primitive-color-slate-300)",
-    );
   });
 
   it("emits themed tokens as light-dark() over primitive references", () => {
+    expect(tokenVars["--elmethis-color-neutral-weak"]).toBe(
+      "light-dark(var(--elmethis-primitive-color-slate-200), var(--elmethis-primitive-color-slate-400))",
+    );
     expect(tokenVars["--elmethis-color-divider"]).toBe(
       "light-dark(var(--elmethis-primitive-color-gold-300), var(--elmethis-primitive-color-slate-800))",
     );

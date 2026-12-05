@@ -174,7 +174,7 @@ export const semanticTokens = {
 
   // Neutral
   "color-neutral": theme(color.slate[400], color.slate[200]),
-  "color-neutral-weak": common(color.slate[300]),
+  "color-neutral-weak": theme(color.slate[200], color.slate[400]),
   "color-neutral-strong": theme(color.slate[500], color.slate[100]),
 
   // Primary
