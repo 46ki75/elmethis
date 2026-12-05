@@ -44,7 +44,7 @@ describe("generateDesignMd", () => {
       .sort();
 
     expect(Object.keys(colors).sort()).toEqual(semanticColorNames);
-    expect(Object.keys(colors)).toHaveLength(44);
+    expect(Object.keys(colors)).toHaveLength(46);
     expect(Object.keys(colors)).not.toContainEqual(
       expect.stringMatching(/^primitive-/),
     );
@@ -63,7 +63,8 @@ describe("generateDesignMd", () => {
       "primary-hover": "#a68c7026",
       selection: "#a68c7040",
       "accent-error-surface": "#ae6e6e1a",
-      "display-cyan-surface": "#e2e7e6",
+      "display-cyan-surface": "#6091a01a",
+      "display-lime-surface": "#86a25a1a",
     });
     expect(dark).toMatchObject({
       "box-shadow": "#242629",
@@ -74,7 +75,8 @@ describe("generateDesignMd", () => {
       "primary-hover": "#c6b5a226",
       selection: "#c6b5a240",
       "accent-error-surface": "#ae6e6e1a",
-      "display-cyan-surface": "#2d3836",
+      "display-cyan-surface": "#6091a01a",
+      "display-lime-surface": "#86a25a1a",
     });
     expect(light["accent-error"]).toBe(dark["accent-error"]);
     expect(light["display-cyan"]).toBe(dark["display-cyan"]);

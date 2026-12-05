@@ -126,12 +126,10 @@ const { color, font } = primitive;
 
 type ColorWithMutedScale = { readonly muted: PrimitiveTree<ColorScale> };
 
-const accentSurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
+const linkSurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
   theme(muted[100], muted[800]);
-const translucentAccentSurface = (accent: PrimitiveToken): SemanticValue =>
-  common(`oklch(from ${accent.ref} l c h / 10%)`);
-const displaySurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
-  theme(muted[100], muted[900]);
+const translucentSurface = (foreground: PrimitiveToken): SemanticValue =>
+  common(`oklch(from ${foreground.ref} l c h / 10%)`);
 
 /**
  * Semantic tokens, keyed by the full kebab suffix that follows `--elmethis-`
@@ -167,31 +165,25 @@ export const semanticTokens = {
   ),
 
   // Accents
-  "color-accent-link-surface": accentSurface(color.blue),
+  "color-accent-link-surface": linkSurface(color.blue),
   "color-accent-link": common(color.blue.base[500]),
   "color-accent-link-visited": common(color.purple.base[500]),
-  "color-accent-link-surface-visited": accentSurface(color.purple),
+  "color-accent-link-surface-visited": linkSurface(color.purple),
 
   "color-accent-info": common(color.blue.base[500]),
-  "color-accent-info-surface": translucentAccentSurface(color.blue.base[500]),
+  "color-accent-info-surface": translucentSurface(color.blue.base[500]),
 
   "color-accent-success": common(color.green.base[500]),
-  "color-accent-success-surface": translucentAccentSurface(
-    color.green.base[500],
-  ),
+  "color-accent-success-surface": translucentSurface(color.green.base[500]),
 
   "color-accent-important": common(color.purple.base[500]),
-  "color-accent-important-surface": translucentAccentSurface(
-    color.purple.base[500],
-  ),
+  "color-accent-important-surface": translucentSurface(color.purple.base[500]),
 
   "color-accent-warning": common(color.yellow.base[500]),
-  "color-accent-warning-surface": translucentAccentSurface(
-    color.yellow.base[500],
-  ),
+  "color-accent-warning-surface": translucentSurface(color.yellow.base[500]),
 
   "color-accent-error": common(color.red.base[500]),
-  "color-accent-error-surface": translucentAccentSurface(color.red.base[500]),
+  "color-accent-error-surface": translucentSurface(color.red.base[500]),
 
   // Surfaces
   "color-divider": theme(color.gold[300], color.slate[800]),
@@ -218,26 +210,29 @@ export const semanticTokens = {
 
   // Display
   "color-display-red": common(color.red.base[500]),
-  "color-display-red-surface": displaySurface(color.red),
+  "color-display-red-surface": translucentSurface(color.red.base[500]),
 
   "color-display-orange": common(color.orange.base[500]),
-  "color-display-orange-surface": displaySurface(color.orange),
+  "color-display-orange-surface": translucentSurface(color.orange.base[500]),
 
   "color-display-yellow": common(color.yellow.base[500]),
-  "color-display-yellow-surface": displaySurface(color.yellow),
+  "color-display-yellow-surface": translucentSurface(color.yellow.base[500]),
+
+  "color-display-lime": common(color.lime.base[500]),
+  "color-display-lime-surface": translucentSurface(color.lime.base[500]),
 
   "color-display-green": common(color.green.base[500]),
-  "color-display-green-surface": displaySurface(color.green),
+  "color-display-green-surface": translucentSurface(color.green.base[500]),
 
   "color-display-cyan": common(color.cyan.base[500]),
-  "color-display-cyan-surface": displaySurface(color.cyan),
+  "color-display-cyan-surface": translucentSurface(color.cyan.base[500]),
 
   "color-display-blue": common(color.blue.base[500]),
-  "color-display-blue-surface": displaySurface(color.blue),
+  "color-display-blue-surface": translucentSurface(color.blue.base[500]),
 
   "color-display-purple": common(color.purple.base[500]),
-  "color-display-purple-surface": displaySurface(color.purple),
+  "color-display-purple-surface": translucentSurface(color.purple.base[500]),
 
   "color-display-magenta": common(color.magenta.base[500]),
-  "color-display-magenta-surface": displaySurface(color.magenta),
+  "color-display-magenta-surface": translucentSurface(color.magenta.base[500]),
 } satisfies Record<string, SemanticValue>;

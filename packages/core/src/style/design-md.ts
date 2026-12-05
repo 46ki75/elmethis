@@ -49,8 +49,9 @@ Choose color in this order: semantic role, display preset, then a primitive only
 
 - Use \`neutral\` for body text, \`neutral-weak\` for secondary text, and \`neutral-strong\` for headings and emphasis.
 - Use \`surface-base\` for the page, \`surface-raised\` for containers, \`surface-sunken\` for inset regions, and \`divider\` for borders and separators.
-- Pair each \`accent-{role}\` foreground with its \`accent-{role}-surface\`. Available roles are link, info, success, important, warning, and error. Status surfaces are translucent; check text contrast against the resulting color on the actual backdrop.
+- Pair each \`accent-{role}\` foreground with its \`accent-{role}-surface\`. Available roles are link, info, success, important, warning, and error.
 - Reserve \`display-{color}\` and its matching surface for charts, legends, swatches, or content where the color itself is meaningful. Never substitute a display color for a semantic status.
+- Status and display surfaces are translucent. Check text contrast against the resulting color on the actual backdrop.
 - A frontmatter token such as \`surface-base\` maps to the CSS property \`--elmethis-color-surface-base\`.
 
 ## Typography

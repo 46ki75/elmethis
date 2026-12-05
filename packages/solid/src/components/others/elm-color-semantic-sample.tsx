@@ -64,9 +64,11 @@ const DISPLAY_PAIRS = [
   "red",
   "orange",
   "yellow",
+  "lime",
   "green",
   "cyan",
   "blue",
+  "purple",
   "magenta",
 ].map((hue) => ({
   foreground: `--elmethis-color-display-${hue}`,

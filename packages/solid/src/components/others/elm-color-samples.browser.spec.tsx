@@ -31,6 +31,9 @@ describe("[Browser] color samples", () => {
   it.each([
     ["--elmethis-color-surface-base", "#efecea", "#393e46"],
     ["--elmethis-color-accent-success-surface", "#6598781a", "#6598781a"],
+    ["--elmethis-color-display-red-surface", "#ae6e6e1a", "#ae6e6e1a"],
+    ["--elmethis-color-display-lime-surface", "#86a25a1a", "#86a25a1a"],
+    ["--elmethis-color-display-purple-surface", "#8d799f1a", "#8d799f1a"],
   ])(
     "resolves %s inside each swatch's theme panel",
     async (token, light, dark) => {
