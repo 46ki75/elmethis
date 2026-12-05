@@ -2,17 +2,35 @@ import { describe, expect, it } from "vitest";
 import { primitive, primitiveColorScales } from "./token";
 import { tokenVars } from "./token-vars";
 
-const DISPLAY_HUES = [
+const CHROMATIC_HUES = [
   "red",
   "orange",
   "yellow",
+  "lime",
   "green",
   "cyan",
   "blue",
   "purple",
   "magenta",
 ] as const;
+const DISPLAY_HUES = CHROMATIC_HUES.filter((hue) => hue !== "lime");
 const COLOR_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
+
+describe("primitiveColorScales", () => {
+  it("lists muted, base, and vivid in order within each hue", () => {
+    expect(primitiveColorScales.map(({ label }) => label)).toEqual([
+      ...CHROMATIC_HUES.flatMap((hue) => [
+        `${hue} muted`,
+        `${hue} base`,
+        `${hue} vivid`,
+      ]),
+      "slate",
+      "gold muted",
+      "gold",
+      "gold vivid",
+    ]);
+  });
+});
 
 describe("tokenVars", () => {
   it("emits primitive leaves verbatim", () => {
@@ -25,7 +43,7 @@ describe("tokenVars", () => {
   it.each(["base", "muted", "vivid"] as const)(
     "emits complete %s scales with separate hue and variant path segments",
     (variant) => {
-      for (const hue of [...DISPLAY_HUES, "lime"] as const) {
+      for (const hue of CHROMATIC_HUES) {
         for (const step of COLOR_STEPS) {
           const property = `--elmethis-primitive-color-${hue}-${variant}-${step}`;
           const token = primitive.color[hue][variant][step];
