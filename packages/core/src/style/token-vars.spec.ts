@@ -13,7 +13,6 @@ const CHROMATIC_HUES = [
   "purple",
   "magenta",
 ] as const;
-const DISPLAY_HUES = CHROMATIC_HUES.filter((hue) => hue !== "lime");
 const COLOR_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
 
 describe("primitiveColorScales", () => {
@@ -122,12 +121,13 @@ describe("tokenVars", () => {
     },
   );
 
-  it.each(DISPLAY_HUES)(
-    "maps the %s display surface to muted endpoints",
+  it.each(CHROMATIC_HUES)(
+    "uses %s's opaque display color as a translucent surface tint",
     (hue) => {
-      const primitive = `--elmethis-primitive-color-${hue}-muted`;
+      const ref = `var(--elmethis-primitive-color-${hue}-base-500)`;
+      expect(tokenVars[`--elmethis-color-display-${hue}`]).toBe(ref);
       expect(tokenVars[`--elmethis-color-display-${hue}-surface`]).toBe(
-        `light-dark(var(${primitive}-100), var(${primitive}-900))`,
+        `oklch(from ${ref} l c h / 10%)`,
       );
     },
   );

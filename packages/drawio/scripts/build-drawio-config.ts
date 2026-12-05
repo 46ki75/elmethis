@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { colors } from "@elmethis/core/colors";
 import {
   primitive,
   semanticTokens,
@@ -19,6 +20,7 @@ const displayColors = [
   ["red", "Red", color.red.base],
   ["orange", "Orange", color.orange.base],
   ["yellow", "Yellow", color.yellow.base],
+  ["lime", "Lime", color.lime.base],
   ["green", "Green", color.green.base],
   ["cyan", "Cyan", color.cyan.base],
   ["blue", "Blue", color.blue.base],
@@ -67,14 +69,8 @@ const semanticColor = (name: keyof typeof semanticTokens): string => {
   return `light-dark(${resolvePrimitiveRefs(token.light)}, ${resolvePrimitiveRefs(token.dark)})`;
 };
 
-/** Resolves a semantic color that must have the same value in every theme. */
-const commonSemanticColor = (name: keyof typeof semanticTokens): string => {
-  const token = semanticTokens[name];
-  if (!("common" in token)) {
-    throw new Error(`Expected ${name} to be a theme-independent color`);
-  }
-  return resolvePrimitiveRefs(token.common);
-};
+// Display foregrounds and surfaces are theme-independent.
+const displayPalette = colors.semantic.light;
 
 /** Normalizes a CSS color into the key format expected by draw.io colorNames. */
 const colorNameKey = (cssValue: string): string =>
@@ -95,10 +91,7 @@ for (const [name, label, scale] of displayColors) {
   for (const [step, token] of Object.entries(scale)) {
     addColorName(token.value, `${label} ${step}`);
   }
-  addColorName(
-    semanticColor(`color-display-${name}-surface`),
-    `${label} Surface`,
-  );
+  addColorName(displayPalette[`display-${name}-surface`], `${label} Surface`);
 }
 
 const namedSemanticColors = [
@@ -192,7 +185,7 @@ const config = {
   customColorSchemes: [
     [
       ...displayColors.flatMap(([name, label]) => {
-        const base = commonSemanticColor(`color-display-${name}`);
+        const base = displayPalette[`display-${name}`];
         return [
           {
             title: `Display ${label}`,
@@ -210,7 +203,7 @@ const config = {
           },
           {
             title: `Display ${label} 10% Fill`,
-            fill: `${base}1A`,
+            fill: displayPalette[`display-${name}-surface`],
             stroke: base,
             font: base,
             border: "4px solid",

@@ -31,6 +31,15 @@ describe("[CSR] ElmColorSemanticSample", () => {
     expect(wrapper.html()).toContain("Accent");
   });
 
+  it.each(["lime", "purple"])("shows the %s display surface", (hue) => {
+    const wrapper = mount(ElmColorSemanticSample);
+    expect(
+      wrapper.findAll(
+        `[data-copy-token="--elmethis-color-display-${hue}-surface"]`,
+      ),
+    ).toHaveLength(2);
+  });
+
   it("forwards a custom class onto the root", () => {
     const wrapper = mount(ElmColorSemanticSample, {
       attrs: { class: "custom-root" },
