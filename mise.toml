@@ -63,14 +63,15 @@ description = "Build every framework Storybook"
 depends = ["//...:storybook:build"]
 
 [tasks."pages:build"]
-description = "Build Storybooks and assemble the GitHub Pages site"
-depends = [":storybook:build"]
+description = "Build Storybooks and the draw.io configuration, then assemble the GitHub Pages site"
+depends = [":storybook:build", "//packages/drawio:build"]
 run = '''
 rm -rf ./pages-site
-mkdir -p ./pages-site/a2ui/v0_9
+mkdir -p ./pages-site/a2ui/v0_9 ./pages-site/drawio
 cp ./index.html ./pages-site/index.html
 cp -r ./packages/react/storybook-static ./pages-site/react
 cp -r ./packages/solid/storybook-static ./pages-site/solid
 cp -r ./packages/vue/storybook-static ./pages-site/vue
 cp ./packages/core/dist/a2ui/v0_9/notion_block_catalog.json ./pages-site/a2ui/v0_9/notion_block_catalog.json
+cp ./packages/drawio/dist/draw.io-config.json ./pages-site/drawio/
 '''
