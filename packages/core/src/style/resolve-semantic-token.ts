@@ -7,8 +7,7 @@ import {
 
 export type TokenTheme = "light" | "dark";
 
-const SEMANTIC_PROPERTY_PREFIX = "--elmethis-";
-const CSS_VAR_PATTERN = /var\((--elmethis-[a-z0-9-]+)\)/g;
+const CSS_VAR_PATTERN = /var\((--elmethis-([a-z0-9-]+))\)/g;
 const RELATIVE_ALPHA_PATTERN =
   /^oklch\(from (#[0-9a-f]{3}|#[0-9a-f]{6}|black|white) l c h \/ (\d+(?:\.\d+)?)(%)?\)$/i;
 
@@ -47,10 +46,8 @@ const withAlpha = (color: string, percentage: number): string => {
   const compact = namedColor.slice(1).toLowerCase();
   const rgb = compact.length === 3 ? compact.replace(/./g, "$&$&") : compact;
 
-  if (!namedColor.startsWith("#") || rgb.length !== 6) {
-    throw new Error(`Cannot apply alpha to unsupported color: ${color}`);
-  }
-  if (percentage < 0 || percentage > 100) {
+  // The relative-alpha pattern limits the color syntax and excludes negative amounts.
+  if (percentage > 100) {
     throw new Error(`Alpha percentage is outside 0-100: ${percentage}`);
   }
 
@@ -77,21 +74,12 @@ export const resolveSemanticToken = (
 
   const nextResolving = new Set(resolving).add(suffix);
   const raw = "common" in token ? token.common : token[theme];
-  const expanded = raw.replace(CSS_VAR_PATTERN, (_match, property: string) => {
-    const primitiveValue = primitiveValues.get(property);
-    if (primitiveValue !== undefined) {
-      return primitiveValue;
-    }
-
-    if (!property.startsWith(SEMANTIC_PROPERTY_PREFIX)) {
-      throw new Error(`Unsupported custom property reference: ${property}`);
-    }
-    return resolveSemanticToken(
-      property.slice(SEMANTIC_PROPERTY_PREFIX.length),
-      theme,
-      nextResolving,
-    );
-  });
+  const expanded = raw.replace(
+    CSS_VAR_PATTERN,
+    (_match, property: string, dependency: string) =>
+      primitiveValues.get(property) ??
+      resolveSemanticToken(dependency, theme, nextResolving),
+  );
   const relativeAlpha = expanded.match(RELATIVE_ALPHA_PATTERN);
 
   return relativeAlpha
