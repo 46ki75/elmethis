@@ -223,19 +223,25 @@ const style = {
   "warning.background": statusSurfaces.warning,
   "warning.border": statusSurfaces.warning,
   players: [
-    "#74ade8ff",
-    "#be5046ff",
-    "#bf956aff",
-    "#b477cfff",
-    "#6eb4bfff",
-    "#d07277ff",
-    "#dec184ff",
-    "#a1c181ff",
-  ].map((color) => ({
-    cursor: color,
-    background: color,
-    selection: withAlpha(color, "3d"),
-  })),
+    {
+      cursor: ui.accent,
+      background: withAlpha(ui.accent, "3d"),
+      selection: "#74ade83d",
+    },
+    ...[
+      "#be5046ff",
+      "#bf956aff",
+      "#b477cfff",
+      "#6eb4bfff",
+      "#d07277ff",
+      "#dec184ff",
+      "#a1c181ff",
+    ].map((color) => ({
+      cursor: color,
+      background: color,
+      selection: withAlpha(color, "3d"),
+    })),
+  ],
   syntax: {
     attribute: highlight(syntaxColors.variable),
     boolean: highlight(syntaxColors.keyword),

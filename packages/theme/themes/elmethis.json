@@ -153,8 +153,8 @@
         "warning.border": "#b09a6611",
         "players": [
           {
-            "cursor": "#74ade8ff",
-            "background": "#74ade8ff",
+            "cursor": "#c6b5a2",
+            "background": "#c6b5a23d",
             "selection": "#74ade83d"
           },
           {
