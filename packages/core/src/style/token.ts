@@ -78,19 +78,35 @@ type PrimitiveColorScale = {
   readonly steps: readonly (readonly [string, PrimitiveToken])[];
 };
 
-/** Enumerates primitive shade scales in display order, including flat scales. */
+const colorVariantRanks = new Map([
+  ["muted", 0],
+  ["base", 1],
+  ["vivid", 2],
+]);
+const colorVariantRank = (variant: string): number =>
+  colorVariantRanks.get(variant) ?? colorVariantRanks.size;
+
+/** Enumerates each hue's shade scales in muted, base, vivid display order. */
 export const primitiveColorScales: readonly PrimitiveColorScale[] =
   Object.entries(primitive.color).flatMap(([hue, group]) => {
     const steps: [string, PrimitiveToken][] = [];
-    const variants: PrimitiveColorScale[] = [];
+    const variants: [variant: string, scale: PrimitiveColorScale][] = [];
     for (const [key, value] of Object.entries(group)) {
       if ("property" in value) {
         steps.push([key, value]);
       } else {
-        variants.push({ label: `${hue} ${key}`, steps: Object.entries(value) });
+        variants.push([
+          key,
+          { label: `${hue} ${key}`, steps: Object.entries(value) },
+        ]);
       }
     }
-    return steps.length ? [{ label: hue, steps }, ...variants] : variants;
+    if (steps.length) {
+      variants.push(["base", { label: hue, steps }]);
+    }
+    return variants
+      .sort(([a], [b]) => colorVariantRank(a) - colorVariantRank(b))
+      .map(([, scale]) => scale);
   });
 
 // --- Semantic layer --------------------------------------------------------
