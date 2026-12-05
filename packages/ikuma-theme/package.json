@@ -29,7 +29,8 @@
     "fmt": "oxfmt --write ./scripts",
     "fmt.check": "oxfmt --check ./scripts",
     "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error --deny-warnings scripts",
-    "check": "pnpm run fmt.check && pnpm run lint && pnpm run build.types && pnpm run build",
+    "test:neovim": "node --test scripts/neovim.test.ts",
+    "check": "pnpm run fmt.check && pnpm run lint && pnpm run build.types && pnpm run build && pnpm run test:neovim",
     "check.ci": "pnpm run check",
     "prepublish:npm": "pnpm run build:npm",
     "publish:npm": "pnpm publish dist/npm",
@@ -50,6 +51,7 @@
     ]
   },
   "devDependencies": {
+    "@elmethis/core": "workspace:^",
     "@types/node": "^26.6.5",
     "@vscode/vsce": "^4.0.0",
     "oxfmt": "0.81.0",

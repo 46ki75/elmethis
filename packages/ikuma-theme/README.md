@@ -14,7 +14,7 @@ From the repository root, generate the themes and copy the standalone Lua
 colorscheme into your Neovim configuration:
 
 ```sh
-pnpm --filter ikuma-theme run build:theme
+mise run --silent ikuma-theme:build:theme
 mkdir -p ~/.config/nvim/colors
 cp packages/ikuma-theme/dist/neovim/colors/ikuma.lua ~/.config/nvim/colors/ikuma.lua
 ```
@@ -35,7 +35,9 @@ captures, LSP semantic tokens, diagnostics, diffs, and terminal colors. Changing
 `:set background=light` or `:set background=dark` automatically reloads the
 matching palette. Terminal colors apply to newly opened terminal buffers.
 
-After changing the shared palette, regenerate and copy the file again, then run
+The build resolves shared editor UI colors from the Elmethis palette into hex
+literals. Syntax, diagnostics, and terminal colors still use the Ikuma palette.
+After changing either palette, regenerate and copy the file again, then run
 `:colorscheme ikuma` to reload it.
 
 ## Shiki
@@ -74,7 +76,7 @@ Reload the Ghostty configuration after changing the theme.
 
 ## Development
 
-`pnpm --filter ikuma-theme run build` generates the VS Code theme, Neovim
+`mise run --silent ikuma-theme:build` generates the VS Code theme, Neovim
 colorscheme, OpenCode theme, Shiki package, Windows Terminal scheme, Ghostty
 themes, and VSIX. Edit `scripts/colors.ts` to change the shared palette and
 semantic color assignments.
