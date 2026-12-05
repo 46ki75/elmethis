@@ -11,7 +11,7 @@ afterEach(() => {
 
 describe("[Browser] color samples", () => {
   it.each([
-    ["--elmethis-primitive-color-red-normal-200", "#dbc1c0"],
+    ["--elmethis-primitive-color-red-base-200", "#dbc1c0"],
     ["--elmethis-primitive-color-green-muted-100", "#e2e7e4"],
     ["--elmethis-primitive-color-green-muted-500", "#7c9083"],
   ])("copies the computed hex value of %s", async (token, hex) => {

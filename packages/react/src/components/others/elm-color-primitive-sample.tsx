@@ -6,7 +6,7 @@ import {
   type ComponentPropsWithoutRef,
   type MouseEvent,
 } from "react";
-import { primitive } from "@elmethis/core/tokens";
+import { primitiveColorScales } from "@elmethis/core/tokens";
 import { clsx } from "clsx";
 import { mdiFormatColorFill, mdiHexadecimal } from "@mdi/js";
 
@@ -27,14 +27,6 @@ const rgbToHex = (rgb: string): string | null => {
     Math.round(Number(n)).toString(16).padStart(2, "0");
   return `#${channel(parts[0])}${channel(parts[1])}${channel(parts[2])}`;
 };
-
-const PRIMITIVE_SCALES = Object.entries(primitive.color).map(
-  ([hue, scale]) => ({
-    hue,
-    label: hue.replaceAll("-", " "),
-    steps: Object.entries(scale),
-  }),
-);
 
 export const ElmColorPrimitiveSample = ({
   className,
@@ -129,8 +121,8 @@ export const ElmColorPrimitiveSample = ({
         </button>
       </div>
 
-      {PRIMITIVE_SCALES.map(({ hue, label, steps }) => (
-        <div key={hue} className={styles.group}>
+      {primitiveColorScales.map(({ label, steps }) => (
+        <div key={label} className={styles.group}>
           <span className={styles["section-title"]}>{label}</span>
           <div className={styles.scale}>
             {steps.map(([step, token]) => (

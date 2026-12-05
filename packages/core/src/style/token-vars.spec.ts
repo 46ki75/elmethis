@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { primitive } from "./token";
 import { tokenVars } from "./token-vars";
 
 const CHROMATIC_HUES = [
@@ -10,24 +11,27 @@ const CHROMATIC_HUES = [
   "blue",
   "purple",
   "magenta",
-];
-const COLOR_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+] as const;
+const COLOR_STEPS = [100, 200, 300, 400, 500, 600, 700, 800, 900] as const;
 
 describe("tokenVars", () => {
   it("emits primitive leaves verbatim", () => {
-    expect(tokenVars["--elmethis-primitive-color-blue-normal-500"]).toBe(
+    expect(tokenVars["--elmethis-primitive-color-blue-base-500"]).toBe(
       "#68779f",
     );
     expect(tokenVars["--elmethis-primitive-color-gold-200"]).toBe("#efecea");
   });
 
-  it.each(["normal", "muted"])(
-    "emits complete %s chromatic scales as concrete hex colors",
+  it.each(["base", "muted"] as const)(
+    "emits complete %s scales with separate hue and variant path segments",
     (variant) => {
       for (const hue of CHROMATIC_HUES) {
         for (const step of COLOR_STEPS) {
           const property = `--elmethis-primitive-color-${hue}-${variant}-${step}`;
-          expect(tokenVars[property]).toMatch(/^#[\da-f]{6}$/);
+          const token = primitive.color[hue][variant][step];
+          expect(token.property).toBe(property);
+          expect(token.value).toMatch(/^#[\da-f]{6}$/);
+          expect(tokenVars[property]).toBe(token.value);
         }
       }
     },
@@ -35,7 +39,7 @@ describe("tokenVars", () => {
 
   it("references primitives from common semantic tokens", () => {
     expect(tokenVars["--elmethis-color-accent-link"]).toBe(
-      "var(--elmethis-primitive-color-blue-normal-500)",
+      "var(--elmethis-primitive-color-blue-base-500)",
     );
     expect(tokenVars["--elmethis-color-neutral-weak"]).toBe(
       "var(--elmethis-primitive-color-slate-300)",

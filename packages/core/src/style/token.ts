@@ -1,4 +1,5 @@
-import { createColorScale } from "./color-scale";
+import type { ColorScale } from "./color-scale";
+import { primitiveColors } from "./primitive-colors";
 
 /**
  * Design tokens for `@elmethis/core` — the single source of truth that the
@@ -9,7 +10,7 @@ import { createColorScale } from "./color-scale";
 
 /** A primitive token knows the custom property that defines it. */
 export interface PrimitiveToken {
-  /** e.g. `--elmethis-primitive-color-blue-normal-500` */
+  /** e.g. `--elmethis-primitive-color-blue-base-500` */
   readonly property: string;
   /** the literal value, e.g. `#68779f` */
   readonly value: string;
@@ -25,47 +26,7 @@ export type SemanticValue =
 // --- Primitive layer -------------------------------------------------------
 
 const PRIMITIVE_VALUES = {
-  color: {
-    // Muted anchors target 42% of the original OKLCH chroma, holding lightness and hue constant.
-    red: createColorScale("#e9dddd", "#ae6e6e", "#291313"),
-    "muted-red": createColorScale("#e4dfdf", "#967a7a", "#211817"),
-    orange: createColorScale("#ebdfdb", "#b8816e", "#3f251c"),
-    "muted-orange": createColorScale("#e6e1df", "#a28a82", "#352a26"),
-    yellow: createColorScale("#ebe6db", "#b09a66", "#332b19"),
-    "muted-yellow": createColorScale("#e8e6e2", "#a59c87", "#2f2c24"),
-    green: createColorScale("#dde9e2", "#659878", "#15281d"),
-    "muted-green": createColorScale("#e2e7e4", "#7c9083", "#1e2521"),
-    cyan: createColorScale("#dde9e7", "#6091a0", "#203b37"),
-    "muted-cyan": createColorScale("#e2e7e6", "#798c92", "#2d3836"),
-    blue: createColorScale("#dde2e9", "#68779f", "#242d3e"),
-    "muted-blue": createColorScale("#e0e2e5", "#717889", "#292d34"),
-    purple: createColorScale("#e3dde9", "#8d799f", "#271836"),
-    "muted-purple": createColorScale("#e1dfe4", "#877f8f", "#231d2a"),
-    magenta: createColorScale("#eadce4", "#b17396", "#3c1f2f"),
-    "muted-magenta": createColorScale("#e4dfe2", "#9b818f", "#32262c"),
-    slate: {
-      100: "#d7d9e1",
-      200: "#b0b5be",
-      300: "#949ba7",
-      400: "#6c7483",
-      500: "#555b67",
-      600: "#40444c",
-      700: "#393e46",
-      800: "#31353a",
-      900: "#242629",
-    },
-    gold: {
-      100: "#f7f5f4",
-      200: "#efecea",
-      300: "#d9d3cc",
-      400: "#cabfb2",
-      500: "#c6b5a2",
-      600: "#bda68b",
-      700: "#a68c70",
-      800: "#8e7356",
-      900: "#6e583f",
-    },
-  },
+  color: primitiveColors,
   font: {
     family: {
       // English primary is "DM Sans"; Japanese falls through to "Zen Kaku
@@ -85,25 +46,11 @@ type PrimitiveTree<T> = {
     : PrimitiveTree<T[K]>;
 };
 
-const primitiveSuffix = (path: readonly string[]): string => {
-  const [group, scale, step] = path;
-  // Keep the public TypeScript keys while grouping CSS color variants by hue.
-  if (group === "color" && path.length === 3) {
-    if (scale.startsWith("muted-")) {
-      return `color-${scale.slice("muted-".length)}-muted-${step}`;
-    }
-    if (`muted-${scale}` in PRIMITIVE_VALUES.color) {
-      return `color-${scale}-normal-${step}`;
-    }
-  }
-  return path.join("-");
-};
-
 const makePrimitive = (
   path: readonly string[],
   value: string,
 ): PrimitiveToken => {
-  const property = `--elmethis-primitive-${primitiveSuffix(path)}`;
+  const property = `--elmethis-primitive-${path.join("-")}`;
   return { property, value, ref: `var(${property})` };
 };
 
@@ -122,9 +69,25 @@ const buildPrimitives = <T extends Record<string, unknown>>(
   return out as PrimitiveTree<T>;
 };
 
-/** Primitive tokens, addressable as `primitive.color.blue[500]`. */
+/** Primitive tokens, addressable as `primitive.color.blue.base[500]`. */
 export const primitive: PrimitiveTree<typeof PRIMITIVE_VALUES> =
   buildPrimitives(PRIMITIVE_VALUES, []);
+
+type PrimitiveColorScale = {
+  readonly label: string;
+  readonly steps: readonly (readonly [string, PrimitiveToken])[];
+};
+
+/** Enumerates primitive shade scales in display order, including unpaired colors. */
+export const primitiveColorScales: readonly PrimitiveColorScale[] =
+  Object.entries(primitive.color).flatMap(([hue, group]) =>
+    "base" in group
+      ? Object.entries(group).map(([variant, scale]) => ({
+          label: `${hue} ${variant}`,
+          steps: Object.entries(scale),
+        }))
+      : [{ label: hue, steps: Object.entries(group) }],
+  );
 
 // --- Semantic layer --------------------------------------------------------
 
@@ -141,12 +104,12 @@ const theme = (light: Ref, dark: Ref): SemanticValue => ({
 
 const { color, font } = primitive;
 
-type MutedHue = Extract<keyof typeof color, `muted-${string}`>;
+type PairedColor = { readonly muted: PrimitiveTree<ColorScale> };
 
-const accentSurface = (hue: MutedHue): SemanticValue =>
-  theme(color[hue][100], color[hue][800]);
-const displaySurface = (hue: MutedHue): SemanticValue =>
-  theme(color[hue][100], color[hue][900]);
+const accentSurface = ({ muted }: PairedColor): SemanticValue =>
+  theme(muted[100], muted[800]);
+const displaySurface = ({ muted }: PairedColor): SemanticValue =>
+  theme(muted[100], muted[900]);
 
 /**
  * Semantic tokens, keyed by the full kebab suffix that follows `--elmethis-`
@@ -182,25 +145,25 @@ export const semanticTokens = {
   ),
 
   // Accents
-  "color-accent-link-surface": accentSurface("muted-blue"),
-  "color-accent-link": common(color.blue[500]),
-  "color-accent-link-visited": common(color.purple[500]),
-  "color-accent-link-surface-visited": accentSurface("muted-purple"),
+  "color-accent-link-surface": accentSurface(color.blue),
+  "color-accent-link": common(color.blue.base[500]),
+  "color-accent-link-visited": common(color.purple.base[500]),
+  "color-accent-link-surface-visited": accentSurface(color.purple),
 
-  "color-accent-info": common(color.blue[500]),
-  "color-accent-info-surface": accentSurface("muted-blue"),
+  "color-accent-info": common(color.blue.base[500]),
+  "color-accent-info-surface": accentSurface(color.blue),
 
-  "color-accent-success": common(color.green[500]),
-  "color-accent-success-surface": accentSurface("muted-green"),
+  "color-accent-success": common(color.green.base[500]),
+  "color-accent-success-surface": accentSurface(color.green),
 
-  "color-accent-important": common(color.purple[500]),
-  "color-accent-important-surface": accentSurface("muted-purple"),
+  "color-accent-important": common(color.purple.base[500]),
+  "color-accent-important-surface": accentSurface(color.purple),
 
-  "color-accent-warning": common(color.yellow[500]),
-  "color-accent-warning-surface": accentSurface("muted-yellow"),
+  "color-accent-warning": common(color.yellow.base[500]),
+  "color-accent-warning-surface": accentSurface(color.yellow),
 
-  "color-accent-error": common(color.red[500]),
-  "color-accent-error-surface": accentSurface("muted-red"),
+  "color-accent-error": common(color.red.base[500]),
+  "color-accent-error-surface": accentSurface(color.red),
 
   // Surfaces
   "color-divider": theme(color.gold[300], color.slate[800]),
@@ -226,27 +189,27 @@ export const semanticTokens = {
   ),
 
   // Display
-  "color-display-red": common(color.red[500]),
-  "color-display-red-surface": displaySurface("muted-red"),
+  "color-display-red": common(color.red.base[500]),
+  "color-display-red-surface": displaySurface(color.red),
 
-  "color-display-orange": common(color.orange[500]),
-  "color-display-orange-surface": displaySurface("muted-orange"),
+  "color-display-orange": common(color.orange.base[500]),
+  "color-display-orange-surface": displaySurface(color.orange),
 
-  "color-display-yellow": common(color.yellow[500]),
-  "color-display-yellow-surface": displaySurface("muted-yellow"),
+  "color-display-yellow": common(color.yellow.base[500]),
+  "color-display-yellow-surface": displaySurface(color.yellow),
 
-  "color-display-green": common(color.green[500]),
-  "color-display-green-surface": displaySurface("muted-green"),
+  "color-display-green": common(color.green.base[500]),
+  "color-display-green-surface": displaySurface(color.green),
 
-  "color-display-cyan": common(color.cyan[500]),
-  "color-display-cyan-surface": displaySurface("muted-cyan"),
+  "color-display-cyan": common(color.cyan.base[500]),
+  "color-display-cyan-surface": displaySurface(color.cyan),
 
-  "color-display-blue": common(color.blue[500]),
-  "color-display-blue-surface": displaySurface("muted-blue"),
+  "color-display-blue": common(color.blue.base[500]),
+  "color-display-blue-surface": displaySurface(color.blue),
 
-  "color-display-purple": common(color.purple[500]),
-  "color-display-purple-surface": displaySurface("muted-purple"),
+  "color-display-purple": common(color.purple.base[500]),
+  "color-display-purple-surface": displaySurface(color.purple),
 
-  "color-display-magenta": common(color.magenta[500]),
-  "color-display-magenta-surface": displaySurface("muted-magenta"),
+  "color-display-magenta": common(color.magenta.base[500]),
+  "color-display-magenta-surface": displaySurface(color.magenta),
 } satisfies Record<string, SemanticValue>;

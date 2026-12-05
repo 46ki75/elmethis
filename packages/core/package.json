@@ -34,6 +34,18 @@
         "default": "./dist/tokens.cjs"
       }
     },
+    "./colors": {
+      "import": {
+        "types": "./dist/colors.d.mts",
+        "default": "./dist/colors.mjs"
+      },
+      "require": {
+        "types": "./dist/colors.d.cts",
+        "default": "./dist/colors.cjs"
+      }
+    },
+    "./colors.json": "./dist/colors.json",
+    "./colors.lua": "./dist/colors.lua",
     "./stylelint": {
       "import": {
         "types": "./dist/stylelint.d.mts",
@@ -58,7 +70,7 @@
     "**/*.css"
   ],
   "scripts": {
-    "build": "tsdown && tsx scripts/emit-catalog.ts && tsx scripts/build-tokens.ts && tsx scripts/build-design-md.ts",
+    "build": "tsdown && tsx scripts/emit-catalog.ts && tsx scripts/build-tokens.ts && tsx scripts/build-colors.ts && tsx scripts/build-design-md.ts",
     "build.design": "tsx scripts/build-design-md.ts",
     "build.types": "exit 0",
     "dev": "tsdown --watch",

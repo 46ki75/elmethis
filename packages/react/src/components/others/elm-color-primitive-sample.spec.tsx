@@ -31,7 +31,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
       for (const step of [200, 300, 400, 600, 700, 800]) {
         expect(
           container.querySelector(
-            `[data-copy-token="--elmethis-primitive-color-${hue}-normal-${step}"]`,
+            `[data-copy-token="--elmethis-primitive-color-${hue}-base-${step}"]`,
           ),
         ).not.toBeNull();
       }
@@ -41,8 +41,8 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
         '[data-copy-token="--elmethis-primitive-color-slate-700"]',
       ),
     ).not.toBeNull();
-    // Section title for the hue group.
-    expect(container.textContent).toContain("red");
+    // Section title for the base scale.
+    expect(container.textContent).toContain("red base");
   });
 
   it("renders muted color labels and all nine swatches per hue", () => {
@@ -58,7 +58,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
       "purple",
       "magenta",
     ]) {
-      expect(getByText(`muted ${hue}`)).toBeInTheDocument();
+      expect(getByText(`${hue} muted`)).toBeInTheDocument();
       for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
         const token = `--elmethis-primitive-color-${hue}-muted-${step}`;
         expect(queryByTitle(token)).toHaveAttribute("data-copy-token", token);
@@ -86,7 +86,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
 describe("[SSR] ElmColorPrimitiveSample", () => {
   it("server HTML includes the primitive swatch tokens", () => {
     const html = renderToStaticMarkup(<ElmColorPrimitiveSample />);
-    expect(html).toContain("--elmethis-primitive-color-blue-normal-500");
+    expect(html).toContain("--elmethis-primitive-color-blue-base-500");
     expect(html).toContain("--elmethis-primitive-color-blue-muted-500");
   });
 });

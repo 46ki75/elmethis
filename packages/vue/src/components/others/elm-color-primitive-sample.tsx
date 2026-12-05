@@ -4,7 +4,7 @@ import {
   ref,
   type HTMLAttributes,
 } from "vue";
-import { primitive } from "@elmethis/core/tokens";
+import { primitiveColorScales } from "@elmethis/core/tokens";
 import { clsx } from "clsx";
 import { mdiFormatColorFill, mdiHexadecimal } from "@mdi/js";
 
@@ -25,14 +25,6 @@ const rgbToHex = (rgb: string): string | null => {
     Math.round(Number(n)).toString(16).padStart(2, "0");
   return `#${channel(parts[0])}${channel(parts[1])}${channel(parts[2])}`;
 };
-
-const PRIMITIVE_SCALES = Object.entries(primitive.color).map(
-  ([hue, scale]) => ({
-    hue,
-    label: hue.replaceAll("-", " "),
-    steps: Object.entries(scale),
-  }),
-);
 
 export const ElmColorPrimitiveSample = defineComponent({
   name: "ElmColorPrimitiveSample",
@@ -117,8 +109,8 @@ export const ElmColorPrimitiveSample = defineComponent({
           </button>
         </div>
 
-        {PRIMITIVE_SCALES.map(({ hue, label, steps }) => (
-          <div key={hue} class={styles.group}>
+        {primitiveColorScales.map(({ label, steps }) => (
+          <div key={label} class={styles.group}>
             <span class={styles["section-title"]}>{label}</span>
             <div class={styles.scale}>
               {steps.map(([step, token]) => (
