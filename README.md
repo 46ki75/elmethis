@@ -11,11 +11,9 @@ implementations.
 | `@elmethis/draw.io` | Generates the [draw.io configuration][drawio] for GitHub Pages |
 | `@elmethis/react`   | React 19 components and hooks                                  |
 | `@elmethis/solid`   | SolidJS components and reactive primitives                     |
-| `@elmethis/theme`   | [Elmethis Dark][zed-theme] theme for Zed                        |
 | `@elmethis/vue`     | Vue 3 components authored in TSX                               |
 
 [drawio]: packages/drawio/README.md
-[zed-theme]: packages/theme/README.md
 
 ## Setup and tasks
 
