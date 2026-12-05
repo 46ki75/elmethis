@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { primitive } from "./token";
+import { primitive, primitiveColorScales } from "./token";
 import { tokenVars } from "./token-vars";
 
 const CHROMATIC_HUES = [
@@ -22,7 +22,7 @@ describe("tokenVars", () => {
     expect(tokenVars["--elmethis-primitive-color-gold-200"]).toBe("#efecea");
   });
 
-  it.each(["base", "muted"] as const)(
+  it.each(["base", "muted", "vivid"] as const)(
     "emits complete %s scales with separate hue and variant path segments",
     (variant) => {
       for (const hue of CHROMATIC_HUES) {
@@ -33,6 +33,28 @@ describe("tokenVars", () => {
           expect(token.value).toMatch(/^#[\da-f]{6}$/);
           expect(tokenVars[property]).toBe(token.value);
         }
+      }
+    },
+  );
+
+  it.each(["muted", "vivid"] as const)(
+    "displays and emits a complete gold %s scale alongside the base shades",
+    (variant) => {
+      const scale = primitiveColorScales.find(
+        ({ label }) => label === `gold ${variant}`,
+      );
+      expect(scale?.steps).toEqual(
+        COLOR_STEPS.map((step) => [
+          String(step),
+          primitive.color.gold[variant][step],
+        ]),
+      );
+      for (const step of COLOR_STEPS) {
+        const property = `--elmethis-primitive-color-gold-${variant}-${step}`;
+        const token = primitive.color.gold[variant][step];
+        expect(token.property).toBe(property);
+        expect(tokenVars[property]).toBe(token.value);
+        expect(token.value).not.toBe(primitive.color.gold[step].value);
       }
     },
   );

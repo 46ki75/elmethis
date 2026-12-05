@@ -43,28 +43,32 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
     expect(wrapper.text()).toContain("red base");
   });
 
-  it("renders muted color labels and all nine swatches per hue", () => {
-    const wrapper = mount(ElmColorPrimitiveSample);
+  it.each(["muted", "vivid"])(
+    "renders %s labels and all nine swatches per hue",
+    (variant) => {
+      const wrapper = mount(ElmColorPrimitiveSample);
 
-    for (const hue of [
-      "red",
-      "orange",
-      "yellow",
-      "green",
-      "cyan",
-      "blue",
-      "purple",
-      "magenta",
-    ]) {
-      expect(wrapper.text()).toContain(`${hue} muted`);
-      for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-        const token = `--elmethis-primitive-color-${hue}-muted-${step}`;
-        expect(
-          wrapper.get(`[title="${token}"]`).attributes("data-copy-token"),
-        ).toBe(token);
+      for (const hue of [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "cyan",
+        "blue",
+        "purple",
+        "magenta",
+        "gold",
+      ]) {
+        expect(wrapper.text()).toContain(`${hue} ${variant}`);
+        for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
+          const token = `--elmethis-primitive-color-${hue}-${variant}-${step}`;
+          expect(
+            wrapper.get(`[title="${token}"]`).attributes("data-copy-token"),
+          ).toBe(token);
+        }
       }
-    }
-  });
+    },
+  );
 
   it("defaults the copy-mode toggle to variable-name mode", () => {
     const wrapper = mount(ElmColorPrimitiveSample);
