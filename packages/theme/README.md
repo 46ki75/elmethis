@@ -1,8 +1,8 @@
 # Elmethis Theme for Zed
 
-**Elmethis Dark** uses Elmethis core colors, with a palette inspired by
-[Vitesse Dark for Zed](https://zed.dev/extensions/vitesse). The theme structure
-builds on Zed’s
+**Elmethis Dark** uses the Elmethis interface palette and syntax colors
+inspired by [Vitesse Dark for Zed](https://zed.dev/extensions/vitesse).
+The theme structure builds on Zed’s
 [One Dark](https://github.com/zed-industries/zed/blob/v1.31.0/assets/themes/one/one.json)
 theme. The One Dark MIT license is in [LICENSE](LICENSE).
 
