@@ -1,0 +1,13 @@
+{
+  "name": "@elmethis/theme",
+  "private": true,
+  "description": "Elmethis theme for the Zed editor.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-zed-theme.ts",
+    "check:generated": "node scripts/build-zed-theme.ts --check"
+  },
+  "devDependencies": {
+    "@elmethis/core": "workspace:^"
+  }
+}
