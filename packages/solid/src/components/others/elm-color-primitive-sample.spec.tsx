@@ -37,7 +37,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
       for (const step of [200, 300, 400, 600, 700, 800]) {
         expect(
           rendered.container.querySelector(
-            `[data-copy-token="--elmethis-primitive-color-${hue}-${step}"]`,
+            `[data-copy-token="--elmethis-primitive-color-${hue}-normal-${step}"]`,
           ),
         ).toBeInTheDocument();
       }
@@ -69,7 +69,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
       for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
         expect(
           rendered.getByTitle(
-            `--elmethis-primitive-color-muted-${hue}-${step}`,
+            `--elmethis-primitive-color-${hue}-muted-${step}`,
           ),
         ).toHaveTextContent(String(step));
       }
@@ -115,17 +115,17 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
     const writeText = mockClipboard();
     const { container } = render(() => <ElmColorPrimitiveSample />);
     const red = container.querySelector<HTMLElement>(
-      '[data-copy-token="--elmethis-primitive-color-red-500"]',
+      '[data-copy-token="--elmethis-primitive-color-red-normal-500"]',
     )!;
     const blue = container.querySelector<HTMLElement>(
-      '[data-copy-token="--elmethis-primitive-color-blue-500"]',
+      '[data-copy-token="--elmethis-primitive-color-blue-normal-500"]',
     )!;
 
     fireEvent.click(red);
     await Promise.resolve();
     flush();
     expect(writeText).toHaveBeenLastCalledWith(
-      "--elmethis-primitive-color-red-500",
+      "--elmethis-primitive-color-red-normal-500",
     );
     expect(red).toHaveTextContent("copied!");
 

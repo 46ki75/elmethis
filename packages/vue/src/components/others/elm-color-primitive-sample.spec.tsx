@@ -29,7 +29,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
         expect(
           wrapper
             .find(
-              `[data-copy-token="--elmethis-primitive-color-${hue}-${step}"]`,
+              `[data-copy-token="--elmethis-primitive-color-${hue}-normal-${step}"]`,
             )
             .exists(),
         ).toBe(true);
@@ -58,7 +58,7 @@ describe("[CSR] ElmColorPrimitiveSample", () => {
     ]) {
       expect(wrapper.text()).toContain(`muted ${hue}`);
       for (const step of [100, 200, 300, 400, 500, 600, 700, 800, 900]) {
-        const token = `--elmethis-primitive-color-muted-${hue}-${step}`;
+        const token = `--elmethis-primitive-color-${hue}-muted-${step}`;
         expect(
           wrapper.get(`[title="${token}"]`).attributes("data-copy-token"),
         ).toBe(token);
@@ -86,7 +86,7 @@ describe("[SSR] ElmColorPrimitiveSample", () => {
     const html = await renderToString(
       createSSRApp({ render: () => h(ElmColorPrimitiveSample) }),
     );
-    expect(html).toContain("--elmethis-primitive-color-blue-500");
-    expect(html).toContain("--elmethis-primitive-color-muted-blue-500");
+    expect(html).toContain("--elmethis-primitive-color-blue-normal-500");
+    expect(html).toContain("--elmethis-primitive-color-blue-muted-500");
   });
 });
