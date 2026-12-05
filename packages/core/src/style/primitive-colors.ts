@@ -18,6 +18,11 @@ export const primitiveColors = {
     muted: createColorScale("#e8e6e2", "#a59c87", "#2f2c24"),
     vivid: createColorScale("#eee6d4", "#bc9738", "#372a09"),
   },
+  lime: {
+    base: createColorScale("#e2ebd6", "#86a25a", "#222a14"),
+    muted: createColorScale("#e5e9e0", "#8f9c7f", "#25281f"),
+    vivid: createColorScale("#dfedcc", "#7ca719", "#1f2c04"),
+  },
   green: {
     base: createColorScale("#dde9e2", "#659878", "#15281d"),
     muted: createColorScale("#e2e7e4", "#7c9083", "#1e2521"),
