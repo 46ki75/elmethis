@@ -6,5 +6,4 @@ packages:
   - "packages/ikuma-theme"
   - "packages/react"
   - "packages/solid"
-  - "packages/theme"
   - "packages/vue"
