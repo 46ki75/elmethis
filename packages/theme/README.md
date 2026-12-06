@@ -1,7 +1,8 @@
 # Elmethis Theme for Zed
 
-**Elmethis Dark** uses the Elmethis interface palette and adapts
-[Ikuma Theme Dark](../ikuma-theme/README.md) syntax colors to Elmethis color tokens.
+**Elmethis Dark** uses the Elmethis interface palette and approximates
+[Everforest Dark](https://github.com/sainnhe/everforest/blob/master/palette.md#highlights)
+syntax colors with Elmethis color tokens.
 The theme structure builds on Zed’s
 [One Dark](https://github.com/zed-industries/zed/blob/v1.31.0/assets/themes/one/one.json)
 theme. The One Dark MIT license is in [LICENSE](LICENSE).
