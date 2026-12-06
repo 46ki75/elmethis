@@ -1,0 +1,7 @@
+id = "elmethis-theme"
+name = "Elmethis Theme"
+version = "0.0.1"
+schema_version = 1
+authors = ["Ikuma Yamashita"]
+description = "A dark theme for Zed."
+repository = "https://github.com/46ki75/elmethis"
