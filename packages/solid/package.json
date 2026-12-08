@@ -108,7 +108,7 @@
     "solid-js": "^2.0.3",
     "storybook": "^11.0.0",
     "storybook-solidjs-vite": "^11.0.1",
-    "stylelint": "^18.1.0",
+    "stylelint": "^18.2.0",
     "typescript": "~6.0.3",
     "vite": "^8.3.4",
     "vite-plugin-solid": "npm:@solidjs/vite-plugin@^3.0.1",
