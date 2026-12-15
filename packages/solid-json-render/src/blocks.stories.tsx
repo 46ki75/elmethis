@@ -1,24 +1,8 @@
-import type { Spec } from "@elmethis/json-render";
 import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
-import { elmethisBlockRegistry } from "./blocks";
-import { Renderer } from "./index";
+import { Document } from "./block-stories/document";
 import { StreamingDocument } from "./streaming-document";
 import tideChart from "./tide-chart.svg?no-inline";
-
-function Document(props: { spec: Spec }) {
-  return (
-    <article
-      style={{
-        "max-width": "46rem",
-        margin: "1rem auto",
-        "line-height": "1.6",
-      }}
-    >
-      <Renderer spec={props.spec} registry={elmethisBlockRegistry} />
-    </article>
-  );
-}
 
 const meta = {
   title: "JSON Render/Elmethis Blocks",

@@ -99,7 +99,12 @@ for server-side code highlighting. See the [hydration fixture](tests/hydration.m
 
 ## Development
 
-See [custom components](src/example.tsx) and [block stories](src/blocks.stories.tsx).
 From the workspace root, `mise run --silent solid-json-render:dev` starts
-Storybook on port 19251. Run `mise run --silent solid-json-render:check` for
-the package gate, including Chromium and hydration.
+Storybook on port 19251. Under **JSON Render → Block Types**, each
+[block story](src/block-stories) has an editable `spec`. In Docs, choose
+**Show code** to copy its JSON. See [Elmethis Blocks](src/blocks.stories.tsx)
+for complete documents and streaming, or [custom components](src/example.tsx)
+for a separate catalog.
+
+Run `mise run --silent solid-json-render:check` for the package gate, including
+Chromium and hydration.
