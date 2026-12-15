@@ -270,6 +270,37 @@ importers:
         specifier: 5.9.3
         version: 5.9.3
 
+  packages/json-render:
+    dependencies:
+      '@json-render/core':
+        specifier: ^0.24.0
+        version: 0.24.0(zod@4.6.7)
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.5
+        version: 26.6.5
+      oxfmt:
+        specifier: 0.82.0
+        version: 0.82.0
+      oxlint:
+        specifier: 1.97.0
+        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 7.0.2009
+        version: 7.0.2009
+      tsdown:
+        specifier: ^0.23.0
+        version: 0.23.0(@volar/typescript@2.4.33(typescript@5.9.3))(oxc-resolver@11.24.2)(tsx@4.23.15)(typescript@5.9.3)(vue-tsc@3.3.11(typescript@5.9.3))
+      typescript:
+        specifier: 5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.0)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
+
   packages/react:
     dependencies:
       '@46ki75/ikuma-theme':
@@ -538,6 +569,85 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.9.0)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))
+
+  packages/solid-json-render:
+    dependencies:
+      '@elmethis/json-render':
+        specifier: workspace:^
+        version: link:../json-render
+      '@json-render/core':
+        specifier: ^0.24.0
+        version: 0.24.0(zod@4.6.7)
+    devDependencies:
+      '@elmethis/core':
+        specifier: workspace:^
+        version: link:../core
+      '@elmethis/solid':
+        specifier: workspace:^
+        version: link:../solid
+      '@solidjs/testing-library':
+        specifier: 1.0.0-rc.2
+        version: 1.0.0-rc.2(@solidjs/web@2.0.3(solid-js@2.0.3))(solid-js@2.0.3)
+      '@solidjs/vite-plugin':
+        specifier: ^3.0.1
+        version: 3.0.1(@babel/core@8.0.9)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(solid-js@2.0.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))
+      '@solidjs/web':
+        specifier: ^2.0.3
+        version: 2.0.3(solid-js@2.0.3)
+      '@storybook/addon-docs':
+        specifier: ^11.0.5
+        version: 11.0.6(@types/react@19.3.3)(storybook@11.0.6(@types/react@19.3.3)(prettier@3.9.8)(react@19.3.1))
+      '@testing-library/jest-dom':
+        specifier: ^7.0.1
+        version: 7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2)
+      '@types/node':
+        specifier: ^26.6.5
+        version: 26.6.5
+      '@vitest/browser-playwright':
+        specifier: 5.1.2
+        version: 5.1.2(playwright@1.64.1)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@5.1.2)
+      eslint-plugin-solid:
+        specifier: ~0.20.1
+        version: 0.20.1(eslint@10.11.0(jiti@2.7.0))
+      happy-dom:
+        specifier: ^21.0.4
+        version: 21.0.4
+      oxfmt:
+        specifier: 0.82.0
+        version: 0.82.0
+      oxlint:
+        specifier: 1.97.0
+        version: 1.97.0(oxlint-tsgolint@7.0.2009)
+      oxlint-tsgolint:
+        specifier: 7.0.2009
+        version: 7.0.2009
+      playwright:
+        specifier: ^1.64.1
+        version: 1.64.1
+      solid-js:
+        specifier: ^2.0.3
+        version: 2.0.3
+      storybook:
+        specifier: ^11.0.5
+        version: 11.0.6(@types/react@19.3.3)(prettier@3.9.8)(react@19.3.1)
+      storybook-solidjs-vite:
+        specifier: ^11.0.1
+        version: 11.0.1(@solidjs/vite-plugin@3.0.1(@babel/core@8.0.9)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(solid-js@2.0.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1)))(@solidjs/vite-plugin@3.0.1(@babel/core@8.0.9)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(solid-js@2.0.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1)))(@solidjs/web@2.0.3(solid-js@2.0.3))(solid-js@2.0.3)(storybook@11.0.6(@types/react@19.3.3)(prettier@3.9.8)(react@19.3.1))(typescript@6.0.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+      vite:
+        specifier: ^8.3.4
+        version: 8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1)
+      vite-plugin-solid:
+        specifier: npm:@solidjs/vite-plugin@^3.0.1
+        version: '@solidjs/vite-plugin@3.0.1(@babel/core@8.0.9)(@solidjs/web@2.0.3(solid-js@2.0.3))(@testing-library/jest-dom@7.0.1(@testing-library/dom@10.4.2)(vitest@5.1.2))(solid-js@2.0.3)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))'
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.0)(@types/node@26.6.5)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(vite@8.3.4(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.101.0)(terser@5.39.0)(tsx@4.23.15)(yaml@2.9.1))
+      zod:
+        specifier: ^4.6.6
+        version: 4.6.7
 
   packages/vue:
     dependencies:
@@ -1669,6 +1779,11 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@json-render/core@0.24.0':
+    resolution: {integrity: sha512-RoKG8fNTXJ2ovwT1tvb3f6xyjDrzqZo9LTelZZoYnssuMA50oxTlWyBgjWJNy4TP+C/iFNNaI/Qcv/JPS7Te1w==}
+    peerDependencies:
+      zod: ^4.0.0
 
   '@keyv/bigmap@1.3.1':
     resolution: {integrity: sha512-WbzE9sdmQtKy8vrNPa9BRnwZh5UF4s1KTmSK0KUVLo3eff5BlQNNWDnFOouNpKfPKDnms9xynJjsMYjMaT/aFQ==}
@@ -8265,6 +8380,10 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@json-render/core@0.24.0(zod@4.6.7)':
+    dependencies:
+      zod: 4.6.7
 
   '@keyv/bigmap@1.3.1(keyv@5.6.0)':
     dependencies:

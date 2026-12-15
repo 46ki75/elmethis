@@ -34,6 +34,9 @@ jobs:
       - name: Check
         run: mise run solid:check
 
+      - name: Check shared JSON Render and the Solid adapter
+        run: mise run json-render:check ::: solid-json-render:check
+
       # Visibility only - never fails the build. Codecov merges both flags.
       - name: Upload unit coverage to Codecov
         uses: codecov/codecov-action@v5

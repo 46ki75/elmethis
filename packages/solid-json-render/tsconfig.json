@@ -1,0 +1,17 @@
+{
+  "extends": "../solid/tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+    "types": [
+      "vite/client",
+      "vitest/globals",
+      "@testing-library/jest-dom",
+      "node"
+    ],
+    "paths": {
+      "@elmethis/solid-json-render": ["./src/index.ts"],
+      "@elmethis/solid-json-render/blocks": ["./src/blocks.tsx"]
+    }
+  },
+  "include": ["src", "tests", ".storybook", "*.ts"]
+}

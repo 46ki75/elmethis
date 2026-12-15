@@ -1,0 +1,90 @@
+{
+  "name": "@elmethis/solid-json-render",
+  "version": "0.1.0",
+  "description": "A Solid 2 renderer for JSON Render specs.",
+  "type": "module",
+  "publishConfig": { "access": "public" },
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:46ki75/elmethis.git",
+    "directory": "packages/solid-json-render"
+  },
+  "homepage": "https://46ki75.github.io/elmethis/solid-json-render/",
+  "files": ["dist"],
+  "sideEffects": false,
+  "types": "./dist/solid/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/solid/index.d.ts",
+      "solid": "./dist/solid/index.js",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./blocks": {
+      "types": "./dist/solid/blocks.d.ts",
+      "solid": "./dist/solid/blocks.jsx",
+      "import": "./dist/blocks.js",
+      "require": "./dist/blocks.cjs"
+    },
+    "./schema": {
+      "types": "./dist/solid/schema.d.ts",
+      "solid": "./dist/solid/schema.js",
+      "import": "./dist/schema.js",
+      "require": "./dist/schema.cjs"
+    }
+  },
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.lib.json",
+    "dev": "storybook dev -p 19251 --no-open",
+    "build-storybook": "storybook build && node ../../scripts/verify-storybook-theme.mjs .",
+    "fmt": "oxfmt --write src tests .storybook *.ts",
+    "fmt.check": "oxfmt --check src tests .storybook *.ts",
+    "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error --deny-warnings src tests",
+    "check": "pnpm run fmt.check && pnpm run lint && tsc --noEmit",
+    "test.unit": "vitest run && vitest run --config vitest.ssr.config.ts",
+    "test.browser": "vitest run --config vitest.browser.config.ts",
+    "test.hydration": "node tests/hydration.mjs",
+    "test.package": "node tests/package.mjs",
+    "test": "pnpm run test.unit && pnpm run test.browser && pnpm run build && pnpm run test.package && pnpm run test.hydration",
+    "prepublishOnly": "pnpm run build"
+  },
+  "dependencies": {
+    "@elmethis/json-render": "workspace:^",
+    "@json-render/core": "^0.24.0"
+  },
+  "peerDependencies": {
+    "@elmethis/solid": "^0.12.0",
+    "@solidjs/web": "^2.0.3",
+    "solid-js": "^2.0.3",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@elmethis/solid": { "optional": true }
+  },
+  "devDependencies": {
+    "@elmethis/core": "workspace:^",
+    "@elmethis/solid": "workspace:^",
+    "@solidjs/testing-library": "1.0.0-rc.2",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.3",
+    "@storybook/addon-docs": "^11.0.5",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@types/node": "^26.6.5",
+    "@vitest/browser-playwright": "5.1.2",
+    "eslint-plugin-solid": "~0.20.1",
+    "happy-dom": "^21.0.3",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "playwright": "^1.64.1",
+    "solid-js": "^2.0.3",
+    "storybook": "^11.0.5",
+    "storybook-solidjs-vite": "^11.0.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.4",
+    "vite-plugin-solid": "npm:@solidjs/vite-plugin@^3.0.1",
+    "vitest": "5.1.2",
+    "zod": "^4.6.6"
+  }
+}

@@ -1,0 +1,64 @@
+[tasks.deps]
+description = "Build shared JSON Render and the optional Elmethis block UI"
+depends = ["//packages/json-render:build", "//packages/solid:build"]
+
+[tasks.build]
+alias = "solid-json-render:build"
+description = "Build the Solid 2 JSON Render library"
+depends = [":deps"]
+run = "pnpm run build"
+
+[tasks.dev]
+alias = "solid-json-render:dev"
+description = "Start the Solid JSON Render Storybook on port 19251"
+depends = [":deps"]
+run = "pnpm run dev"
+
+[tasks.fmt]
+description = "Format Solid JSON Render sources"
+run = "pnpm run fmt"
+
+[tasks.fmt-check]
+description = "Check Solid JSON Render formatting"
+run = "pnpm run fmt.check"
+
+[tasks.lint]
+description = "Lint Solid JSON Render sources"
+depends = [":deps"]
+run = "pnpm run lint"
+
+[tasks."check:quick"]
+alias = "solid-json-render:check:quick"
+description = "Check Solid JSON Render formatting, lint, and types"
+depends = [":deps"]
+run = "pnpm run check"
+
+[tasks.check]
+alias = "solid-json-render:check"
+description = "Build and test Solid JSON Render and its Storybook"
+depends = [":check:quick", ":storybook:build", ":test", ":test:browser"]
+run = "pnpm run test.package"
+
+[tasks.test]
+alias = "solid-json-render:test"
+description = "Run Solid JSON Render unit and SSR tests"
+depends = [":deps"]
+run = "pnpm run test.unit"
+
+[tasks."test:browser"]
+alias = "solid-json-render:test:browser"
+description = "Test browser interactions and hydrate the built package in Chromium"
+depends = [":build"]
+run = ["pnpm run test.browser", "pnpm run test.hydration"]
+
+[tasks."browser:install"]
+alias = "solid-json-render:browser:install"
+description = "Provision Chromium; accepts --with-deps for CI"
+raw_args = true
+run = "pnpm exec playwright install chromium"
+
+[tasks."storybook:build"]
+alias = "solid-json-render:storybook:build"
+description = "Build the Solid JSON Render Storybook"
+depends = [":deps"]
+run = "pnpm run build-storybook"
