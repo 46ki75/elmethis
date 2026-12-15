@@ -2,6 +2,8 @@ import solid from "@solidjs/vite-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
+import { coverage } from "./vitest.coverage";
+
 export default defineConfig({
   plugins: [solid()],
   // Solid's plugin excludes linked JSX packages from the initial dependency scan.
@@ -9,6 +11,7 @@ export default defineConfig({
     entries: ["src/**/*.browser.spec.tsx", "../solid/lib-solid/index.js"],
   },
   test: {
+    coverage: { ...coverage, reportsDirectory: "coverage/browser" },
     include: ["src/**/*.browser.spec.tsx"],
     setupFiles: ["./vitest.setup.ts"],
     browser: {

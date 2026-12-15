@@ -28,8 +28,13 @@ run = "pnpm run check"
 [tasks.check]
 alias = "json-render:check"
 description = "Check JSON Render sources, tests, and package exports"
-depends = [":check:quick", ":test", ":build"]
+depends = [":check:quick", ":coverage", ":build"]
 run = "pnpm run test.package"
+
+[tasks.coverage]
+alias = "json-render:coverage"
+description = "Report JSON Render unit coverage in Node"
+run = "pnpm run test.coverage"
 
 [tasks.test]
 alias = "json-render:test"

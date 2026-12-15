@@ -2,6 +2,8 @@
 import solid from "@solidjs/vite-plugin";
 import { defineConfig } from "vite";
 
+import { coverage } from "./vitest.coverage";
+
 export default defineConfig({
   plugins: [solid()],
   build: {
@@ -22,6 +24,7 @@ export default defineConfig({
     },
   },
   test: {
+    coverage,
     environment: "happy-dom",
     include: ["src/**/*.spec.{ts,tsx}"],
     exclude: ["**/*.ssr.spec.tsx", "**/*.browser.spec.tsx"],

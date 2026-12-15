@@ -51,7 +51,10 @@ const spec: Spec = {
     page: { type: "Column", props: {}, children: ["title", "body"] },
     title: { type: "Heading", props: { level: 1, text: "Field notes" } },
     body: { type: "Paragraph", props: {}, children: ["intro"] },
-    intro: { type: "RichText", props: { text: "Day one", decoration: ["bold"] } },
+    intro: {
+      type: "RichText",
+      props: { text: "Day one", decoration: ["bold"] },
+    },
   },
 };
 
@@ -78,3 +81,5 @@ For Solid 2, use `defineRegistry` and `Renderer` from `@elmethis/solid-json-rend
 
 Run `mise run --silent json-render:check` from the workspace root to check the
 build, types, formatting, lint, unit tests, and public ESM and CommonJS exports.
+To run just the unit tests with coverage, use `mise run --silent json-render:coverage`.
+Both tasks write `coverage/index.html` and `coverage/lcov.info` in this package.

@@ -35,13 +35,14 @@ jobs:
         run: mise run solid:check
 
       - name: Check shared JSON Render and the Solid adapter
-        run: mise run json-render:check ::: solid-json-render:check
+        run: "mise run json-render:check ::: solid-json-render:check"
 
-      # Visibility only - never fails the build. Codecov merges both flags.
+      # Upload only the named reports so flags stay isolated in this workspace.
       - name: Upload unit coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/solid/coverage/lcov.info
           flags: solid-unit
           fail_ci_if_error: false
@@ -50,6 +51,34 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/solid/coverage/browser/lcov.info
           flags: solid-browser
+          fail_ci_if_error: false
+
+      - name: Upload shared JSON Render coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
+          files: packages/json-render/coverage/lcov.info
+          flags: json-render
+          fail_ci_if_error: false
+
+      - name: Upload Solid JSON Render unit coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
+          files: packages/solid-json-render/coverage/lcov.info,packages/solid-json-render/coverage/ssr/lcov.info
+          flags: solid-json-render-unit
+          fail_ci_if_error: false
+
+      - name: Upload Solid JSON Render browser coverage to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
+          files: packages/solid-json-render/coverage/browser/lcov.info
+          flags: solid-json-render-browser
           fail_ci_if_error: false

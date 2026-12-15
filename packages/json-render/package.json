@@ -29,12 +29,13 @@
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "fmt": "oxfmt --write src tests tsdown.config.ts",
-    "fmt.check": "oxfmt --check src tests tsdown.config.ts",
+    "fmt": "oxfmt --write src tests *.ts",
+    "fmt.check": "oxfmt --check src tests *.ts",
     "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error --deny-warnings src tests",
     "build.types": "tsc --noEmit",
     "check": "pnpm run fmt.check && pnpm run lint && pnpm run build.types",
     "test.unit": "vitest run",
+    "test.coverage": "vitest run --coverage",
     "test.package": "node tests/package.mjs",
     "test": "pnpm run test.unit && pnpm run build && pnpm run test.package",
     "prepublishOnly": "pnpm run build"
@@ -47,6 +48,7 @@
   },
   "devDependencies": {
     "@types/node": "26.6.5",
+    "@vitest/coverage-v8": "5.1.2",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",

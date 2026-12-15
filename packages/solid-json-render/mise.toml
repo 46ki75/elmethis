@@ -36,8 +36,15 @@ run = "pnpm run check"
 [tasks.check]
 alias = "solid-json-render:check"
 description = "Build and test Solid JSON Render and its Storybook"
-depends = [":check:quick", ":storybook:build", ":test", ":test:browser"]
-run = "pnpm run test.package"
+depends = [":check:quick", ":storybook:build", ":build", ":coverage"]
+run = ["pnpm run test.package", "pnpm run test.hydration"]
+
+[tasks.coverage]
+alias = "solid-json-render:coverage"
+description = "Report Solid JSON Render client, SSR, and Chromium coverage"
+depends = [":deps"]
+# The client pass cleans coverage/ before the SSR and browser passes write subdirectories.
+run = ["pnpm run test.coverage", "pnpm run test.coverage.browser"]
 
 [tasks.test]
 alias = "solid-json-render:test"

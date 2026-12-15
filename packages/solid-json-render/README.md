@@ -107,4 +107,7 @@ for complete documents and streaming, or [custom components](src/example.tsx)
 for a separate catalog.
 
 Run `mise run --silent solid-json-render:check` for the package gate, including
-Chromium and hydration.
+Chromium and hydration. To run just the Vitest suites with coverage, use
+`mise run --silent solid-json-render:coverage`. Both tasks write `index.html`
+and `lcov.info` in `coverage/` (client), `coverage/ssr/`, and `coverage/browser/`
+(Chromium). The standalone hydration and package export checks are not instrumented.
