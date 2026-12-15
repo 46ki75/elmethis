@@ -1,0 +1,15 @@
+{"op":"add","path":"/root","value":"page"}
+{"op":"add","path":"/state","value":{"packed":false,"samples":[]}}
+{"op":"add","path":"/elements/page","value":{"type":"Column","props":{},"children":["title","task","ready","summary","list","note"]}}
+{"op":"add","path":"/elements/title","value":{"type":"Heading","props":{"level":1,"text":"North cove survey"}}}
+{"op":"add","path":"/elements/task","value":{"type":"ToDo","props":{"label":"Pack the sample kit","checked":{"$bindState":"/packed"}}}}
+{"op":"add","path":"/elements/ready","value":{"type":"RichText","props":{"text":"Kit ready for the next survey.","decoration":["bold"]},"visible":{"$state":"/packed"}}}
+{"op":"add","path":"/elements/summary","value":{"type":"Paragraph","props":{"text":"The tide is receding."}}}
+{"op":"replace","path":"/elements/summary/props/text","value":"The tide is receding. Three pools are now exposed along the north shore."}
+{"op":"add","path":"/elements/list","value":{"type":"List","props":{"style":"ordered"},"children":["sample"],"repeat":{"statePath":"/samples","key":"name"}}}
+{"op":"add","path":"/elements/sample","value":{"type":"ListItem","props":{"text":{"$template":"${name} · ${temperature} °C"}}}}
+{"op":"add","path":"/state/samples/-","value":{"name":"North ledge","temperature":15.2}}
+{"op":"add","path":"/state/samples/-","value":{"name":"Middle shelf","temperature":16.8}}
+{"op":"add","path":"/state/samples/-","value":{"name":"Upper basin","temperature":18.1}}
+{"op":"add","path":"/elements/note","value":{"type":"NotionCallout","props":{"icon":{"kind":"emoji","emoji":"🌊"},"color":"blue"},"children":["finding"]}}
+{"op":"add","path":"/elements/finding","value":{"type":"Paragraph","props":{"text":"The upper basin was 2.9 °C warmer than the north ledge. Repeat the survey after high tide."}}}

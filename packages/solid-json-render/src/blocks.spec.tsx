@@ -1,8 +1,8 @@
 import { elmethisBlockCatalog, type Spec } from "@elmethis/json-render";
-import { createStateStore } from "@json-render/core";
+import { compileSpecStream, createStateStore } from "@json-render/core";
 import { fireEvent, render } from "@solidjs/testing-library";
 import { flush } from "solid-js";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { elmethisBlockRegistry as registry } from "./blocks";
 import {
@@ -11,7 +11,9 @@ import {
   NotionPage,
   TablesAndTabs,
 } from "./blocks.stories";
+import fieldNotes from "./field-notes.jsonl?raw";
 import { Renderer } from "./index";
+import { StreamingDocument } from "./streaming-document";
 
 describe("[CSR] elmethisBlockRegistry", () => {
   it.each([NotionPage, TablesAndTabs, CodeAndMath, MediaAndEmbeds])(
@@ -22,6 +24,48 @@ describe("[CSR] elmethisBlockRegistry", () => {
       });
     },
   );
+
+  it("pauses, steps and replays the field notes without losing edits midstream", async () => {
+    expect(
+      elmethisBlockCatalog.validate(compileSpecStream(fieldNotes)).success,
+    ).toBe(true);
+    vi.useFakeTimers();
+    try {
+      const view = render(() => <StreamingDocument />);
+      const click = (name: string) => {
+        fireEvent.click(view.getByRole("button", { name }));
+        flush();
+      };
+      await vi.advanceTimersByTimeAsync(3000);
+      click("Pause");
+      const task = view.getByText("Pack the sample kit");
+      fireEvent.click(task);
+      flush();
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(view.container.querySelector("p")).toBeNull();
+      click("Step");
+      expect(view.container.querySelector("p")).toHaveTextContent(
+        "The tide is receding.",
+      );
+      click("Resume");
+      await vi.advanceTimersByTimeAsync(10000);
+      expect(view.getByText("Pack the sample kit")).toBe(task);
+      expect(view.getByText("Kit ready for the next survey.")).toBeTruthy();
+      expect(view.getAllByRole("listitem")).toHaveLength(3);
+      expect(view.getByText("Upper basin · 18.1 °C")).toBeTruthy();
+      expect(view.getByRole("button", { name: "Step" })).toBeDisabled();
+      expect(vi.getTimerCount()).toBe(0);
+      click("Replay");
+      expect(view.queryByRole("listitem")).toBeNull();
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(view.getByText("Pack the sample kit")).toBeTruthy();
+      expect(view.queryByText("Kit ready for the next survey.")).toBeNull();
+      view.unmount();
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 
   it("covers the catalog and renders inline runs and nested list items", () => {
     expect(Object.keys(registry)).toEqual(elmethisBlockCatalog.componentNames);

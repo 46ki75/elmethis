@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 
 import { elmethisBlockRegistry } from "./blocks";
 import { Renderer } from "./index";
+import { StreamingDocument } from "./streaming-document";
 import tideChart from "./tide-chart.svg?no-inline";
 
 function Document(props: { spec: Spec }) {
@@ -132,6 +133,12 @@ export const NotionPage: Story = {
       },
     },
   },
+};
+
+/** Check the task while JSONL patches arrive. New readings preserve your edit. */
+export const Streaming: StoryObj<typeof StreamingDocument> = {
+  render: () => <StreamingDocument />,
+  parameters: { controls: { disable: true } },
 };
 
 /** The header slot renders once. Each state row repeats the same body template. */
