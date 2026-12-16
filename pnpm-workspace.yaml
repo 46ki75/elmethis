@@ -4,6 +4,8 @@ packages:
   - "packages/core"
   - "packages/drawio"
   - "packages/ikuma-theme"
+  - "packages/json-render"
   - "packages/react"
   - "packages/solid"
+  - "packages/solid-json-render"
   - "packages/vue"

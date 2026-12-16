@@ -1,0 +1,42 @@
+[tasks.build]
+alias = "json-render:build"
+description = "Build the framework-independent JSON Render package"
+run = "pnpm run build"
+
+[tasks.dev]
+alias = "json-render:dev"
+description = "Watch the JSON Render schema and runtime helpers"
+run = "pnpm run dev"
+
+[tasks.fmt]
+description = "Format JSON Render sources"
+run = "pnpm run fmt"
+
+[tasks.fmt-check]
+description = "Check JSON Render formatting"
+run = "pnpm run fmt.check"
+
+[tasks.lint]
+description = "Lint JSON Render sources"
+run = "pnpm run lint"
+
+[tasks."check:quick"]
+alias = "json-render:check:quick"
+description = "Check JSON Render formatting, lint, and types"
+run = "pnpm run check"
+
+[tasks.check]
+alias = "json-render:check"
+description = "Check JSON Render sources, tests, and package exports"
+depends = [":check:quick", ":coverage", ":build"]
+run = "pnpm run test.package"
+
+[tasks.coverage]
+alias = "json-render:coverage"
+description = "Report JSON Render unit coverage in Node"
+run = "pnpm run test.coverage"
+
+[tasks.test]
+alias = "json-render:test"
+description = "Run JSON Render tests in Node"
+run = "pnpm run test.unit"

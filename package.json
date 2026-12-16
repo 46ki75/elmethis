@@ -7,7 +7,7 @@
   "homepage": "https://46ki75.github.io/elmethis",
   "scripts": {
     "check.configs": "pnpm run fmt.configs && pnpm run check.oxlint-configs",
-    "check.oxlint-configs": "for file in packages/ag-ui-stub/src/index.ts packages/copilotkit/build.ts packages/core/src/index.ts packages/drawio/scripts/build-drawio-config.ts packages/ikuma-theme/scripts/index.ts packages/react/src/index.ts packages/solid/src/index.ts packages/vue/src/index.ts; do package=${file#packages/}; package=${package%%/*}; oxlint --config \"packages/$package/.oxlintrc.json\" --deny-warnings \"$file\" || exit 1; done && oxlint --deny-warnings packages/core/src/index.ts",
+    "check.oxlint-configs": "for file in packages/ag-ui-stub/src/index.ts packages/copilotkit/build.ts packages/core/src/index.ts packages/drawio/scripts/build-drawio-config.ts packages/ikuma-theme/scripts/index.ts packages/json-render/src/index.ts packages/react/src/index.ts packages/solid/src/index.ts packages/solid-json-render/src/index.ts packages/vue/src/index.ts; do package=${file#packages/}; package=${package%%/*}; oxlint --config \"packages/$package/.oxlintrc.json\" --deny-warnings \"$file\" || exit 1; done && oxlint --deny-warnings packages/core/src/index.ts",
     "fmt.configs": "oxfmt --check .oxfmtrc.json .oxlintrc.json \"**/tsconfig*.json\" \"**/.oxlintrc.json\""
   },
   "devDependencies": {

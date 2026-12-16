@@ -5,15 +5,19 @@ framework-neutral `@elmethis/core` package supplies shared schemas, design
 tokens, generated DESIGN.md guides, A2UI catalogs, and language metadata to React, Solid, and Vue
 implementations.
 
-| Package             | Purpose                                                        |
-| ------------------- | -------------------------------------------------------------- |
-| `@elmethis/core`    | Shared tokens, DESIGN.md guides, schemas, catalogs, registries |
-| `@elmethis/draw.io` | Generates the [draw.io configuration][drawio] for GitHub Pages |
-| `@elmethis/react`   | React 19 components and hooks                                  |
-| `@elmethis/solid`   | SolidJS components and reactive primitives                     |
-| `@elmethis/vue`     | Vue 3 components authored in TSX                               |
+| Package                       | Purpose                                                        |
+| ----------------------------- | -------------------------------------------------------------- |
+| `@elmethis/core`              | Shared tokens, DESIGN.md guides, schemas, catalogs, registries  |
+| `@elmethis/draw.io`           | Generates the [draw.io configuration][drawio] for GitHub Pages |
+| `@elmethis/json-render`       | [JSON Render schema and runtime helpers][json-render]          |
+| `@elmethis/react`             | React 19 components and hooks                                  |
+| `@elmethis/solid`             | SolidJS components and reactive primitives                     |
+| `@elmethis/solid-json-render` | [Solid 2 renderer][solid-json-render] for JSON Render specs     |
+| `@elmethis/vue`               | Vue 3 components authored in TSX                               |
 
 [drawio]: packages/drawio/README.md
+[json-render]: packages/json-render/README.md
+[solid-json-render]: packages/solid-json-render/README.md
 
 ## Setup and tasks
 
@@ -80,8 +84,9 @@ from `@elmethis/core/tokens.css`.
 
 Review `pnpm audit --fix` overrides before installing: they can force incompatible
 major upgrades. Upgrade the backend's Zod v4 dependency directly rather than using
-a Zod override, which also rewrites v3/v4 union peer ranges. The catalogs and
-`zod-to-json-schema` integration still require v3 schemas. The v3 dependency remains
+a Zod override, which also rewrites v3/v4 union peer ranges. JSON Render uses
+Zod 4 separately. The A2UI catalogs and `zod-to-json-schema` integration in
+`@elmethis/core` still require v3 schemas. The v3 dependency remains
 affected by [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5),
 which lists no patched v3 release. Resolving it requires a coordinated migration,
 not a global v4 override. Do not suppress this audit finding.
@@ -95,4 +100,5 @@ without globally overriding other consumers' Express types.
 - `packages/copilotkit/`: `19101` (also serves the stub Weather MCP server at `/mcp`)
 - `packages/react/`: `19221`
 - `packages/solid/`: `19241`
+- `packages/solid-json-render/`: `19251`
 - `packages/vue/`: `19231`

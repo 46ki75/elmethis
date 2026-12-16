@@ -71,6 +71,7 @@ mkdir -p ./pages-site/a2ui/v0_9 ./pages-site/drawio
 cp ./index.html ./pages-site/index.html
 cp -r ./packages/react/storybook-static ./pages-site/react
 cp -r ./packages/solid/storybook-static ./pages-site/solid
+cp -r ./packages/solid-json-render/storybook-static ./pages-site/solid-json-render
 cp -r ./packages/vue/storybook-static ./pages-site/vue
 cp ./packages/core/dist/a2ui/v0_9/notion_block_catalog.json ./pages-site/a2ui/v0_9/notion_block_catalog.json
 cp ./packages/drawio/dist/draw.io-config.json ./pages-site/drawio/

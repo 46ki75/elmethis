@@ -1,10 +1,7 @@
 # Codecov configuration — lenient coverage gating.
 #
-# Coverage is uploaded per package/layer under flags (core, react-unit,
-# react-browser, solid-unit, solid-browser, vue-unit, vue-browser) and Codecov
-# merges them into the project total. These status
-# checks post on PRs; they are intentionally lenient while we calibrate a
-# baseline.
+# Codecov merges per-package and per-layer flags into the project total.
+# PR status checks are intentionally lenient while we calibrate a baseline.
 
 coverage:
   # Round/precision for the reported numbers.
