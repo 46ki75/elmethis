@@ -9,7 +9,7 @@ implementations.
 | ----------------------------- | -------------------------------------------------------------- |
 | `@elmethis/core`              | Shared tokens, DESIGN.md guides, schemas, catalogs, registries  |
 | `@elmethis/draw.io`           | Generates the [draw.io configuration][drawio] for GitHub Pages |
-| `@elmethis/json-render`       | [JSON Render schema and runtime helpers][json-render]          |
+| `@elmethis/json-render`       | [Runtime helpers][json-render] and [JSON Schema][block-schema] |
 | `@elmethis/react`             | React 19 components and hooks                                  |
 | `@elmethis/solid`             | SolidJS components and reactive primitives                     |
 | `@elmethis/solid-json-render` | [Solid 2 renderer][solid-json-render] for JSON Render specs     |
@@ -17,6 +17,7 @@ implementations.
 
 [drawio]: packages/drawio/README.md
 [json-render]: packages/json-render/README.md
+[block-schema]: packages/json-render/README.md#static-json-schema
 [solid-json-render]: packages/solid-json-render/README.md
 
 ## Setup and tasks

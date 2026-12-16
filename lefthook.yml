@@ -65,7 +65,7 @@ check:
 
     - name: oxlint-json-render
       root: "packages/json-render/"
-      glob: "packages/json-render/{src,tests}{,/**}/*.{ts,mjs}"
+      glob: "packages/json-render/{src,scripts,tests}{,/**}/*.{ts,mjs}"
       run: pnpm exec oxlint --type-aware --report-unused-disable-directives-severity=error --deny-warnings {files}
 
     - name: oxlint-react

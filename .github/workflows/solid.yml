@@ -18,7 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 1
+          # Include the base parent of GitHub's pull request merge commit.
+          fetch-depth: 2
 
       - uses: jdx/mise-action@v4
         with:
@@ -36,6 +37,34 @@ jobs:
 
       - name: Check shared JSON Render and the Solid adapter
         run: "mise run json-render:check ::: solid-json-render:check"
+
+      - name: Compare the Elmethis block JSON Schema with the PR base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- packages/json-render package.json pnpm-lock.yaml pnpm-workspace.yaml; then
+            exit 0
+          fi
+
+          # Use the base revision's own generator and locked dependencies.
+          base=$(mktemp -d)
+          git archive "$BASE_SHA" | tar -x -C "$base"
+          mise exec -- pnpm --dir "$base" --filter @elmethis/json-render install --frozen-lockfile --ignore-scripts
+          mise exec -- pnpm --dir "$base/packages/json-render" run build
+
+          schema=packages/json-render/dist/elmethis-block.schema.json
+          if [[ ! -f "$base/$schema" ]]; then
+            echo 'New Elmethis block JSON Schema (no previous artifact).' >> "$GITHUB_STEP_SUMMARY"
+          elif ! cmp -s "$base/$schema" "$schema"; then
+            echo '::warning::Elmethis block JSON Schema changed. Review the job summary for possible breaking changes.'
+            {
+              echo '### Elmethis block JSON Schema changes'
+              echo '```diff'
+              diff -u -L base -L PR "$base/$schema" "$schema" || test "$?" -eq 1
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
 
       # Upload only the named reports so flags stay isolated in this workspace.
       - name: Upload unit coverage to Codecov

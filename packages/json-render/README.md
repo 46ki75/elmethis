@@ -29,7 +29,8 @@ if (!result.success) throw result.error;
 
 Use `catalog.prompt()` for generation instructions and `catalog.jsonSchema()`
 for structured output. `defineCatalog` is re-exported from `@json-render/core`.
-The schema is also available at `@elmethis/json-render/schema`.
+`@elmethis/json-render/schema` exports the JavaScript schema definition for
+building custom catalogs, not a JSON file.
 
 `@json-render/core@0.24.0` can reject raw expressions such as `$bindState` in
 `catalog.validate()` when the catalog has exactly one component. The Solid
@@ -65,6 +66,28 @@ Use `children` for ordered content and `slots` for named groups such as
 `Toggle.summary`, `Table.header`, and `ContentTabs.labels`. See the
 [block definitions](src/blocks.ts) for props and generation hints and the
 [Solid examples](../solid-json-render/src/blocks.stories.tsx) for complete specs.
+
+### Static JSON Schema
+
+Use the [hosted block schema](https://46ki75.github.io/elmethis/json-render/elmethis-block.schema.json)
+in an editor or a non-JavaScript validator. To use the schema that matches an
+installed package version, import the JSON file directly:
+
+```js
+import blockSchema from "@elmethis/json-render/elmethis-block.schema.json" with { type: "json" };
+```
+
+The file is the JSON serialization of `elmethisBlockCatalog.jsonSchema()`.
+It checks the document structure and block names, but `props` is an open
+object. Use `elmethisBlockCatalog.validate(spec)` for block-specific checks
+such as heading levels. The schema describes complete documents, not individual
+JSONL patches.
+
+`mise run --silent json-render:build` generates `dist/elmethis-block.schema.json`
+without a tracked snapshot. The Solid workflow reports schema changes against
+the PR base for compatibility review. Pages serves the latest build at the link
+above and at `/elmethis/json-render/v<package-version>/elmethis-block.schema.json`.
+Only the current version is deployed; pin the npm package for reproducible builds.
 
 ## Renderer adapters
 

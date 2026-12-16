@@ -1,6 +1,6 @@
 {
   "name": "@elmethis/json-render",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-independent schema and runtime helpers for JSON Render UI specs.",
   "type": "module",
   "publishConfig": { "access": "public" },
@@ -23,15 +23,16 @@
     "./schema": {
       "import": { "types": "./dist/schema.d.mts", "default": "./dist/schema.mjs" },
       "require": { "types": "./dist/schema.d.cts", "default": "./dist/schema.cjs" }
-    }
+    },
+    "./elmethis-block.schema.json": "./dist/elmethis-block.schema.json"
   },
   "engines": { "node": ">=22.12.0" },
   "scripts": {
     "build": "tsdown",
     "dev": "tsdown --watch",
-    "fmt": "oxfmt --write src tests *.ts",
-    "fmt.check": "oxfmt --check src tests *.ts",
-    "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error --deny-warnings src tests",
+    "fmt": "oxfmt --write src scripts tests *.ts",
+    "fmt.check": "oxfmt --check src scripts tests *.ts",
+    "lint": "oxlint --type-aware --report-unused-disable-directives-severity=error --deny-warnings src scripts tests",
     "build.types": "tsc --noEmit",
     "check": "pnpm run fmt.check && pnpm run lint && pnpm run build.types",
     "test.unit": "vitest run",

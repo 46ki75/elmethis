@@ -6,4 +6,5 @@ export default defineConfig({
   dts: true,
   target: "esnext",
   clean: true,
+  onSuccess: "node scripts/emit-schema.mjs",
 });
