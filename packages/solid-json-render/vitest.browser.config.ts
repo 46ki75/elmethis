@@ -9,6 +9,7 @@ export default defineConfig({
   // Solid's plugin excludes linked JSX packages from the initial dependency scan.
   optimizeDeps: {
     entries: ["src/**/*.browser.spec.tsx", "../solid/lib-solid/index.js"],
+    include: ["@json-render/core/store-utils"],
   },
   test: {
     coverage: { ...coverage, reportsDirectory: "coverage/browser" },

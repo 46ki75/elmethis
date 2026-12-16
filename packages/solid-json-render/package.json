@@ -47,7 +47,7 @@
     "test.browser": "vitest run --config vitest.browser.config.ts",
     "test.coverage.browser": "vitest run --coverage --config vitest.browser.config.ts",
     "test.hydration": "node tests/hydration.mjs",
-    "test.package": "node tests/package.mjs",
+    "test.package": "node tests/package.mjs && tsc --ignoreConfig --noEmit --strict --target ES2023 --module NodeNext tests/consumer.mts",
     "test": "pnpm run test.unit && pnpm run test.browser && pnpm run build && pnpm run test.package && pnpm run test.hydration",
     "prepublishOnly": "pnpm run build"
   },

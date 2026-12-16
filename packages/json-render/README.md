@@ -73,8 +73,20 @@ Use `children` for ordered content and `slots` for named groups such as
   the built-in `setState`, `pushState`, and `removeState` actions.
 - `resolveRepeatRows` computes keys and absolute item paths before filtering.
 - `rebaseState` applies changes between successive stream snapshots to locally
-  edited state. Keep a detached copy of the previous input: the core stream
-  compiler can mutate nested objects in place.
+  edited state. Pass the spec as the fourth argument to match repeated rows by
+  `repeat.key`; unkeyed rows match by position. Keep a detached copy of the
+  previous input: the core stream compiler can mutate nested objects in place.
+  When starting an independent stream from edited state, seed a new store with
+  `structuredClone(current)` and keep a separate copy as the previous input.
+  This resets position tracking even if the new seed equals an older snapshot.
+  Reusing a store across streams only recognizes recent, distinct seeds; it
+  cannot reliably distinguish a restart from continued local edits.
+  Custom store adapters that rebase streams should call
+  `carryStreamPositions(previous, next, path)` on immutable local edits to
+  preserve unkeyed positions after removals. If you shallow-copy a snapshot
+  to continue the same stream, use `carryStreamPositions(snapshot, copy, "")`
+  to transfer its history explicitly. This matters when distinct stores share
+  the same arrays and a shallow copy alone cannot identify the source store.
 
 Keep the catalog in a shared module and register components in the UI adapter.
 For Solid 2, use `defineRegistry` and `Renderer` from `@elmethis/solid-json-render`.

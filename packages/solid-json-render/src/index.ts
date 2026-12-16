@@ -12,10 +12,10 @@ export {
   defineRegistry,
   type Components,
   type RegistryOptions,
-} from "./registry";
+} from "./registry.jsx";
 export {
   Renderer,
   type ComponentContext,
   type ComponentRegistry,
   type RendererProps,
-} from "./renderer";
+} from "./renderer.jsx";

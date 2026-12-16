@@ -5,5 +5,5 @@
     "rootDir": "src",
     "outDir": "dist/solid"
   },
-  "include": ["src/index.ts", "src/blocks.tsx"]
+  "include": ["src/index.ts", "src/schema.ts", "src/blocks.tsx"]
 }

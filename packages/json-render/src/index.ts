@@ -16,5 +16,5 @@ export {
   type ActionHandler,
   type ActionOptions,
 } from "./actions";
-export { rebaseState, type StateOptions } from "./state";
+export { carryStreamPositions, rebaseState, type StateOptions } from "./state";
 export { resolveRepeatRows, type RepeatRow, type RepeatScope } from "./repeat";

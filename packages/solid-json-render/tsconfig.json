@@ -10,7 +10,8 @@
     ],
     "paths": {
       "@elmethis/solid-json-render": ["./src/index.ts"],
-      "@elmethis/solid-json-render/blocks": ["./src/blocks.tsx"]
+      "@elmethis/solid-json-render/blocks": ["./src/blocks.tsx"],
+      "@elmethis/solid-json-render/schema": ["./src/schema.ts"]
     }
   },
   "include": ["src", "tests", ".storybook", "*.ts"]

@@ -80,6 +80,130 @@ describe("[CSR] Renderer", () => {
     expect(view.getByText("1")).toBeTruthy();
   });
 
+  it("advances the stream baseline even when a removed field was already cleared locally", () => {
+    const compiler = createSpecStreamCompiler<Spec>({
+      ...counter,
+      state: { count: 0, profile: { title: "Original" } },
+      elements: {
+        ...counter.elements,
+        card: {
+          ...counter.elements.card,
+          props: { title: { $state: "/profile/title" } },
+        },
+      },
+    });
+    const [spec, update] = createSignal(compiler.getResult());
+    const view = render(() => (
+      <Renderer
+        {...example}
+        spec={spec()}
+        handlers={{ increment: (_, store) => store.set("/profile", null) }}
+      />
+    ));
+    fireEvent.click(view.getByText("Increment"));
+    flush();
+    update(
+      compiler.push('{"op":"remove","path":"/state/profile/title"}\n').result,
+    );
+    flush();
+    expect(view.queryByText("Original")).toBeNull();
+    update(
+      compiler.push(
+        '{"op":"add","path":"/state/profile/title","value":"Original"}\n',
+      ).result,
+    );
+    flush();
+    expect(view.getByText("Original")).toBeTruthy();
+  });
+
+  it("notifies action subscribers of stream patches without echoing host edits", () => {
+    const compiler = createSpecStreamCompiler<Spec>(structuredClone(counter));
+    const [spec, update] = createSignal(compiler.getResult());
+    const listener = vi.fn<(value: unknown) => void>();
+    const onStateChange = vi.fn();
+    const view = render(() => (
+      <Renderer
+        {...example}
+        spec={spec()}
+        onStateChange={onStateChange}
+        handlers={{
+          increment: (_, store) =>
+            store.subscribe(() => listener(store.get("/count"))),
+        }}
+      />
+    ));
+    fireEvent.click(view.getByText("Increment"));
+    update(
+      compiler.push('{"op":"replace","path":"/state/count","value":2}\n')
+        .result,
+    );
+    flush();
+    expect(listener).toHaveBeenCalledExactlyOnceWith(2);
+    expect(onStateChange).not.toHaveBeenCalled();
+  });
+
+  it("publishes local writes made by a subscriber during a stream patch", () => {
+    const compiler = createSpecStreamCompiler<Spec>(structuredClone(counter));
+    const [spec, update] = createSignal(compiler.getResult());
+    const onStateChange = vi.fn();
+    const view = render(() => (
+      <Renderer
+        {...example}
+        spec={spec()}
+        onStateChange={onStateChange}
+        handlers={{
+          increment: (_, store) =>
+            store.subscribe(() => {
+              if (store.get("/count") === 2 && !store.get("/derived")) {
+                store.set("/derived", true);
+              }
+            }),
+        }}
+      />
+    ));
+    fireEvent.click(view.getByText("Increment"));
+    update(
+      compiler.push('{"op":"replace","path":"/state/count","value":2}\n')
+        .result,
+    );
+    flush();
+    expect(onStateChange).toHaveBeenCalledExactlyOnceWith({
+      count: 2,
+      derived: true,
+    });
+  });
+
+  it("keeps pending actions connected when a state patch arrives", async () => {
+    const compiler = createSpecStreamCompiler<Spec>(structuredClone(counter));
+    const [spec, update] = createSignal(compiler.getResult());
+    let finish!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    const view = render(() => (
+      <Renderer
+        {...example}
+        spec={spec()}
+        handlers={{
+          increment: async (_, store) => {
+            await pending;
+            store.set("/count", 1);
+          },
+        }}
+      />
+    ));
+    fireEvent.click(view.getByText("Increment"));
+    update(
+      compiler.push('{"op":"add","path":"/state/title","value":"New"}\n')
+        .result,
+    );
+    flush();
+    finish();
+    await pending;
+    flush();
+    expect(view.getByText("1")).toBeTruthy();
+  });
+
   it("applies a nested state patch without clobbering edits in the same object", () => {
     const compiler = createSpecStreamCompiler<Spec>({
       root: "panel",
@@ -185,6 +309,56 @@ describe("[CSR] Renderer", () => {
     expect(view.getByText("Custom")).toBeTruthy();
   });
 
+  it("retains unkeyed stream positions through local bound edits", () => {
+    const compiler = createSpecStreamCompiler<Spec>({
+      root: "list",
+      state: { rows: ["Ada", "Grace"] },
+      elements: {
+        list: {
+          type: "Card",
+          props: { title: "Team" },
+          repeat: { statePath: "/rows" },
+          children: ["field", "remove"],
+        },
+        field: {
+          type: "Field",
+          props: { label: "Name", value: { $bindItem: "" } },
+        },
+        remove: {
+          type: "Button",
+          props: { label: "Remove" },
+          on: {
+            press: {
+              action: "removeState",
+              params: { statePath: "/rows", index: { $index: true } },
+            },
+          },
+        },
+      },
+    });
+    const [spec, update] = createSignal(compiler.getResult());
+    const view = render(() => <Renderer {...example} spec={spec()} />);
+    fireEvent.click(view.getAllByText("Remove")[1]);
+    flush();
+    update(
+      compiler.push('{"op":"add","path":"/state/rows/-","value":"Lin"}\n')
+        .result,
+    );
+    flush();
+    fireEvent.input(view.getAllByRole("textbox")[0], {
+      target: { value: "Lovelace" },
+    });
+    flush();
+    update(
+      compiler.push('{"op":"replace","path":"/state/rows/2","value":"Linus"}\n')
+        .result,
+    );
+    flush();
+    const inputs = view.getAllByRole("textbox");
+    expect(inputs[0]).toHaveValue("Lovelace");
+    expect(inputs[1]).toHaveValue("Linus");
+  });
+
   it("keeps existing edits as more repeat rows stream in", () => {
     const compiler = createSpecStreamCompiler<Spec>(structuredClone(people));
     const [spec, update] = createSignal(compiler.getResult());
@@ -201,6 +375,56 @@ describe("[CSR] Renderer", () => {
     expect(view.getByText("Hello, Katherine!")).toBeTruthy();
     expect(view.getAllByRole("textbox")[0]).toBe(first);
     expect(view.getByText("Hello, Lovelace!")).toBeTruthy();
+  });
+
+  it("preserves local edits by the repeat key when streaming reordered rows", () => {
+    const compiler = createSpecStreamCompiler<Spec>({
+      root: "list",
+      state: {
+        people: [
+          { key: "A", name: "Guest" },
+          { key: "B", name: "Guest" },
+        ],
+      },
+      elements: {
+        ...people.elements,
+        list: {
+          ...people.elements.list,
+          repeat: { statePath: "/people", key: "key" },
+        },
+      },
+    });
+    const [spec, update] = createSignal(compiler.getResult());
+    const view = render(() => <Renderer {...example} spec={spec()} />);
+    const first = view.getAllByRole("textbox")[0];
+    fireEvent.input(first, { target: { value: "Lovelace" } });
+    flush();
+    update(
+      compiler.push(
+        '{"op":"move","from":"/state/people/0","path":"/state/people/1"}\n',
+      ).result,
+    );
+    flush();
+    const inputs = view.getAllByRole("textbox");
+    expect(inputs[0]).toHaveValue("Guest");
+    expect(inputs[1]).toBe(first);
+    expect(inputs[1]).toHaveValue("Lovelace");
+  });
+
+  it("targets live keyed bindings before a pending reorder commits", () => {
+    const store = createStateStore(people.state);
+    const view = render(() => (
+      <Renderer {...example} spec={people} store={store} />
+    ));
+    const first = view.getAllByRole("textbox")[0];
+    store.set("/people", [
+      { id: "b", name: "Grace" },
+      { id: "a", name: "Ada" },
+    ]);
+    fireEvent.input(first, { target: { value: "Lovelace" } });
+    expect(store.get("/people/0/name")).toBe("Grace");
+    expect(store.get("/people/1/name")).toBe("Lovelace");
+    flush();
   });
 
   it("updates repeated bindings after a keyed reorder without remounting rows", () => {
@@ -323,6 +547,19 @@ describe("[CSR] Renderer", () => {
     expect(report).toHaveBeenCalledExactlyOnceWith("report", { count: 3 });
     expect(store.get("/count")).toBe(3);
     expect(store.get("/done")).toBe(true);
+  });
+
+  it("uses one external store for rendering, subscriptions and event handlers", () => {
+    const view = render(() => (
+      <Renderer
+        {...example}
+        spec={counter}
+        store={createStateStore({ count: 4 })}
+      />
+    ));
+    fireEvent.click(view.getByText("Increment"));
+    flush();
+    expect(view.getByText("5")).toBeTruthy();
   });
 
   it("detaches subscriptions when the store changes and on unmount", () => {

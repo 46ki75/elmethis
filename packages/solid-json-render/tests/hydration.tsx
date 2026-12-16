@@ -1,6 +1,6 @@
 import { Renderer, type ComponentRegistry } from "@elmethis/solid-json-render";
 import { elmethisBlockRegistry } from "@elmethis/solid-json-render/blocks";
-import type { Spec } from "@json-render/core";
+import { createStateStore, type Spec } from "@json-render/core";
 import { generateHydrationScript, hydrate, renderToString } from "@solidjs/web";
 
 const spec: Spec = {
@@ -37,15 +37,22 @@ const registry: ComponentRegistry = {
 };
 
 let clicks = 0;
-const App = () => (
-  <Renderer
-    spec={spec}
-    registry={registry}
-    handlers={{
-      start: (_, store) => store.set("/label", `Started ${++clicks}`),
-    }}
-  />
-);
+const App = () => {
+  const store = {
+    ...createStateStore({ label: "Ready", done: false }),
+    getServerSnapshot: () => spec.state!,
+  };
+  return (
+    <Renderer
+      spec={spec}
+      store={store}
+      registry={registry}
+      handlers={{
+        start: (_, state) => state.set("/label", `Started ${++clicks}`),
+      }}
+    />
+  );
+};
 
 export function html() {
   const app = renderToString(App);

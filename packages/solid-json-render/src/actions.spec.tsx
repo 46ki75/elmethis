@@ -4,7 +4,7 @@ import {
   type Spec,
 } from "@json-render/core";
 import { fireEvent, render } from "@solidjs/testing-library";
-import { flush } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { expect, it, vi } from "vitest";
 
 import { counter, example } from "./example";
@@ -56,6 +56,90 @@ it("runs watchers in order on changes only, until the element unmounts", async (
   store.set("/profile/name", "Katherine");
   flush();
   expect(store.get("/count")).toBe(1);
+});
+
+it("watches a missing path through creation, nested changes and removal", () => {
+  const store = createStateStore();
+  const report = vi.fn();
+  const spec: Spec = {
+    root: "label",
+    elements: {
+      label: {
+        type: "Text",
+        props: { text: "Profile" },
+        watch: { "/profile": { action: "report" } },
+      },
+    },
+  };
+  render(() => (
+    <Renderer {...example} spec={spec} store={store} onAction={report} />
+  ));
+  expect(report).not.toHaveBeenCalled();
+  store.set("/profile", { name: "Ada" });
+  flush();
+  expect(report).toHaveBeenCalledTimes(1);
+  store.set("/profile/name", "Grace");
+  flush();
+  expect(report).toHaveBeenCalledTimes(2);
+  store.set("/profile", undefined);
+  flush();
+  expect(report).toHaveBeenCalledTimes(3);
+});
+
+it("establishes a new watch baseline when switching stores", () => {
+  const [store, replace] = createSignal(createStateStore({ count: 1 }));
+  const report = vi.fn();
+  const spec: Spec = {
+    root: "label",
+    elements: {
+      label: {
+        type: "Text",
+        props: { text: { $state: "/count" } },
+        watch: { "/count": { action: "report" } },
+      },
+    },
+  };
+  render(() => (
+    <Renderer {...example} spec={spec} store={store()} onAction={report} />
+  ));
+  const next = createStateStore({ count: 2 });
+  replace(next);
+  flush();
+  expect(report).not.toHaveBeenCalled();
+  next.set("/count", 3);
+  flush();
+  expect(report).toHaveBeenCalledOnce();
+});
+
+it("only watches while the resolved component props are valid", () => {
+  const store = createStateStore({ label: 42, count: 0 });
+  const report = vi.fn();
+  const spec: Spec = {
+    root: "button",
+    elements: {
+      button: {
+        type: "Button",
+        props: { label: { $state: "/label" } },
+        watch: { "/count": { action: "report" } },
+      },
+    },
+  };
+  const view = render(() => (
+    <Renderer {...example} spec={spec} store={store} onAction={report} />
+  ));
+  expect(view.queryByRole("button")).toBeNull();
+  store.set("/count", 1);
+  flush();
+  expect(report).not.toHaveBeenCalled();
+  store.set("/label", "Ready");
+  flush();
+  expect(view.getByRole("button")).toBeTruthy();
+  store.set("/count", 2);
+  flush();
+  expect(report).toHaveBeenCalledOnce();
+  store.update({ "/label": false, "/count": 3 });
+  flush();
+  expect(report).toHaveBeenCalledOnce();
 });
 
 it("checks action parameters at dispatch and runs failure handlers", async () => {

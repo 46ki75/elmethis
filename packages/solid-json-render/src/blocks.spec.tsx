@@ -98,6 +98,102 @@ describe("[CSR] elmethisBlockRegistry", () => {
     expect(container.querySelector("em")).toBe(run);
   });
 
+  it("promotes only the first visible cell across repeated columns", () => {
+    const store = createStateStore({
+      cells: [
+        { id: "a", shown: false },
+        { id: "b", shown: true },
+        { id: "c", shown: true },
+      ],
+    });
+    const spec: Spec = {
+      root: "table",
+      elements: {
+        table: {
+          type: "Table",
+          props: { hasColumnHeader: true },
+          children: ["row"],
+        },
+        row: {
+          type: "TableRow",
+          props: {},
+          repeat: { statePath: "/cells", key: "id" },
+          children: ["cell"],
+        },
+        cell: {
+          type: "TableCell",
+          props: { text: { $item: "id" } },
+          visible: { $item: "shown" },
+        },
+      },
+    };
+    const { container } = render(() => (
+      <Renderer registry={registry} spec={spec} store={store} />
+    ));
+    expect(container.querySelectorAll('th[scope="row"]')).toHaveLength(1);
+    expect(container.querySelector("th")).toHaveTextContent("b");
+    expect(container.querySelector("td")).toHaveTextContent("c");
+    store.set("/cells/0/shown", true);
+    flush();
+    expect(container.querySelector("th")).toHaveTextContent("a");
+    expect(container.querySelectorAll("td")).toHaveLength(2);
+  });
+
+  it("reindexes visible cells when a leading binding becomes valid", () => {
+    const store = createStateStore({ text: 42 });
+    const spec: Spec = {
+      root: "table",
+      elements: {
+        table: {
+          type: "Table",
+          props: { hasColumnHeader: true },
+          children: ["row"],
+        },
+        row: { type: "TableRow", props: {}, children: ["first", "second"] },
+        first: { type: "TableCell", props: { text: { $state: "/text" } } },
+        second: { type: "TableCell", props: { text: "Second" } },
+      },
+    };
+    const { container } = render(() => (
+      <Renderer registry={registry} spec={spec} store={store} />
+    ));
+    expect(container.querySelector('th[scope="row"]')).toHaveTextContent(
+      "Second",
+    );
+    store.set("/text", "First");
+    flush();
+    expect(container.querySelector('th[scope="row"]')).toHaveTextContent(
+      "First",
+    );
+    expect(container.querySelector("td")).toHaveTextContent("Second");
+  });
+
+  it("promotes the next cell when a leading table cell is hidden", () => {
+    const spec: Spec = {
+      root: "table",
+      elements: {
+        table: {
+          type: "Table",
+          props: { hasColumnHeader: true },
+          children: ["row"],
+        },
+        row: { type: "TableRow", props: {}, children: ["hidden", "label"] },
+        hidden: {
+          type: "TableCell",
+          props: { text: "Hidden" },
+          visible: false,
+        },
+        label: { type: "TableCell", props: { text: "Label" } },
+      },
+    };
+    const { container } = render(() => (
+      <Renderer registry={registry} spec={spec} />
+    ));
+    expect(container.querySelector('th[scope="row"]')).toHaveTextContent(
+      "Label",
+    );
+  });
+
   it("recovers when a partial equation becomes valid", () => {
     const store = createStateStore({ expression: "x^{" });
     const spec: Spec = {

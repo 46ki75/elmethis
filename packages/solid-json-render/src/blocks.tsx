@@ -31,14 +31,15 @@ import {
 } from "@elmethis/solid";
 import { createContext, Errored, Show, useContext } from "solid-js";
 
-import { defineRegistry } from "./registry";
+import { defineRegistry } from "./registry.jsx";
+import type { ComponentRegistry } from "./renderer.jsx";
 
 // A partial spec may reference a tab outside its container. ElmTab and
 // ElmTabPanel require an ElmTabs owner, even during streaming.
 const InTabs = createContext(false);
 
 /** Ready to pass to Renderer as its registry. Requires @elmethis/solid. */
-export const { registry: elmethisBlockRegistry } = defineRegistry(
+export const elmethisBlockRegistry: ComponentRegistry = defineRegistry(
   elmethisBlockCatalog,
   {
     components: {
@@ -244,4 +245,4 @@ export const { registry: elmethisBlockRegistry } = defineRegistry(
       Unsupported: (ctx) => <ElmUnsupportedBlock details={ctx.props.details} />,
     },
   },
-);
+).registry;

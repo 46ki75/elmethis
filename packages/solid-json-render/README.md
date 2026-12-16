@@ -55,14 +55,16 @@ catalog-only code, use `@elmethis/json-render` without installing Solid.
 - **State:** Each mount owns a store seeded from `spec.state`. The `state` prop
   overrides that seed; a new seed object resets local state. Pass a core
   `StateStore` as `store` to own state externally instead. Use a separate store
-  per SSR request.
+  per SSR request. If provided, `getServerSnapshot()` supplies the initial state
+  for both SSR and hydration before the client switches to `getSnapshot()`.
 - **Actions:** `setState`, `pushState`, and `removeState` are built in. Register
   custom actions alongside components. Actions requesting confirmation are
   skipped unless the `confirm` callback approves them. A `watch` binding fires
-  on changes, not on initial render.
+  on changes, not on initial render or when replacing the store.
 - **JSON streaming:** Pass results from `createSpecStreamCompiler<Spec>()` to a
   Solid signal and render `<Renderer {...views} spec={spec()} loading />`.
-  Missing references can arrive later. `loading` is forwarded to components;
+  Missing references can arrive later. Set `repeat.key` to a unique, stable
+  field so edits follow rows through reordering. `loading` is forwarded to components;
   the host owns the stream. Validate generated specs and restrict the actions
   and state you expose before accepting untrusted input.
 - **HTML streaming and hydration:** Use `solid({ ssr: true })` to compile the

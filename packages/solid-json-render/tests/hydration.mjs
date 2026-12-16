@@ -11,6 +11,7 @@ const server = await createServer({
   appType: "custom",
   optimizeDeps: {
     entries: ["tests/hydration.tsx", "../solid/lib-solid/index.js"],
+    include: ["@json-render/core/store-utils"],
   },
   server: { host: "127.0.0.1", port: 0, hmr: false },
   plugins: [solid({ ssr: true, dev: false })],
@@ -59,6 +60,7 @@ try {
     await original.evaluate((el) => el === document.querySelector("button")),
     true,
   );
+  assert.equal(await button.textContent(), "Ready");
   await button.click();
   assert.equal(await button.textContent(), "Started 1");
   await page.getByText("Review", { exact: true }).click();

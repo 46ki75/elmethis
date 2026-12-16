@@ -10,11 +10,12 @@ import type {
 import { createMemo, Show, type Component } from "solid-js";
 
 import {
+  registeredViews,
   Renderer,
   type ComponentContext,
   type ComponentRegistry,
   type RendererProps,
-} from "./renderer";
+} from "./renderer.jsx";
 
 export type Components<C extends RendererCatalog> = {
   [K in keyof InferCatalogComponents<C>]: Component<
@@ -42,14 +43,18 @@ export function defineRegistry<C extends RendererCatalog>(
       name as keyof Components<C>
     ] as Component<ComponentContext>;
     const validator = catalog.data.components[name].props;
+    const parse = (props: Record<string, unknown>) =>
+      validator.safeParse(props).data as Record<string, unknown> | undefined;
+    // A registry entry can also be called directly, without Renderer.
     registry[name] = (ctx) => {
-      const parsed = createMemo(() => validator.safeParse(ctx.props));
+      const parsed = createMemo(() => parse(ctx.props));
       return (
-        <Show when={parsed().success}>
-          <View {...ctx} props={parsed().data as Record<string, unknown>} />
+        <Show when={parsed()}>
+          <View {...ctx} props={parsed()!} />
         </Show>
       );
     };
+    registeredViews.set(registry[name], { view: View, parse });
   }
   return { registry, handlers };
 }
