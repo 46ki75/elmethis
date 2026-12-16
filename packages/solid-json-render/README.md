@@ -88,7 +88,11 @@ export const Document = (props: { spec: Spec }) => (
 );
 ```
 
-Pass a spec for [`elmethisBlockCatalog`](../json-render/README.md#document-blocks).
+Pass a flat spec for [`elmethisBlockCatalog`](../json-render/README.md#document-blocks).
+For [persisted documents](../json-render/README.md#persisted-block-documents),
+call `parseBlockDocument` from `@elmethis/json-render` once when loading and
+pass `document.spec` to the same renderer and registry.
+
 `ToDo.checked`, `Toggle.open`, and `ContentTabs.value` accept `$bindState` or
 `$bindItem` and emit `change`. Omit these props for local control. `Mermaid`
 displays diagram source, and `Html` renders a sandboxed frame without scripts.

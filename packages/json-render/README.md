@@ -29,7 +29,8 @@ if (!result.success) throw result.error;
 
 Use `catalog.prompt()` for generation instructions and `catalog.jsonSchema()`
 for structured output. `defineCatalog` is re-exported from `@json-render/core`.
-The schema is also available at `@elmethis/json-render/schema`.
+`@elmethis/json-render/schema` exports the JavaScript schema definition for
+building custom catalogs, not a JSON file.
 
 `@json-render/core@0.24.0` can reject raw expressions such as `$bindState` in
 `catalog.validate()` when the catalog has exactly one component. The Solid
@@ -65,6 +66,68 @@ Use `children` for ordered content and `slots` for named groups such as
 `Toggle.summary`, `Table.header`, and `ContentTabs.labels`. See the
 [block definitions](src/blocks.ts) for props and generation hints and the
 [Solid examples](../solid-json-render/src/blocks.stories.tsx) for complete specs.
+
+### Persisted block documents
+
+The first block catalog version is `0.1`, independent of the npm package version.
+Store the version **outside** the JSON Render spec:
+
+```json
+{
+  "catalog": "elmethis-block",
+  "version": "0.1",
+  "spec": {
+    "root": "title",
+    "elements": { "title": { "type": "Heading", "props": { "level": 1, "text": "Field notes" } } }
+  }
+}
+```
+
+```ts
+import { createBlockDocument, parseBlockDocument } from "@elmethis/json-render";
+
+const saved = JSON.stringify(createBlockDocument(spec));
+const document = parseBlockDocument(JSON.parse(saved));
+// Pass document.spec to the renderer, not the envelope.
+```
+
+`createBlockDocument` writes the current format. `parseBlockDocument` accepts
+both legacy flat specs and current envelopes and returns an `ElmethisBlockDocument`.
+Both validate the block catalog and references. They throw on invalid input;
+unknown catalogs and versions never fall back to the latest. For JSONL streams,
+keep patch paths relative to the flat spec and wrap it only after completion.
+
+### Static JSON Schema
+
+Use the [flat spec schema](https://46ki75.github.io/elmethis/json-render/elmethis-block.schema.json)
+for renderer input or the [document schema](https://46ki75.github.io/elmethis/json-render/elmethis-block-document.schema.json)
+for stored envelopes. Both are self-contained JSON Schema Draft 2020-12 files.
+The unversioned links point to the latest format. To pin a catalog version, add
+`v0.1/` before the filename in either the URL or the npm import:
+
+```js
+import blockSchema from "@elmethis/json-render/elmethis-block.schema.json" with { type: "json" };
+import documentSchema from "@elmethis/json-render/v0.1/elmethis-block-document.schema.json" with { type: "json" };
+```
+
+Both schemas use `elmethisBlockCatalog.jsonSchema()` for the flat spec. They
+check structure and block names, but `props` is an open object. Use the runtime
+helpers for block-specific checks such as heading levels.
+
+### Changing the block format
+
+`mise run --silent json-render:build` generates the current schemas in `dist/`
+and `dist/schemas/v<version>/`. Do not commit the current build output.
+For a new format, copy the superseded `dist/schemas/v<version>/` from the
+previous build into `packages/json-render/schemas/` unchanged before editing
+the catalog. Bump `ELMETHIS_BLOCK_CATALOG_VERSION` (minor for additions, major
+for incompatible changes), keep a reader for the old format, and test that it
+normalizes to the current spec. Runtime-only changes need no catalog bump.
+
+The build includes archived versions in npm and Pages. The Solid workflow
+reports changes to the latest schemas and rejects changes to existing versioned
+files. Review prop and behavior changes separately; the static schemas cannot
+detect them all.
 
 ## Renderer adapters
 

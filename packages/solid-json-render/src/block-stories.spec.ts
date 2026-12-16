@@ -1,4 +1,9 @@
-import { elmethisBlockCatalog, type Spec } from "@elmethis/json-render";
+import {
+  createBlockDocument,
+  elmethisBlockCatalog,
+  parseBlockDocument,
+  type Spec,
+} from "@elmethis/json-render";
 import { validateSpec } from "@json-render/core";
 import { expect, it } from "vitest";
 
@@ -20,9 +25,8 @@ it.each(stories)(
   "%s uses its block in a valid, connected spec",
   (name, story) => {
     const { spec } = story.args;
-    expect(elmethisBlockCatalog.validate(spec)).toMatchObject({
-      success: true,
-    });
+    const saved = JSON.stringify(createBlockDocument(spec));
+    expect(parseBlockDocument(JSON.parse(saved)).spec).toEqual(spec);
     expect(validateSpec(spec, { checkOrphans: true }).issues).toEqual([]);
     expect(Object.values(spec.elements).map((block) => block.type)).toContain(
       name,
