@@ -67,8 +67,7 @@ description = "Build Storybooks and generated JSON files, then assemble the GitH
 depends = [":storybook:build", "//packages/drawio:build", "//packages/json-render:build"]
 run = '''
 rm -rf ./pages-site
-version=$(node -p 'require("./packages/json-render/package.json").version')
-mkdir -p ./pages-site/a2ui/v0_9 ./pages-site/drawio "./pages-site/json-render/v$version"
+mkdir -p ./pages-site/a2ui/v0_9 ./pages-site/drawio
 cp ./index.html ./pages-site/index.html
 cp -r ./packages/react/storybook-static ./pages-site/react
 cp -r ./packages/solid/storybook-static ./pages-site/solid
@@ -76,6 +75,6 @@ cp -r ./packages/solid-json-render/storybook-static ./pages-site/solid-json-rend
 cp -r ./packages/vue/storybook-static ./pages-site/vue
 cp ./packages/core/dist/a2ui/v0_9/notion_block_catalog.json ./pages-site/a2ui/v0_9/notion_block_catalog.json
 cp ./packages/drawio/dist/draw.io-config.json ./pages-site/drawio/
-cp ./packages/json-render/dist/elmethis-block.schema.json ./pages-site/json-render/
-cp ./packages/json-render/dist/elmethis-block.schema.json "./pages-site/json-render/v$version/"
+cp -R ./packages/json-render/dist/schemas ./pages-site/json-render
+cp ./packages/json-render/dist/*.schema.json ./pages-site/json-render/
 '''

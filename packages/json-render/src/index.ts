@@ -7,6 +7,13 @@ export {
 export { schema } from "./schema";
 export { elmethisBlockCatalog } from "./blocks";
 export {
+  ELMETHIS_BLOCK_CATALOG_ID,
+  ELMETHIS_BLOCK_CATALOG_VERSION,
+  createBlockDocument,
+  parseBlockDocument,
+  type ElmethisBlockDocument,
+} from "./document";
+export {
   defineActionHandlers,
   type ActionHandlers,
   type RendererCatalog,

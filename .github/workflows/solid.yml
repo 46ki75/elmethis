@@ -38,7 +38,7 @@ jobs:
       - name: Check shared JSON Render and the Solid adapter
         run: "mise run json-render:check ::: solid-json-render:check"
 
-      - name: Compare the Elmethis block JSON Schema with the PR base
+      - name: Compare block schemas and protect versioned URLs
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -53,18 +53,31 @@ jobs:
           mise exec -- pnpm --dir "$base" --filter @elmethis/json-render install --frozen-lockfile --ignore-scripts
           mise exec -- pnpm --dir "$base/packages/json-render" run build
 
-          schema=packages/json-render/dist/elmethis-block.schema.json
-          if [[ ! -f "$base/$schema" ]]; then
-            echo 'New Elmethis block JSON Schema (no previous artifact).' >> "$GITHUB_STEP_SUMMARY"
-          elif ! cmp -s "$base/$schema" "$schema"; then
-            echo '::warning::Elmethis block JSON Schema changed. Review the job summary for possible breaking changes.'
-            {
-              echo '### Elmethis block JSON Schema changes'
-              echo '```diff'
-              diff -u -L base -L PR "$base/$schema" "$schema" || test "$?" -eq 1
-              echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+          dist=packages/json-render/dist
+          for schema in "$dist"/*.schema.json; do
+            file=${schema##*/}
+            if [[ ! -f "$base/$schema" ]]; then
+              echo "New schema: $file" >> "$GITHUB_STEP_SUMMARY"
+            elif ! cmp -s "$base/$schema" "$schema"; then
+              echo "::warning::$file changed. Review the job summary for possible breaking changes."
+              {
+                echo "### $file changes"
+                echo '```diff'
+                diff -u -L base -L PR "$base/$schema" "$schema" || test "$?" -eq 1
+                echo '```'
+              } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+
+          # A new format must keep every previously published URL intact.
+          for previous in "$base/$dist"/schemas/v*/*.schema.json; do
+            [[ -f "$previous" ]] || continue
+            pinned=${previous#"$base/"}
+            if ! cmp -s "$previous" "$pinned"; then
+              echo "::error::$pinned changed or disappeared. Archive the previous schemas and bump the catalog version."
+              exit 1
+            fi
+          done
 
       # Upload only the named reports so flags stay isolated in this workspace.
       - name: Upload unit coverage to Codecov

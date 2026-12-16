@@ -1,6 +1,6 @@
 [tasks.build]
 alias = "json-render:build"
-description = "Build the shared JSON Render package and emit the block JSON Schema"
+description = "Build the shared JSON Render package and emit versioned block schemas"
 run = "pnpm run build"
 
 [tasks.dev]
