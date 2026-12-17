@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   check:
@@ -83,7 +84,7 @@ jobs:
       - name: Upload unit coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/solid/coverage/lcov.info
           flags: solid-unit
@@ -92,7 +93,7 @@ jobs:
       - name: Upload browser coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/solid/coverage/browser/lcov.info
           flags: solid-browser
@@ -101,7 +102,7 @@ jobs:
       - name: Upload shared JSON Render coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/json-render/coverage/lcov.info
           flags: json-render
@@ -110,7 +111,7 @@ jobs:
       - name: Upload Solid JSON Render unit coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/solid-json-render/coverage/lcov.info,packages/solid-json-render/coverage/ssr/lcov.info
           flags: solid-json-render-unit
@@ -119,7 +120,7 @@ jobs:
       - name: Upload Solid JSON Render browser coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/solid-json-render/coverage/browser/lcov.info
           flags: solid-json-render-browser
@@ -131,14 +132,12 @@ jobs:
         with:
           package: solid
           unit-flag: solid-unit
-          token: ${{ secrets.CODECOV_TOKEN }}
 
       - name: Upload shared JSON Render test results to Codecov
         if: ${{ !cancelled() }}
         uses: $/.github/actions/upload-test-results
         with:
           package: json-render
-          token: ${{ secrets.CODECOV_TOKEN }}
 
       - name: Upload Solid JSON Render test results to Codecov
         if: ${{ !cancelled() }}
@@ -146,4 +145,3 @@ jobs:
         with:
           package: solid-json-render
           unit-flag: solid-json-render-unit
-          token: ${{ secrets.CODECOV_TOKEN }}

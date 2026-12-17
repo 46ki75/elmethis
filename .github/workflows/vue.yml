@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   check:
@@ -38,7 +39,7 @@ jobs:
       - name: Upload unit coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/vue/coverage/lcov.info
           flags: vue-unit
@@ -47,7 +48,7 @@ jobs:
       - name: Upload browser coverage to Codecov
         uses: codecov/codecov-action@v5
         with:
-          token: ${{ secrets.CODECOV_TOKEN }}
+          use_oidc: true
           disable_search: true
           files: packages/vue/coverage/browser/lcov.info
           flags: vue-browser
@@ -59,4 +60,3 @@ jobs:
         with:
           package: vue
           unit-flag: vue-unit
-          token: ${{ secrets.CODECOV_TOKEN }}
