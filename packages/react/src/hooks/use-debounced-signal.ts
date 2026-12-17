@@ -57,15 +57,14 @@ export const useDebouncedSignal = <T>(
   useEffect(() => {
     if (isFirst.current) {
       isFirst.current = false;
-      return;
-    }
-    if (delay <= 0) {
-      setDebouncedValue(value);
-      // Flush the queued update synchronously so there is no pending timer.
-      setDebouncedValue.flush();
-      return;
+      return undefined;
     }
     setDebouncedValue(value);
+    if (delay <= 0) {
+      setDebouncedValue.flush();
+    }
+    // usehooks-ts 3.1.1 cancels a different debounce instance on unmount.
+    return setDebouncedValue.cancel;
   }, [value, delay, setDebouncedValue]);
 
   const isPending = useMemo(

@@ -68,7 +68,7 @@ describe("[SSR]", () => {
 
 describe("[CSR]", () => {
   beforeEach(() => {
-    vi.useRealTimers();
+    vi.useFakeTimers();
   });
 
   afterEach(() => {
@@ -101,8 +101,17 @@ describe("[CSR]", () => {
     expect(container.querySelector("#signal")!.textContent).toBe("a");
   });
 
+  test("unmount cancels the pending debounce timer", () => {
+    const { container, unmount } = render(<SetterWrapper />);
+
+    fireEvent.click(container.querySelector("#btn-a")!);
+    expect(vi.getTimerCount()).toBe(1);
+
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   test("debouncedValue does not update before delay elapses", () => {
-    vi.useFakeTimers();
     const { container } = render(<SetterWrapper />);
 
     fireEvent.click(container.querySelector("#btn-a")!);
@@ -139,21 +148,27 @@ describe("[CSR]", () => {
   });
 
   test("rapid successive calls reset the timer each time", () => {
-    vi.useFakeTimers();
     const { container } = render(<SetterWrapper />);
 
-    // Both buttons are clicked before the debounce delay elapses.
     fireEvent.click(container.querySelector("#btn-a")!);
+    act(() => {
+      vi.advanceTimersByTime(25);
+    });
     fireEvent.click(container.querySelector("#btn-b")!);
-
-    // value is up-to-date with the last write
     expect(container.querySelector("#signal")!.textContent).toBe("b");
-    // debouncedValue has not fired yet
+
+    // Only the second write should commit, 50 ms after its own click.
+    act(() => {
+      vi.advanceTimersByTime(25);
+    });
     expect(container.querySelector("#debounced")!.textContent).toBe("");
+    act(() => {
+      vi.advanceTimersByTime(25);
+    });
+    expect(container.querySelector("#debounced")!.textContent).toBe("b");
   });
 
   test("debouncedValue commits after the delay elapses", () => {
-    vi.useFakeTimers();
     const { container } = render(<SetterWrapper />);
 
     fireEvent.click(container.querySelector("#btn-a")!);
