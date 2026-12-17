@@ -36,6 +36,14 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/core/coverage/lcov.info
           flags: core
           fail_ci_if_error: false
+
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: $/.github/actions/upload-test-results
+        with:
+          package: core
+          token: ${{ secrets.CODECOV_TOKEN }}

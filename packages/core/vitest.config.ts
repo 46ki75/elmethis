@@ -1,11 +1,13 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
+
+import { testReporters } from "../../scripts/vitest-reporters.mts";
 
 // @elmethis/core is framework-agnostic and has a single unit layer (no browser
 // specs), so coverage lives here rather than split across two configs like the
 // SPA packages. Uploaded to Codecov under the `core` flag.
 export default defineConfig({
   test: {
+    reporters: testReporters(configDefaults.reporters, "unit"),
     coverage: {
       provider: "v8",
       // Pin the source set explicitly — without `include`, v8 only reports

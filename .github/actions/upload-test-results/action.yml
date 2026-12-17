@@ -1,0 +1,48 @@
+name: Upload Vitest results to Codecov
+description: Upload each completed Vitest pass, including failures, under its coverage flag.
+inputs:
+  package:
+    description: Directory name under packages/
+    required: true
+  unit-flag:
+    description: Codecov flag for unit and SSR tests (defaults to the package name)
+    required: false
+  token:
+    description: Codecov upload token
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Upload unit test results
+      if: ${{ !cancelled() && hashFiles(format('packages/{0}/test-results/unit.junit.xml', inputs.package)) != '' }}
+      uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5.5.5
+      with:
+        token: ${{ inputs.token }}
+        report_type: test_results
+        files: packages/${{ inputs.package }}/test-results/unit.junit.xml
+        disable_search: true
+        flags: ${{ inputs.unit-flag || inputs.package }}
+        fail_ci_if_error: false
+
+    - name: Upload SSR test results
+      if: ${{ !cancelled() && hashFiles(format('packages/{0}/test-results/ssr.junit.xml', inputs.package)) != '' }}
+      uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5.5.5
+      with:
+        token: ${{ inputs.token }}
+        report_type: test_results
+        files: packages/${{ inputs.package }}/test-results/ssr.junit.xml
+        disable_search: true
+        flags: ${{ inputs.unit-flag || inputs.package }}
+        fail_ci_if_error: false
+
+    - name: Upload browser test results
+      if: ${{ !cancelled() && hashFiles(format('packages/{0}/test-results/browser.junit.xml', inputs.package)) != '' }}
+      uses: codecov/codecov-action@0fb7174895f61a3b6b78fc075e0cd60383518dac # v5.5.5
+      with:
+        token: ${{ inputs.token }}
+        report_type: test_results
+        files: packages/${{ inputs.package }}/test-results/browser.junit.xml
+        disable_search: true
+        flags: ${{ inputs.package }}-browser
+        fail_ci_if_error: false

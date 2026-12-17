@@ -1,8 +1,8 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueJsx from "@vitejs/plugin-vue-jsx";
+import { configDefaults, defineConfig } from "vitest/config";
 
+import { testReporters } from "../../scripts/vitest-reporters.mts";
 import pkg from "./package.json" with { type: "json" };
 
 const { dependencies = {}, peerDependencies = {} } = pkg as {
@@ -61,6 +61,7 @@ export default defineConfig({
   // specs (`*.browser.spec.tsx`) live in their own config
   // (vitest.browser.config.ts) and are excluded here.
   test: {
+    reporters: testReporters(configDefaults.reporters, "unit"),
     globals: true,
     environment: "happy-dom",
     setupFiles: ["./vitest.setup.ts"],

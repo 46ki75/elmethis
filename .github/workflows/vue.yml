@@ -39,6 +39,7 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/vue/coverage/lcov.info
           flags: vue-unit
           fail_ci_if_error: false
@@ -47,6 +48,15 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/vue/coverage/browser/lcov.info
           flags: vue-browser
           fail_ci_if_error: false
+
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: $/.github/actions/upload-test-results
+        with:
+          package: vue
+          unit-flag: vue-unit
+          token: ${{ secrets.CODECOV_TOKEN }}

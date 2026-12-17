@@ -39,6 +39,7 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/react/coverage/lcov.info
           flags: react-unit
           fail_ci_if_error: false
@@ -47,6 +48,15 @@ jobs:
         uses: codecov/codecov-action@v5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
+          disable_search: true
           files: packages/react/coverage/browser/lcov.info
           flags: react-browser
           fail_ci_if_error: false
+
+      - name: Upload test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: $/.github/actions/upload-test-results
+        with:
+          package: react
+          unit-flag: react-unit
+          token: ${{ secrets.CODECOV_TOKEN }}

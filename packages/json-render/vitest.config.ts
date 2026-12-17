@@ -1,8 +1,11 @@
 import { resolve } from "node:path";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
+
+import { testReporters } from "../../scripts/vitest-reporters.mts";
 
 export default defineConfig({
   test: {
+    reporters: testReporters(configDefaults.reporters, "unit"),
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],

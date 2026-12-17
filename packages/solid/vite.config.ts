@@ -1,7 +1,7 @@
-/// <reference types="vitest/config" />
 import solid from "@solidjs/vite-plugin";
-import { defineConfig } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
 
+import { testReporters } from "../../scripts/vitest-reporters.mts";
 import pkg from "./package.json" with { type: "json" };
 
 const { dependencies = {}, peerDependencies = {} } = pkg as {
@@ -37,6 +37,7 @@ export default defineConfig({
     },
   },
   test: {
+    reporters: testReporters(configDefaults.reporters, "unit"),
     globals: true,
     environment: "happy-dom",
     setupFiles: ["@testing-library/jest-dom/vitest", "./vitest.setup.ts"],

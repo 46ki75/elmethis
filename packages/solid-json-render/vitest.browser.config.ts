@@ -1,8 +1,9 @@
 import solid from "@solidjs/vite-plugin";
 import { playwright } from "@vitest/browser-playwright";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
-import { coverage } from "./vitest.coverage";
+import { testReporters } from "../../scripts/vitest-reporters.mts";
+import { coverage } from "./vitest.coverage.ts";
 
 export default defineConfig({
   plugins: [solid()],
@@ -12,6 +13,7 @@ export default defineConfig({
     include: ["@json-render/core/store-utils"],
   },
   test: {
+    reporters: testReporters(configDefaults.reporters, "browser"),
     coverage: { ...coverage, reportsDirectory: "coverage/browser" },
     include: ["src/**/*.browser.spec.tsx"],
     setupFiles: ["./vitest.setup.ts"],

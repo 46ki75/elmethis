@@ -1,8 +1,9 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import vueJsx from "@vitejs/plugin-vue-jsx";
 import { playwright } from "@vitest/browser-playwright";
+import { configDefaults, defineConfig } from "vitest/config";
+
+import { testReporters } from "../../scripts/vitest-reporters.mts";
 
 // The `browser` layer: real Chromium via vitest-browser-vue. This runs the
 // real render path in an actual browser, so it catches behavior the happy-dom
@@ -21,6 +22,7 @@ export default defineConfig({
   },
   test: {
     name: "browser",
+    reporters: testReporters(configDefaults.reporters, "browser"),
     include: ["src/**/*.browser.spec.tsx"],
     setupFiles: ["./vitest.browser.setup.ts"],
     // Mirrors the unit-layer coverage (vite.config.ts). Uploaded under the

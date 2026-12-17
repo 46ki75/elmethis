@@ -124,3 +124,26 @@ jobs:
           files: packages/solid-json-render/coverage/browser/lcov.info
           flags: solid-json-render-browser
           fail_ci_if_error: false
+
+      - name: Upload Solid test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: $/.github/actions/upload-test-results
+        with:
+          package: solid
+          unit-flag: solid-unit
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Upload shared JSON Render test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: $/.github/actions/upload-test-results
+        with:
+          package: json-render
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+      - name: Upload Solid JSON Render test results to Codecov
+        if: ${{ !cancelled() }}
+        uses: $/.github/actions/upload-test-results
+        with:
+          package: solid-json-render
+          unit-flag: solid-json-render-unit
+          token: ${{ secrets.CODECOV_TOKEN }}
