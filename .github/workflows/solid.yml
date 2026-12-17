@@ -38,7 +38,7 @@ jobs:
       - name: Check shared JSON Render and the Solid adapter
         run: "mise run json-render:check ::: solid-json-render:check"
 
-      - name: Compare block schemas and protect versioned URLs
+      - name: Compare block schemas and protect versioned package files
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -69,7 +69,7 @@ jobs:
             fi
           done
 
-          # A new format must keep every previously published URL intact.
+          # Keep the schema files for previously released catalog versions intact.
           for previous in "$base/$dist"/schemas/v*/*.schema.json; do
             [[ -f "$previous" ]] || continue
             pinned=${previous#"$base/"}

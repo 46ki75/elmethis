@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import { cp, mkdir, writeFile } from "node:fs/promises";
+import { z } from "zod/v4";
 import {
   ELMETHIS_BLOCK_CATALOG_ID as catalog,
   ELMETHIS_BLOCK_CATALOG_VERSION as version,
@@ -44,4 +45,33 @@ await emit("elmethis-block-document.schema.json", {
   },
   required: ["catalog", "version", "spec"],
   additionalProperties: false,
+});
+
+// Keep resolved props separate: the original spec also accepts expressions.
+// Named definitions let code generators reuse a component's props directly.
+const definitions = {};
+const variants = elmethisBlockCatalog.componentNames.map((name) => {
+  const { props, description } = elmethisBlockCatalog.data.components[name];
+  const definition = `${name}Props`;
+  const schema = z.toJSONSchema(props, {
+    io: "input",
+    target: "draft-2020-12",
+  });
+  delete schema.$schema;
+  definitions[definition] = schema;
+  return {
+    type: "object",
+    description,
+    properties: {
+      type: { type: "string", const: name },
+      props: { $ref: `#/$defs/${definition}` },
+    },
+    required: ["type", "props"],
+    additionalProperties: false,
+  };
+});
+await emit("elmethis-block-component.schema.json", {
+  title: "Component",
+  $defs: definitions,
+  oneOf: variants,
 });

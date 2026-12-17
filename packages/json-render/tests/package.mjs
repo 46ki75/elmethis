@@ -4,6 +4,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import { z } from "zod";
 import * as esm from "@elmethis/json-render";
 import blockSchema from "@elmethis/json-render/elmethis-block.schema.json" with { type: "json" };
+import componentSchema from "@elmethis/json-render/elmethis-block-component.schema.json" with { type: "json" };
 import documentSchema from "@elmethis/json-render/elmethis-block-document.schema.json" with { type: "json" };
 import { schema } from "@elmethis/json-render/schema";
 
@@ -16,6 +17,7 @@ const ajv = new Ajv2020({ strict: true });
 for (const [file, definition] of [
   ["elmethis-block.schema.json", blockSchema],
   ["elmethis-block-document.schema.json", documentSchema],
+  ["elmethis-block-component.schema.json", componentSchema],
 ]) {
   assert.equal(
     definition.$schema,
@@ -33,6 +35,39 @@ for (const [file, definition] of [
 }
 const validateFlat = ajv.compile(blockSchema);
 const validateDocument = ajv.compile(documentSchema);
+const validateComponent = ajv.compile(componentSchema);
+assert.deepEqual(
+  componentSchema.oneOf.map((variant) => variant.properties.type.const),
+  esm.elmethisBlockCatalog.componentNames,
+);
+for (const { properties } of componentSchema.oneOf) {
+  const name = properties.type.const;
+  assert.equal(properties.props.$ref, `#/$defs/${name}Props`);
+  const { $schema, ...props } = z.toJSONSchema(
+    esm.elmethisBlockCatalog.data.components[name].props,
+    { io: "input" },
+  );
+  assert.equal($schema, componentSchema.$schema);
+  assert.deepEqual(componentSchema.$defs[`${name}Props`], props);
+}
+for (const component of [
+  { type: "Heading", props: { level: 2 } },
+  { type: "Divider", props: {} },
+  { type: "RichText", props: { text: "Title", color: "#AABBCC" } },
+  { type: "NotionCallout", props: { icon: { kind: "emoji", emoji: "🌱" } } },
+]) {
+  assert.equal(validateComponent(component), true);
+}
+for (const component of [
+  { type: "Unknown", props: {} },
+  { type: "Divider" },
+  { type: "Divider", props: { text: "extra" } },
+  { type: "Heading", props: { level: 7 } },
+  { type: "Heading", props: { text: "missing level" } },
+  { type: "NotionCallout", props: { icon: { kind: "image", emoji: "🌱" } } },
+]) {
+  assert.equal(validateComponent(component), false);
+}
 const spec = {
   root: "title",
   elements: { title: { type: "Heading", props: { level: 1, text: "Hello" } } },

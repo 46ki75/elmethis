@@ -99,20 +99,27 @@ keep patch paths relative to the flat spec and wrap it only after completion.
 
 ### Static JSON Schema
 
-Use the [flat spec schema](https://46ki75.github.io/elmethis/json-render/elmethis-block.schema.json)
-for renderer input or the [document schema](https://46ki75.github.io/elmethis/json-render/elmethis-block-document.schema.json)
-for stored envelopes. Both are self-contained JSON Schema Draft 2020-12 files.
-The unversioned links point to the latest format. To pin a catalog version, add
-`v0.1/` before the filename in either the URL or the npm import:
+The `@elmethis/json-render` npm package includes three self-contained JSON Schema
+Draft 2020-12 files. Use the flat spec for renderer input, the document for stored
+envelopes, and the component for a resolved `{ type, props }` pair.
+
+If you previously fetched schemas from GitHub Pages, switch to the package
+exports below. The `$id` values identify schemas; they are not download links.
+Pin the npm release in your lockfile. The `v0.1/` subpath selects the catalog
+format. Omit it to use the current format in the installed package.
 
 ```js
-import blockSchema from "@elmethis/json-render/elmethis-block.schema.json" with { type: "json" };
+import blockSchema from "@elmethis/json-render/v0.1/elmethis-block.schema.json" with { type: "json" };
+import componentSchema from "@elmethis/json-render/v0.1/elmethis-block-component.schema.json" with { type: "json" };
 import documentSchema from "@elmethis/json-render/v0.1/elmethis-block-document.schema.json" with { type: "json" };
 ```
 
-Both schemas use `elmethisBlockCatalog.jsonSchema()` for the flat spec. They
-check structure and block names, but `props` is an open object. Use the runtime
-helpers for block-specific checks such as heading levels.
+The flat and document schemas use `elmethisBlockCatalog.jsonSchema()`. They
+check structure and component names but leave `props` open. The component
+schema pairs each name with its Zod input schema in `$defs` (for example,
+`HeadingProps`). It checks literal props, not expressions, children, or slots.
+Use `parseBlockDocument` for reference checks and runtime refinements such
+as URL protocols and the choice between `Html.html` and `Html.src`.
 
 ### Changing the block format
 
@@ -124,10 +131,9 @@ the catalog. Bump `ELMETHIS_BLOCK_CATALOG_VERSION` (minor for additions, major
 for incompatible changes), keep a reader for the old format, and test that it
 normalizes to the current spec. Runtime-only changes need no catalog bump.
 
-The build includes archived versions in npm and Pages. The Solid workflow
-reports changes to the latest schemas and rejects changes to existing versioned
-files. Review prop and behavior changes separately; the static schemas cannot
-detect them all.
+The npm package includes archived formats. The Solid workflow reports changes
+to the current schemas and rejects changes to existing versioned files. Review
+prop and behavior changes separately; the static schemas cannot detect them all.
 
 ## Renderer adapters
 
