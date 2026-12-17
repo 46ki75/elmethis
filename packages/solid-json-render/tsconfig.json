@@ -2,6 +2,7 @@
   "extends": "../solid/tsconfig.app.json",
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo",
+    "rewriteRelativeImportExtensions": true,
     "types": [
       "vite/client",
       "vitest/globals",

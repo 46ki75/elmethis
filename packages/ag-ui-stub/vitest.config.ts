@@ -1,10 +1,12 @@
-/// <reference types="vitest/config" />
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
+
+import { testReporters } from "../../scripts/vitest-reporters.mts";
 
 // Single Node unit layer (no browser specs). Coverage is uploaded to Codecov
 // under the `ag-ui-stub` flag.
 export default defineConfig({
   test: {
+    reporters: testReporters(configDefaults.reporters, "unit"),
     coverage: {
       provider: "v8",
       // Pin the source set explicitly so untested modules count at 0% rather

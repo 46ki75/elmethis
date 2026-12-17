@@ -107,7 +107,12 @@ consumer warnings.
 
 ## CI
 
-Each framework package's workflow runs the layers as separate jobs: `lint`,
-`format-check`, `build`, `build-storybook`, `test-unit`, and `test-browser`.
-The browser job installs Playwright first:
-`pnpm exec playwright install --with-deps chromium`.
+Each framework workflow installs Playwright Chromium and runs its package's
+`check` task in a single job. The Solid workflow also checks `json-render` and
+`solid-json-render`.
+
+In CI, Vitest writes `test-results/unit.junit.xml`, `test-results/ssr.junit.xml`,
+and `test-results/browser.junit.xml` under each package for the passes it runs.
+The workflows upload these reports to Codecov Test Analytics separately from
+LCOV coverage, using the unit flag for SSR. If a test fails, the job still fails
+and uploads the reports produced before it stopped.

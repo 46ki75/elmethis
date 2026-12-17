@@ -1,8 +1,8 @@
-/// <reference types="vitest/config" />
 import solid from "@solidjs/vite-plugin";
-import { defineConfig } from "vite";
+import { configDefaults, defineConfig } from "vitest/config";
 
-import { coverage } from "./vitest.coverage";
+import { testReporters } from "../../scripts/vitest-reporters.mts";
+import { coverage } from "./vitest.coverage.ts";
 
 export default defineConfig({
   plugins: [solid()],
@@ -24,6 +24,7 @@ export default defineConfig({
     },
   },
   test: {
+    reporters: testReporters(configDefaults.reporters, "unit"),
     coverage,
     environment: "happy-dom",
     include: ["src/**/*.spec.{ts,tsx}"],
