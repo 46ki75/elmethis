@@ -17,9 +17,10 @@ function createBlockCatalog() {
       const parsed = URL.parse(value, "https://example.org/");
       return parsed?.protocol === "https:" || parsed?.protocol === "http:";
     }, "Expected an HTTP(S) URL or a relative reference");
+  // JSON Schema patterns don't carry the JavaScript case-insensitive flag.
   const color = z
     .string()
-    .regex(/^(?:#[\da-f]{3,8}|[a-z]+|var\(--[\w-]+\))$/i)
+    .regex(/^(?:#[\da-fA-F]{3,8}|[a-zA-Z]+|[vV][aA][rR]\(--[\w-]+\))$/)
     .optional();
   const colors = { color, backgroundColor: color };
   const text = z.string().optional();

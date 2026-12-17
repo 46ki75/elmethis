@@ -101,18 +101,25 @@ keep patch paths relative to the flat spec and wrap it only after completion.
 
 Use the [flat spec schema](https://46ki75.github.io/elmethis/json-render/elmethis-block.schema.json)
 for renderer input or the [document schema](https://46ki75.github.io/elmethis/json-render/elmethis-block-document.schema.json)
-for stored envelopes. Both are self-contained JSON Schema Draft 2020-12 files.
+for stored envelopes. For typed bindings, use the
+[component schema](https://46ki75.github.io/elmethis/json-render/elmethis-block-component.schema.json)
+for a resolved `{ type, props }` pair. All three files use JSON Schema Draft
+2020-12 and are self-contained.
 The unversioned links point to the latest format. To pin a catalog version, add
 `v0.1/` before the filename in either the URL or the npm import:
 
 ```js
 import blockSchema from "@elmethis/json-render/elmethis-block.schema.json" with { type: "json" };
+import componentSchema from "@elmethis/json-render/v0.1/elmethis-block-component.schema.json" with { type: "json" };
 import documentSchema from "@elmethis/json-render/v0.1/elmethis-block-document.schema.json" with { type: "json" };
 ```
 
-Both schemas use `elmethisBlockCatalog.jsonSchema()` for the flat spec. They
-check structure and block names, but `props` is an open object. Use the runtime
-helpers for block-specific checks such as heading levels.
+The flat and document schemas use `elmethisBlockCatalog.jsonSchema()`. They
+check structure and component names but leave `props` open. The component
+schema pairs each name with its Zod input schema in `$defs` (for example,
+`HeadingProps`). It checks literal props, not expressions, children, or slots.
+Use `parseBlockDocument` for reference checks and runtime refinements such
+as URL protocols and the choice between `Html.html` and `Html.src`.
 
 ### Changing the block format
 

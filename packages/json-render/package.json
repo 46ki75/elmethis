@@ -25,8 +25,10 @@
       "require": { "types": "./dist/schema.d.cts", "default": "./dist/schema.cjs" }
     },
     "./elmethis-block.schema.json": "./dist/elmethis-block.schema.json",
+    "./elmethis-block-component.schema.json": "./dist/elmethis-block-component.schema.json",
     "./elmethis-block-document.schema.json": "./dist/elmethis-block-document.schema.json",
     "./v*/elmethis-block.schema.json": "./dist/schemas/v*/elmethis-block.schema.json",
+    "./v*/elmethis-block-component.schema.json": "./dist/schemas/v*/elmethis-block-component.schema.json",
     "./v*/elmethis-block-document.schema.json": "./dist/schemas/v*/elmethis-block-document.schema.json"
   },
   "engines": { "node": ">=22.12.0" },
