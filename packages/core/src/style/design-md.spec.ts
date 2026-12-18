@@ -44,7 +44,7 @@ describe("generateDesignMd", () => {
       .sort();
 
     expect(Object.keys(colors).sort()).toEqual(semanticColorNames);
-    expect(Object.keys(colors)).toHaveLength(46);
+    expect(Object.keys(colors)).toHaveLength(64);
     expect(Object.keys(colors)).not.toContainEqual(
       expect.stringMatching(/^primitive-/),
     );
