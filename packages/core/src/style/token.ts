@@ -128,8 +128,10 @@ type ColorWithMutedScale = { readonly muted: PrimitiveTree<ColorScale> };
 
 const linkSurface = ({ muted }: ColorWithMutedScale): SemanticValue =>
   theme(muted[100], muted[800]);
-const translucentSurface = (foreground: PrimitiveToken): SemanticValue =>
-  common(`oklch(from ${foreground.ref} l c h / 10%)`);
+const translucentSurface = (foreground: Ref): SemanticValue =>
+  common(`oklch(from ${resolve(foreground)} l c h / 10%)`);
+const notionSurface = (hue: string): SemanticValue =>
+  translucentSurface(`var(--elmethis-color-notion-${hue})`);
 
 /**
  * Semantic tokens, keyed by the full kebab suffix that follows `--elmethis-`
@@ -207,6 +209,34 @@ export const semanticTokens = {
   "color-selection": common(
     "oklch(from var(--elmethis-color-primary) l c h / 25%)",
   ),
+
+  // Notion rich text
+  "color-notion-gray": common("#888888"),
+  "color-notion-gray-surface": notionSurface("gray"),
+
+  "color-notion-brown": common(color.orange.muted[500]),
+  "color-notion-brown-surface": notionSurface("brown"),
+
+  "color-notion-orange": common(color.orange.vivid[500]),
+  "color-notion-orange-surface": notionSurface("orange"),
+
+  "color-notion-yellow": common(color.yellow.base[500]),
+  "color-notion-yellow-surface": notionSurface("yellow"),
+
+  "color-notion-green": common(color.green.base[500]),
+  "color-notion-green-surface": notionSurface("green"),
+
+  "color-notion-blue": common(color.blue.base[500]),
+  "color-notion-blue-surface": notionSurface("blue"),
+
+  "color-notion-purple": common(color.purple.base[500]),
+  "color-notion-purple-surface": notionSurface("purple"),
+
+  "color-notion-pink": common(color.magenta.base[500]),
+  "color-notion-pink-surface": notionSurface("pink"),
+
+  "color-notion-red": common(color.red.base[500]),
+  "color-notion-red-surface": notionSurface("red"),
 
   // Display
   "color-display-red": common(color.red.base[500]),
