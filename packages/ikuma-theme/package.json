@@ -54,9 +54,9 @@
     "@elmethis/core": "workspace:^",
     "@types/node": "^26.6.5",
     "@vscode/vsce": "^4.0.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
     "rimraf": "^6.1.4",
     "typescript": "5.9.3"
   }
